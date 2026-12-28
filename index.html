@@ -81,10 +81,9 @@ a.btn{display:inline-grid;place-items:center;text-decoration:none;color:inherit}
 </style>
 <main id="main"></main>
 <script>
-/* ===== STILLINGAR: fylltu inn úr Firebase. ===== */
+/* Firebase-verkefnið bingo2-57594, sama og bingo2 notar */
 const CONFIG = {
-  firebase: {"apiKey": "AIzaSyBor7yAKE_yzB7ztvZ-LVdam3iHkTK4DI4", "authDomain": "bingo-5fd16.firebaseapp.com", "databaseURL": "https://bingo-5fd16-default-rtdb.europe-west1.firebasedatabase.app", "projectId": "bingo-5fd16", "storageBucket": "bingo-5fd16.firebasestorage.app", "messagingSenderId": "369550852163", "appId": "1:369550852163:web:e796ca571dd9d5597694f6"},
-  adminEmail: "davidscheving@gmail.com"
+  firebase: {"apiKey":"AIzaSyCUQRuJlIJA75ljok42x1znlaBOJ5jHWfo","authDomain":"bingo2-57594.firebaseapp.com","databaseURL":"https://bingo2-57594-default-rtdb.europe-west1.firebasedatabase.app","projectId":"bingo2-57594","storageBucket":"bingo2-57594.firebasestorage.app","messagingSenderId":"51499202156","appId":"1:51499202156:web:260d89cfef1296622d4a49"}
 };
 </script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -2448,11 +2447,13 @@ const BANK=[
 const TIE=[['Hvað er Hvannadalshnúkur margir metrar á hæð?',2110],['Hvað eru mörg bein í fullorðnum manni?',206],['Hvaða ár var Alþingi stofnað?',930]];
 const KEY='pubquiz-ui',LT='ABCD',COL=['B','I','O','G'];
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-// S = allt sem stjórnandi á (geymt í quiz/g/adm), PUB = það sem símarnir mega sjá, U = aðeins í þessum vafra
+// S = allt sem stjórnandi á (geymt í quiz/<stjórnandi>/g/adm), PUB = það sem símarnir mega sjá, U = aðeins í þessum vafra
 let S=null,PUB=null,ANS={},JOIN={},ME=null,MYA=null,uid=null,isAdmin=false,db=null,auth=null,live=false,off=0;
-let gLoaded=false,meLoaded=false,lastG=null,ask='',msg='',omsg='',qmsg='',sending=false,joinT=0,fkSel=null;
+let gLoaded=false,meLoaded=false,lastG=null,ask='',msg='',omsg='',qmsg='',cmsg='',sending=false,joinT=0,fkSel=null;
 let U={};try{U=JSON.parse(localStorage.getItem(KEY))||{}}catch{}U.d??={};
 const saveU=()=>{try{localStorage.setItem(KEY,JSON.stringify(U))}catch{}};
+// Hver stjórnandi á sinn eigin leik undir quiz/<auðkenni hans>
+let gid='';const Q=p=>'quiz/'+gid+'/'+p;
 const now=()=>Date.now()+off,rnd=n=>{const r=new Uint32Array(1);crypto.getRandomValues(r);return r[0]%n};
 const newCode=()=>String(10000+rnd(90000));
 
@@ -2513,7 +2514,7 @@ const readS=()=>lastG?.adm?JSON.parse(lastG.adm):null;
 function fail(e){console.error(e);const c=String(e?.code||e?.message||e);ask=/permission/i.test(c)?'Firebase hafnaði vistuninni. Nýju reglurnar vantar líklega (Realtime Database → Rules).':'Vistun mistókst: '+c;draw(true)}
 // Allar breytingar fara í gegnum færslu, svo stjórnborð og sýning geta verið opin í tveimur gluggum samtímis
 async function mut(fn){
-  try{const r=await db.ref('quiz/g').transaction(g=>{
+  try{const r=await db.ref(Q('g')).transaction(g=>{
       if(!g&&lastG)return null;
       S=g?.adm?JSON.parse(g.adm):setup();if(!g)redraw();
       if(fn()===false)return;return pack()});
@@ -2531,14 +2532,14 @@ async function handle(u,j){ // skráning úr síma
     const n=String(j.n||'').trim().slice(0,30);if(!n||S.teams.some(t=>!t.out&&t.n.toLowerCase()===n.toLowerCase())){rep={e:'Nafnið er þegar á skrá. Veldu annað.'};return false}
     S.teams.push({n,no:newNo()});S.dev[u]={t:S.teams.length-1,rq:j.t};rep=ok(S.teams.length-1)});
   if(!rep){busy.delete(id);return}
-  try{await db.ref('quiz/me/'+u).set({...rep,rq:j.t});for(const x of kick)await db.ref('quiz/me/'+x).remove();
-    await db.ref('quiz/join/'+u).transaction(c=>c&&c.t!==j.t?undefined:null)}catch(e){busy.delete(id);fail(e)}
+  try{await db.ref(Q('me/')+u).set({...rep,rq:j.t});for(const x of kick)await db.ref(Q('me/')+x).remove();
+    await db.ref(Q('join/')+u).transaction(c=>c&&c.t!==j.t?undefined:null)}catch(e){busy.delete(id);fail(e)}
 }
 // ---- /Vistun ----
 
 const solo=()=>/^#lid\b/.test(location.hash),view=()=>solo()?'p':!isAdmin?'l':location.hash==='#syning'?'h':'s';
-const code=()=>(location.hash.match(/^#lid-(\d{5})$/)||[])[1]||'';
-const joinURL=()=>location.origin+location.pathname+'#lid-'+S.kodi;
+const info=()=>location.hash.match(/^#lid-([A-Za-z0-9_]{3,64})-(\d{5})$/)||[],code=()=>info()[2]||'';
+const joinURL=()=>location.origin+location.pathname+'#lid-'+gid+'-'+S.kodi;
 let qrC={};const qr=()=>{const u=joinURL();if(!qrC[u]){const q=qrcode(0,'M');q.addData(u);q.make();qrC={[u]:q.createSvgTag({cellSize:8,margin:16,scalable:true})}}return qrC[u]};
 const nm=i=>esc(S.teams[i].n),v=id=>esc(U.d[id]??'');
 const ball=(c,x,cls='',at='')=>`<div class="ball ${cls}" style="--c:var(--${c})"><b ${at}>${x}</b></div>`;
@@ -2550,8 +2551,7 @@ const bigBall=()=>{const c=cur();return c.st==='open'?ball('I',left(),'big','dat
 const used=q=>S.used.includes(q.id)?'. Notuð áður':'';
 const load=t=>`<section class="band"><div class="stack ph"><p class="mut">${t}</p></div></section>`;
 
-function login(){const u=auth.currentUser,other=u&&!u.isAnonymous;
-  return `<section class="band"><div class="panel ph"><h2>Innskráning stjórnanda</h2>${other?`<p class="bad">Þú ert skráð(ur) inn sem ${esc(u.email)}, sem er ekki skráður stjórnandi.</p>`:''}<div><button class="btn pri" data-a="signin">Skrá inn með Google</button></div><p role="status" class="bad">${esc(msg)}</p><p class="mut">Ætlarðu að taka þátt? Skannaðu QR-kóðann á skjánum í salnum.</p></div></section>`}
+function login(){return `<section class="band"><div class="panel ph"><h2>Stýrðu þínu eigin Pub quizi</h2><p>Skráðu þig inn með Google til að stýra leik. Spilarar þurfa engan aðgang, þeir skanna bara QR-kóða.</p><div><button class="btn pri" data-a="signin">Skrá inn með Google</button></div><p role="status" class="bad">${esc(msg)}</p><p class="mut">Ertu spilari? Skannaðu QR-kóðann á skjánum í salnum.</p></div></section>`}
 
 function admin(){
   const box=x=>`<section class="band"><div class="wrap stack" style="gap:clamp(20px,3vw,40px)">${ask?`<p class="bad" role="alert">${esc(ask)}</p>`:''}${x}</div></section>${U.arm?`<div class="ov"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dh">${{
@@ -2561,7 +2561,7 @@ function admin(){
     rm:`<h2 id="dh">Taka út?</h2><p>${U.rm!=null&&S.teams[U.rm]?nm(U.rm):''} missir stigin og þarf að skrá sig aftur.</p>`}[U.arm]}<div class="row"><button class="btn pri" data-a="yes">Já</button><button class="btn" data-a="keep">Hætta við</button></div></div></div>`:''}`;
   const teams=`<div class="panel"><div class="sub"><h2>${W()}</h2><strong>${active().length}</strong></div>
    <label class="row" style="flex-wrap:nowrap"><input type="checkbox" id="opin" ${S.opin?'checked':''}>Opið fyrir skráningu</label>
-   <ul class="names">${active().map(i=>`<li><span class="no">${S.teams[i].no}</span>${nm(i)}<button class="x" data-a="rm" data-v="${i}" aria-label="Taka út ${nm(i)}">Taka út</button></li>`).join('')||'<li class="mut">Enginn skráður enn. Opnaðu sýninguna og láttu skanna QR-kóðann.</li>'}</ul><p class="mut">Ef sími deyr skannar ${T()?'liðið':'spilarinn'} QR-kóðann hér að neðan með öðrum síma, slær inn númerið og heldur stigunum.</p><details id="qrd" ${U.qrd?'open':''}><summary>QR-kóði</summary><div class="qr" style="width:220px">${qr()}</div></details><div><button class="btn" data-a="eve">Nýtt kvöld</button></div></div>`;
+   <ul class="names">${active().map(i=>`<li><span class="no">${S.teams[i].no}</span>${nm(i)}<button class="x" data-a="rm" data-v="${i}" aria-label="Taka út ${nm(i)}">Taka út</button></li>`).join('')||'<li class="mut">Enginn skráður enn. Opnaðu sýninguna og láttu skanna QR-kóðann.</li>'}</ul><p class="mut">Ef sími deyr skannar ${T()?'liðið':'spilarinn'} QR-kóðann hér að neðan með öðrum síma, slær inn númerið og heldur stigunum.</p><details id="qrd" ${U.qrd?'open':''}><summary>QR-kóði</summary><div class="qr" style="width:220px">${qr()}</div><p style="margin-top:10px"><button class="btn" data-a="copy">Afrita hlekk fyrir spilara</button></p><p role="status" class="mut">${esc(cmsg)}</p></details><div><button class="btn" data-a="eve">Nýtt kvöld</button></div></div>`;
   if(S.phase==='setup'){
     const n=S.pick.length,a=active().length,ok=n===S.n&&a>=2;
     return box(`<div class="two"><div class="stack" style="gap:20px"><div class="panel"><h2>Nýr leikur</h2>
@@ -2594,7 +2594,7 @@ function hall(){
   const links='<div class="slinks"><button data-a="full">Fullur skjár</button><a href="#stjorn">Stjórnborð</a></div>';
   const wrap=(l,r)=>`<div id="hall"><div class="sl">${l}${ask?`<p class="bad">${esc(ask)}</p>`:''}${links}</div><div class="sr">${r}</div></div>`;
   const ranks=()=>{const l=rank();return list(l,l.length>21?3:l.length>7?2:1)};
-  if(S.phase==='setup')return wrap(S.opin?`<div class="scnt">Skannaðu og skráðu ${T()?'liðið':'þig'}</div><div class="qr">${qr()}</div><p class="mut url">${esc(joinURL().replace(/^https?:\/\//,''))}</p>`:'<div class="scnt">Skráning er lokuð</div>',`<div class="ask" style="align-content:start"><h2>${active().length?`${active().length} ${T()?'lið':active().length===1?'spilari':'spilarar'} á skrá`:'Pub quiz'}</h2><div class="chips">${active().map(i=>`<span style="font-size:min(3.6vh,26px)">${nm(i)}</span>`).join('')||`<p class="mut">${T()?'Einn sími á lið. Finnið gott nafn á liðið.':'Bíð eftir spilurum…'}</p>`}</div></div>`);
+  if(S.phase==='setup')return wrap(S.opin?`<div class="scnt">Skannaðu og skráðu ${T()?'liðið':'þig'}</div><div class="qr">${qr()}</div>`:'<div class="scnt">Skráning er lokuð</div>',`<div class="ask" style="align-content:start"><h2>${active().length?`${active().length} ${T()?'lið':active().length===1?'spilari':'spilarar'} á skrá`:'Pub quiz'}</h2><div class="chips">${active().map(i=>`<span style="font-size:min(3.6vh,26px)">${nm(i)}</span>`).join('')||`<p class="mut">${T()?'Einn sími á lið. Finnið gott nafn á liðið.':'Bíð eftir spilurum…'}</p>`}</div></div>`);
   if(S.phase==='end'){const w=rank().filter(x=>x.p===1);return wrap(`${ball('O','1.','big')}<div class="scnt">Sigurvegari kvöldsins</div><h2 class="wn">${w.map(x=>esc(x.n)).join(' og ')}</h2><div class="scnt">${w[0]?.s??0} stig</div>`,ranks())}
   const c=cur(),tie=S.phase==='tie',btn=`<div class="sbtn"><button class="btn pri" data-a="step" data-v="${key()}/${c.st}" ${c.st==='locked'?'disabled':''}>${label()}</button><button class="btn" data-a="hv" ${c.st==='shown'||c.st==='ready'?'':'disabled'}>${S.hv?'Fela stöðuna':'Sýna stöðuna'}</button></div>`;
   const sl=`${bigBall()}<div class="scnt">${c.st==='open'?`Svarað: <span data-cnt>${cnt()}</span>`:c.st==='locked'?'Tíminn er búinn':tie?'Bráðabani':`Spurning ${S.i+1} af ${S.log.length}`}</div>${btn}`;
@@ -2605,6 +2605,7 @@ function hall(){
   return wrap(sl,`<div class="ask"><h2>${esc(q.q)}</h2></div><div class="ops">${q.o.map((o,i)=>`<div class="op ${q.o.some(x=>x.split(' ').some(y=>y.length>12))?'long ':''}${sh?(i===q.r?'right':'wrong'):''}" style="--c:var(--${COL[i]})">${ball(COL[i],LT[i])}<span>${esc(o)}</span>${sh?`<em>${vs[i]}</em><i style="width:${vs[i]/tot*100}%"></i>`:''}</div>`).join('')}</div>`);
 }
 function phone(){
+  if(!info()[1])return `<section class="band"><div class="panel ph"><h2>Velkomin í Pub quiz</h2><p>Skannaðu QR-kóðann á skjánum í salnum til að vera með.</p></div></section>`;
   if(!uid||!gLoaded||!meLoaded)return load(msg||'Tengist…');
   const P=PUB,me=ME&&ME.i!=null&&P&&P.h?.[ME.i]!=null?ME:null;
   if(!P)return load('Leikurinn er ekki byrjaður. Hinkraðu aðeins.');
@@ -2655,9 +2656,10 @@ function tick(){
   if(now()>c.end+600)once('L','open',shut); // smá svigrúm fyrir hæga síma
   else if(all&&c.end-now()>3000)once('S','open',()=>{cur().end=Math.min(cur().end,now()+3000)}); // allir búnir: 3 sek. til að skipta um skoðun
 }
-const drop=async p=>{try{await db.ref('quiz/'+p).remove()}catch(e){fail(e)}};
+const drop=async p=>{try{await db.ref(Q(p)).remove()}catch(e){fail(e)}};
 const act={
   signin(){msg='';auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>{msg='Innskráning mistókst: '+(e.code||e.message);draw(true)})},
+  copy(){navigator.clipboard.writeText(joinURL()).then(()=>{cmsg='Hlekkurinn er afritaður.'},()=>{cmsg=joinURL()}).then(()=>{draw(true);setTimeout(()=>{cmsg='';draw(true)},6000)})},
   signout(){auth.signOut()},
   step(x){const q=U.d.tbq,a=U.d.tba;mut(()=>{if(!(S.phase==='play'||S.phase==='tie')||key()+'/'+cur().st!==x)return false; // tvísmellur eða annar gluggi á undan
     if(S.phase==='tie'&&S.tb.st==='ready'){if(q?.trim())S.tb.q=q.trim();if(a!=null&&a!=='')S.tb.a=+a}step()}).then(()=>{delete U.d.tbq;delete U.d.tba;saveU()})},
@@ -2675,8 +2677,8 @@ const act={
   full(){(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.())?.catch?.(()=>{})}
 };
 function send(c){if(!PUB||PUB.st!=='open')return;msg='';sending=true;
-  db.ref('quiz/ans/'+uid).set({k:PUB.k,c,t:firebase.database.ServerValue.TIMESTAMP}).then(()=>{sending=false;draw(true)},e=>{console.error(e);sending=false;msg='Svarið barst of seint.';draw(true);setTimeout(()=>{msg='';draw(true)},4000)});draw(true)}
-function join(o){msg='';if(ME?.e)ME=null;joinT=now();db.ref('quiz/join/'+uid).set({k:code(),t:firebase.database.ServerValue.TIMESTAMP,...o}).catch(e=>{console.error(e);joinT=0;msg='Skráning tókst ekki. Skannaðu QR-kóðann á skjánum aftur.';draw(true)});draw(true)}
+  db.ref(Q('ans/')+uid).set({k:PUB.k,c,t:firebase.database.ServerValue.TIMESTAMP}).then(()=>{sending=false;draw(true)},e=>{console.error(e);sending=false;msg='Svarið barst of seint.';draw(true);setTimeout(()=>{msg='';draw(true)},4000)});draw(true)}
+function join(o){msg='';if(ME?.e)ME=null;joinT=now();db.ref(Q('join/')+uid).set({k:code(),t:firebase.database.ServerValue.TIMESTAMP,...o}).catch(e=>{console.error(e);joinT=0;msg='Skráning tókst ekki. Skannaðu QR-kóðann á skjánum aftur.';draw(true)});draw(true)}
 addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled){act[b.dataset.a](b.dataset.v);saveU();draw(true)}wake()});
 addEventListener('input',e=>{const x=e.target;if(['name','no','tgv','tbq','tba'].includes(x.id)||/^oq-[q0-3]$/.test(x.id)){U.d[x.id]=x.value;saveU()}});
 addEventListener('change',e=>{const x=e.target,y=x.value;
@@ -2706,20 +2708,21 @@ const sub=(k,p,fn)=>{if(subs[k])return;const r=db.ref(p);subs[k]=r;r.on('value',
 const unsub=()=>{for(const k in subs)subs[k].off();subs={}};
 async function wire(){
   const u=auth.currentUser;unsub();gLoaded=meLoaded=false;lastG=S=PUB=ME=MYA=null;ANS={};JOIN={};joinT=0;
-  isAdmin=!!(u&&!u.isAnonymous&&u.emailVerified&&u.email?.toLowerCase()===CONFIG.adminEmail.toLowerCase());uid=u?u.uid:null;
+  isAdmin=!!(u&&!u.isAnonymous&&u.emailVerified&&u.email);uid=u?u.uid:null;gid=solo()?info()[1]||'':isAdmin?uid:'';busy.clear();
+  if(solo()&&!gid)return draw(true);
   if(solo()){
     if(!u){draw();try{await auth.signInAnonymously()}catch(e){msg='Tenging mistókst ('+(e.code||'')+'). Endurhlaðið síðuna.';draw(true)}return}
-    sub('pub','quiz/g/pub',x=>{PUB=x?JSON.parse(x):null;gLoaded=true;draw()});
-    sub('me','quiz/me/'+uid,x=>{ME=x;meLoaded=true;if(x){joinT=0;msg='';if(x.i!=null){delete U.d.name;delete U.d.no;saveU()}}draw(true)});
-    sub('mya','quiz/ans/'+uid,x=>{MYA=x;draw()});
+    sub('pub',Q('g/pub'),x=>{PUB=x?JSON.parse(x):null;gLoaded=true;draw()});
+    sub('me',Q('me/')+uid,x=>{ME=x;meLoaded=true;if(x){joinT=0;msg='';if(x.i!=null){delete U.d.name;delete U.d.no;saveU()}}draw(true)});
+    sub('mya',Q('ans/')+uid,x=>{MYA=x;draw()});
   }else if(isAdmin){
-    sub('g','quiz/g',x=>{lastG=x;S=readS();if(!x){if(!gLoaded){gLoaded=true;mut(()=>{})}return}gLoaded=true;draw();run()});
-    sub('ans','quiz/ans',x=>{ANS=x||{};if(S&&(S.phase==='play'||S.phase==='tie'))paint()});
-    sub('join','quiz/join',x=>{JOIN=x||{};run()});
+    sub('g',Q('g'),x=>{lastG=x;S=readS();if(!x){if(!gLoaded){gLoaded=true;mut(()=>{})}return}gLoaded=true;draw();run()});
+    sub('ans',Q('ans'),x=>{ANS=x||{};if(S&&(S.phase==='play'||S.phase==='tie'))paint()});
+    sub('join',Q('join'),x=>{JOIN=x||{};run()});
   }
   draw(true)}
 function run(){if(S)for(const u in JOIN)if(JOIN[u]?.t)handle(u,JOIN[u])}
-let wasSolo=solo();addEventListener('hashchange',()=>{msg='';if(solo()!==wasSolo){wasSolo=solo();wire()}else draw(true);wake()});
+addEventListener('hashchange',()=>{msg='';if((solo()?info()[1]||'':isAdmin?uid:'')!==gid)wire();else draw(true);wake()});
 try{firebase.initializeApp(CONFIG.firebase);db=firebase.database();
   db.ref('.info/connected').on('value',s=>{live=s.val()===true;draw()});db.ref('.info/serverTimeOffset').on('value',s=>{off=s.val()||0});
   const a=firebase.auth();a.onAuthStateChanged(()=>{auth=a;wire()});setInterval(tick,250);draw();
