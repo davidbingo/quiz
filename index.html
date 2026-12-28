@@ -2390,7 +2390,8 @@ var qrcode = function() {
 
 </script>
 <script>
-{
+(()=>{
+"use strict";
 // ---- Spurningabanki: [flokkur, spurning, fjórir möguleikar, númer rétta svarsins (0-3)] ----
 const BANK=[
 ['Ísland','Hver er lengsta á Íslands?',['Jökulsá á Fjöllum','Þjórsá','Ölfusá','Skjálfandafljót'],1],
@@ -2727,7 +2728,7 @@ try{firebase.initializeApp(CONFIG.firebase);db=firebase.database();
   db.ref('.info/connected').on('value',s=>{live=s.val()===true;draw()});db.ref('.info/serverTimeOffset').on('value',s=>{off=s.val()||0});
   const a=firebase.auth();a.onAuthStateChanged(()=>{auth=a;wire()});setInterval(tick,250);draw();
 }catch(e){console.error(e);$('main').innerHTML=load('Ekki tókst að tengjast. Endurhlaðið síðuna.')}
-}
+})();
 </script>
 </body>
 </html>
