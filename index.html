@@ -2687,7 +2687,8 @@ function hall(){
   const links='<div class="slinks"><button data-a="full">Fullur skjár</button><a href="#stjorn">Stjórnborð</a></div>';
   const wrap=(l,r)=>`<div id="hall"><div class="sl">${l}${ask?`<p class="bad">${esc(ask)}</p>`:''}${links}</div><div class="sr">${r}</div></div>`;
   const ranks=()=>{const l=rank();return list(l,l.length>21?3:l.length>7?2:1)};
-  if(S.phase==='setup')return wrap(S.opin?`<div class="scnt">Skannaðu og skráðu ${T()?'liðið':'þig'}</div><div class="qr">${qr()}</div>`:'<div class="scnt">Skráning er lokuð</div>',`<div class="ask" style="align-content:start"><h2>${active().length?`${active().length} ${T()?'lið':active().length===1?'spilari':'spilarar'} á skrá`:'Pub quiz'}</h2><div class="chips">${active().map(i=>`<span style="font-size:min(3.6vh,26px)">${nm(i)}</span>`).join('')||`<p class="mut">${T()?'Einn sími á lið. Finnið gott nafn á liðið.':'Bíð eftir spilurum…'}</p>`}</div></div>`);
+  if(S.phase==='setup'){const a=active().length,why=S.pick.length!==S.n?'Spurningar vantar, sjá stjórnborð':a<2?`Minnst ${T()?'tvö lið':'tveir spilarar'} þurfa að vera á skrá`:a>lim()?`Of margir á skrá, hámarkið er ${lim()}`:'';
+   return wrap((S.opin?`<div class="scnt">Skannaðu og skráðu ${T()?'liðið':'þig'}</div><div class="qr">${qr()}</div>`:'<div class="scnt">Skráning er lokuð</div>')+`<div class="sbtn"><button class="btn pri" data-a="go" ${why?'disabled':''}>Hefja leik</button></div><p class="mut" style="min-height:1.5em">${why}</p>`,`<div class="ask" style="align-content:start"><h2>${active().length?`${active().length} ${T()?'lið':active().length===1?'spilari':'spilarar'} á skrá`:'Pub quiz'}</h2><div class="chips">${active().map(i=>`<span style="font-size:min(3.6vh,26px)">${nm(i)}</span>`).join('')||`<p class="mut">${T()?'Einn sími á lið. Finnið gott nafn á liðið.':'Bíð eftir spilurum…'}</p>`}</div></div>`);}
   if(S.phase==='end'){const w=rank().filter(x=>x.p===1);return wrap(`${ball('O','1.','big')}<div class="scnt">Sigurvegari kvöldsins</div><h2 class="wn">${w.map(x=>esc(x.n)).join(' og ')}</h2><div class="scnt">${w[0]?.s??0} stig</div>`,ranks())}
   const c=cur(),tie=S.phase==='tie',btn=`<div class="sbtn"><button class="btn pri" data-a="step" data-v="${key()}/${c.st}" ${c.st==='locked'?'disabled':''}>${label()}</button><button class="btn" data-a="hv" ${c.st==='shown'||c.st==='ready'?'':'disabled'}>${S.hv?'Fela stöðuna':'Sýna stöðuna'}</button></div>`;
   const sl=`${bigBall()}<div class="scnt">${c.st==='open'?`Svarað: <span data-cnt>${cnt()}</span>`:c.st==='locked'?'Tíminn er búinn':tie?'Bráðabani':`Spurning ${S.i+1} af ${S.log.length}`}</div>${btn}`;
@@ -2772,6 +2773,7 @@ const act={
   draga(){qmsg='';mut(redraw)},fylla(){qmsg='';mut(fillUp)},
   swap(id){mut(()=>{const p=pool()[0],i=S.pick.indexOf(id);if(!p||i<0)return false;S.pick[i]=p})},
   del(id){mut(()=>{S.own=S.own.filter(q=>q.id!==id);S.pick=S.pick.filter(x=>x!==id)})},
+  go(){mut(()=>{if(S.phase!=='setup'||S.pick.length!==S.n||active().length<2||active().length>lim())return false;begin(S.pick);open()})}, // beint úr sýningunni: fyrsta spurning fer strax í loftið
   start(){mut(()=>{if(S.phase!=='setup'||S.pick.length!==S.n)return false;begin(S.pick)})},
   full(){(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.())?.catch?.(()=>{})}
 };
