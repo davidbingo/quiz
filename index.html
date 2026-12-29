@@ -2649,7 +2649,7 @@ function phone(){
     return `<section class="band"><div class="stack ph"><h2>Velkomin í Pub quiz</h2>
     ${P.opin?`<form id="join" class="panel"><label>${T()?'Nafn liðsins':'Nafnið þitt'}<input id="name" class="inp wide" autocomplete="off" maxlength="30" value="${v('name')}"></label><button class="btn pri" ${wait?'disabled':''}>${T()?'Skrá liðið':'Skrá mig'}</button></form>`:'<p>Skráningu er lokið.</p>'}
     <p role="status">${wait?(now()-joinT>8000?'Bíð eftir að stjórnandinn opni stjórnborðið…':'Skrái…'):`<span class="bad">${esc(ME?.e||msg)}</span>`}</p>
-    <form id="back" class="panel"><label>Þegar á skrá? Sláðu inn númerið<input id="no" class="inp wide" inputmode="numeric" autocomplete="off" maxlength="4" value="${v('no')}"></label><button class="btn" ${wait?'disabled':''}>Halda áfram</button></form></div></section>`}
+    <form id="back" class="panel"><label>Þegar á skrá? Sláðu inn númerið<input id="no" class="inp wide" inputmode="numeric" autocomplete="off" maxlength="4" value="${v('no')}"></label><button class="btn" ${wait?'disabled':''}>Halda áfram</button></form><p class="mut" style="font-size:14px">Gælunafn dugar. <a href="https://davidbingo.github.io/bingo2/#personuvernd" target="_blank" rel="noopener">Persónuverndarstefna</a></p></div></section>`}
   const i=me.i,h=P.h[i],x=order(P.h.map((s,k)=>s==null?null:{i:k,n:'',s:[...s].filter(c=>c==='1').length+(P.win===k?.5:0)}).filter(Boolean)).find(r=>r.i===i);
   const a=MYA&&MYA.k===P.k?MYA.c:null,tie=P.tie;
   const page=(b,sub,body)=>`<div class="pbar">${b}<div><strong>${esc(me.n)}</strong><span class="mut">${sub}</span></div><span class="nr">Nr. ${me.no}</span></div>${live?'':'<p class="off">Samband rofnaði, tengist aftur…</p>'}<section class="band"><div class="stack ph">${body}<p role="status" class="bad">${esc(msg)}</p></div></section>`;
@@ -2708,7 +2708,7 @@ const act={
     if(a==='gr'){const k=U.gr,g=GRANTS[k]||{},u=uidOf(g.email);(async()=>{try{await db.ref('grants/'+k).remove();if(u)await db.ref('games/'+u+'/limits').set({plan:'fritt',players:5,cards:2,until:4102444800000});gmsg=(g.email||'')+' er nú á fríum aðgangi.'}catch(e){gmsg='Tókst ekki ('+(e.code||e.message)+').'}draw(true)})()}
     if(a==='new')mut(()=>{S={...setup(S),teams:S.teams,dev:S.dev,kodi:S.kodi,opin:S.opin};redraw()});
     if(a==='stop')mut(()=>{if(S.phase!=='play')return false;if(S.st!=='shown'){S.log=S.log.slice(0,S.i);S.i=S.log.length-1;S.st='shown'}else S.log=S.log.slice(0,S.i+1);finish()});
-    if(a==='rm'){let k=[];mut(()=>{if(!S.teams[r])return false;S.teams[r].out=true;k=[];for(const u in S.dev)if(S.dev[u].t===r){k.push(u);delete S.dev[u]}}).then(()=>k.forEach(u=>drop('me/'+u)))}
+    if(a==='rm'){let k=[];mut(()=>{if(!S.teams[r])return false;S.teams[r]={n:'',no:0,out:true};if(S.tb)S.tb.who=S.tb.who.filter(i=>i!==r);S.log.forEach(q=>{delete q.ans[r]});k=[];for(const u in S.dev)if(S.dev[u].t===r){k.push(u);delete S.dev[u]}}).then(()=>k.forEach(u=>drop('me/'+u)))}
     if(a==='eve')mut(()=>{S=setup(S);redraw()}).then(ok=>{if(ok)['me','join','ans'].forEach(drop)})},
   draga(){qmsg='';mut(redraw)},fylla(){qmsg='';mut(fillUp)},
   swap(id){mut(()=>{const p=pool()[0],i=S.pick.indexOf(id);if(!p||i<0)return false;S.pick[i]=p})},
