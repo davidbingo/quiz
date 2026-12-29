@@ -35,7 +35,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}:f
 </style>
 <header class="top"><div class="wrap">
 <div class="brand"><div class="logo" aria-hidden="true"><span style="background:var(--B)">A</span><span style="background:var(--I)">B</span><span style="background:var(--O);color:#17151f">C</span><span style="background:var(--G)">D</span></div><h1>Pub quiz</h1></div>
-<nav class="tabs"><a href="#stjorn" data-v="s">Stjórnborð</a><a href="#syning" data-v="h">Sýning</a></nav>
+<nav class="tabs"><a href="#stjorn" data-v="s">Stjórnborð</a><a href="#syning" data-v="h">Sýning</a><a href="#umsjon" data-v="u">Umsjón</a></nav>
 <div class="sync" id="sync">Tengist…</div><button class="x" data-a="signout" id="signout">Skrá út</button></div></header>
 <style>
 .ball{--c:var(--B);--s:64px;width:var(--s);height:var(--s);border-radius:50%;flex:none;display:grid;place-items:center;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.55),transparent 34%),radial-gradient(circle at 50% 60%,var(--c),color-mix(in srgb,var(--c) 70%,#000) 100%);box-shadow:0 calc(var(--s)*.06) calc(var(--s)*.14) rgba(0,0,0,.22)}
@@ -70,7 +70,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}:f
 .radio.num label{flex-basis:70px}summary{cursor:pointer;font-weight:700;min-height:44px;display:list-item;padding:10px 0}
 .oq{display:flex;gap:10px;align-items:center}
 .ov{position:fixed;inset:0;background:rgba(10,6,20,.55);display:grid;place-items:center;z-index:30;padding:16px}.dlg{background:var(--bg);border-radius:22px;padding:24px;max-width:420px;display:grid;gap:14px}
-a.btn{display:inline-grid;place-items:center;text-decoration:none;color:inherit}a.btn.pri{color:#fff}body.solo .tabs,body.solo #signout,body.solo .sync{display:none}.nr{margin-left:auto;flex:none;font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}.off{background:var(--I);color:#fff;text-align:center;padding:6px 16px;font-weight:700}
+body:not(.own) .tabs [data-v=u]{display:none}.kpis.four{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}#gr{align-items:end}.ge{flex:1 1 240px}.us li{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1.1fr) auto;gap:6px 16px;padding:10px 0;overflow-wrap:anywhere}@media(max-width:700px){.us li{grid-template-columns:1fr 1fr}.us li>:first-child{grid-column:1/-1}.us li .btn{grid-column:1/-1;justify-self:start}}a.btn{display:inline-grid;place-items:center;text-decoration:none;color:inherit}a.btn.pri{color:#fff}body.solo .tabs,body.solo #signout,body.solo .sync{display:none}.nr{margin-left:auto;flex:none;font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}.off{background:var(--I);color:#fff;text-align:center;padding:6px 16px;font-weight:700}
 /* Sími */
 .ph{max-width:480px;margin:auto}.pbar{display:flex;align-items:center;gap:14px;padding:12px max(4vw,16px);background:var(--pan)}.pbar .ball{--s:58px}.pbar strong{font-size:19px;display:block;line-height:1.2;overflow-wrap:anywhere}.pbar label{margin-left:auto;font-size:13px;color:var(--mut);max-width:42%}.pbar .inp{display:block;color:var(--ink);width:100%}
 .time{height:12px;border-radius:9px;background:var(--pan);overflow:hidden}.time i{display:block;height:100%;background:var(--I);border-radius:9px;transition:width .25s linear}
@@ -83,7 +83,8 @@ a.btn{display:inline-grid;place-items:center;text-decoration:none;color:inherit}
 <script>
 /* Firebase-verkefnið bingo2-57594, sama og bingo2 notar */
 const CONFIG = {
-  firebase: {"apiKey":"AIzaSyCUQRuJlIJA75ljok42x1znlaBOJ5jHWfo","authDomain":"bingo2-57594.firebaseapp.com","databaseURL":"https://bingo2-57594-default-rtdb.europe-west1.firebasedatabase.app","projectId":"bingo2-57594","storageBucket":"bingo2-57594.firebasestorage.app","messagingSenderId":"51499202156","appId":"1:51499202156:web:260d89cfef1296622d4a49"}
+  firebase: {"apiKey":"AIzaSyCUQRuJlIJA75ljok42x1znlaBOJ5jHWfo","authDomain":"bingo2-57594.firebaseapp.com","databaseURL":"https://bingo2-57594-default-rtdb.europe-west1.firebasedatabase.app","projectId":"bingo2-57594","storageBucket":"bingo2-57594.firebasestorage.app","messagingSenderId":"51499202156","appId":"1:51499202156:web:260d89cfef1296622d4a49"},
+  adminEmail: "davidscheving@gmail.com"
 };
 </script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -2450,6 +2451,7 @@ const KEY='pubquiz-ui',LT='ABCD',COL=['B','I','O','G'];
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 // S = allt sem stjórnandi á (geymt í quiz/<stjórnandi>/g/adm), PUB = það sem símarnir mega sjá, U = aðeins í þessum vafra
 let S=null,PUB=null,ANS={},JOIN={},ME=null,MYA=null,uid=null,isAdmin=false,db=null,auth=null,live=false,off=0;
+let isOwner=false,GRANT=null,grantLoaded=false,USERS={},GRANTS={},INFO={},infoSent='',gmsg='';
 let gLoaded=false,meLoaded=false,lastG=null,ask='',msg='',omsg='',qmsg='',cmsg='',sending=false,joinT=0,fkSel=null;
 let U={};try{U=JSON.parse(localStorage.getItem(KEY))||{}}catch{}U.d??={};
 const saveU=()=>{try{localStorage.setItem(KEY,JSON.stringify(U))}catch{}};
@@ -2457,6 +2459,17 @@ const saveU=()=>{try{localStorage.setItem(KEY,JSON.stringify(U))}catch{}};
 let gid='';const Q=p=>'quiz/'+gid+'/'+p;
 const now=()=>Date.now()+off,rnd=n=>{const r=new Uint32Array(1);crypto.getRandomValues(r);return r[0]%n};
 const newCode=()=>String(10000+rnd(90000));
+
+// ---- Aðgangur, sá sami og í bingo2 ----
+const TIERS={litid:{n:'20 manna',players:20,cards:3},stort:{n:'100 manna',players:100,cards:5}},FREE=5,MAX=100;
+const ekey=e=>String(e||'').trim().toLowerCase().replace(/\./g,',');
+const MAN=['janúar','febrúar','mars','apríl','maí','júní','júlí','ágúst','september','október','nóvember','desember'];
+const fmt=x=>{const d=new Date(x);return isNaN(d)?'':`${d.getDate()}. ${MAN[d.getMonth()]} ${d.getFullYear()}`};
+const valid=g=>!!(g&&g.until>now()&&g.players>0),lim=()=>isOwner?MAX:valid(GRANT)?Math.min(MAX,GRANT.players):FREE;
+const tier=g=>valid(g)?(TIERS[g.plan]?.n||g.players+' manna'):'Frítt';
+const limTxt=()=>isOwner?'':valid(GRANT)?`${tier(GRANT)} aðgangur, gildir til ${fmt(GRANT.until)}: allt að ${lim()} ${T()?'lið':'spilarar'}.`:`Frítt: allt að ${FREE} ${T()?'lið':'spilarar'}. Þarftu fleiri? Sendu póst á ${CONFIG.adminEmail}.`;
+// Sæti sem losnar er endurnýtt, svo númer liðs fari aldrei yfir hámarkið (reglurnar í Firebase athuga það líka)
+function seat(){let i=S.teams.findIndex((t,k)=>t.out&&S.win!==k&&!(S.tb&&S.tb.who.includes(k)));if(i>=0){S.log.forEach(q=>{delete q.ans[i]});return i}i=S.teams.length;return i<lim()?i:-1}
 
 // ---- Reglur leiksins ----
 const T=()=>(isAdmin&&!solo()?S:PUB).mode==='lid',W=()=>T()?'Lið':'Spilarar';
@@ -2519,10 +2532,14 @@ async function mut(fn){
       if(!g&&lastG)return null;
       S=g?.adm?JSON.parse(g.adm):setup();if(!g)redraw();
       if(fn()===false)return;return pack()});
-    S=readS();if(r.committed)ask='';draw(true);return r.committed}
+    S=readS();if(r.committed)ask='';report();draw(true);return r.committed}
   catch(e){S=readS();fail(e);return false}}
+// Stutt yfirlit fyrir umsjónarsíðu eigandans
+function report(){if(!S)return;const o={n:active().length,ph:S.phase},j=JSON.stringify(o);if(j===infoSent)return;infoSent=j;
+  db.ref('quizinfo/'+gid).set({...o,t:firebase.database.ServerValue.TIMESTAMP}).catch(e=>console.error(e))}
 const busy=new Set();
 async function handle(u,j){ // skráning úr síma
+  if(!isOwner&&!grantLoaded)return;
   const id=u+j.t;if(busy.has(id))return;busy.add(id);
   let rep=null,kick=[];
   const ok=i=>({i,n:S.teams[i].n,no:S.teams[i].no});
@@ -2531,14 +2548,15 @@ async function handle(u,j){ // skráning úr síma
       for(const x in S.dev)if(S.dev[x].t===i&&x!==u){kick.push(x);delete S.dev[x]}S.dev[u]={t:i,rq:j.t};rep=ok(i);return}
     if(d&&!S.teams[d.t].out){rep=ok(d.t);return false}
     const n=String(j.n||'').trim().slice(0,30);if(!n||S.teams.some(t=>!t.out&&t.n.toLowerCase()===n.toLowerCase())){rep={e:'Nafnið er þegar á skrá. Veldu annað.'};return false}
-    S.teams.push({n,no:newNo()});S.dev[u]={t:S.teams.length-1,rq:j.t};rep=ok(S.teams.length-1)});
+    const i=active().length<lim()?seat():-1;if(i<0){rep={e:'Leikurinn er fullur. Ekki er pláss fyrir fleiri.'};return false}
+    S.teams[i]={n,no:newNo()};S.dev[u]={t:i,rq:j.t};rep=ok(i)});
   if(!rep){busy.delete(id);return}
   try{await db.ref(Q('me/')+u).set({...rep,rq:j.t});for(const x of kick)await db.ref(Q('me/')+x).remove();
     await db.ref(Q('join/')+u).transaction(c=>c&&c.t!==j.t?undefined:null)}catch(e){busy.delete(id);fail(e)}
 }
 // ---- /Vistun ----
 
-const solo=()=>/^#lid\b/.test(location.hash),view=()=>solo()?'p':!isAdmin?'l':location.hash==='#syning'?'h':'s';
+const solo=()=>/^#lid\b/.test(location.hash),view=()=>solo()?'p':!isAdmin?'l':location.hash==='#syning'?'h':isOwner&&location.hash==='#umsjon'?'u':'s';
 const info=()=>location.hash.match(/^#lid-([A-Za-z0-9_]{3,64})-(\d{5})$/)||[],code=()=>info()[2]||'';
 const joinURL=()=>location.origin+location.pathname+'#lid-'+gid+'-'+S.kodi;
 let qrC={};const qr=()=>{const u=joinURL();if(!qrC[u]){const q=qrcode(0,'M');q.addData(u);q.make();qrC={[u]:q.createSvgTag({cellSize:8,margin:16,scalable:true})}}return qrC[u]};
@@ -2552,24 +2570,39 @@ const bigBall=()=>{const c=cur();return c.st==='open'?ball('I',left(),'big','dat
 const used=q=>S.used.includes(q.id)?'. Notuð áður':'';
 const load=t=>`<section class="band"><div class="stack ph"><p class="mut">${t}</p></div></section>`;
 
-function login(){return `<section class="band"><div class="panel ph"><h2>Stýrðu þínu eigin Pub quizi</h2><p>Skráðu þig inn með Google til að stýra leik. Spilarar þurfa engan aðgang, þeir skanna bara QR-kóða.</p><div><button class="btn pri" data-a="signin">Skrá inn með Google</button></div><p role="status" class="bad">${esc(msg)}</p><p class="mut">Ertu spilari? Skannaðu QR-kóðann á skjánum í salnum.</p></div></section>`}
+function login(){return `<section class="band"><div class="panel ph"><h2>Stýrðu þínu eigin Pub quizi</h2><p>Skráðu þig inn með Google til að stýra leik. Spilarar þurfa engan aðgang, þeir skanna bara QR-kóða.</p><div><button class="btn pri" data-a="signin">Skrá inn með Google</button></div><p role="status" class="bad">${esc(msg)}</p><p class="mut">Ókeypis fyrir allt að 5 lið eða spilara.</p><p class="mut">Með því að skrá þig inn staðfestir þú að hafa kynnt þér <a href="https://davidbingo.github.io/bingo2/#personuvernd" target="_blank" rel="noopener">persónuverndarstefnuna</a>.</p><p class="mut">Ertu spilari? Skannaðu QR-kóðann á skjánum í salnum.</p></div></section>`}
 
-function admin(){
-  const box=x=>`<section class="band"><div class="wrap stack" style="gap:clamp(20px,3vw,40px)">${ask?`<p class="bad" role="alert">${esc(ask)}</p>`:''}${x}</div></section>${U.arm?`<div class="ov"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dh">${{
+const dlg=()=>U.arm?`<div class="ov"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dh">${{
     new:`<h2 id="dh">Hefja nýjan leik?</h2><p>Stigin í þessum leik hreinsast. ${W()} haldast á skrá.</p>`,
     eve:`<h2 id="dh">Nýtt kvöld?</h2><p>Allir eru teknir af skrá og QR-kóðinn endurnýjast. Þínar eigin spurningar haldast.</p>`,
     stop:`<h2 id="dh">Ljúka leik núna?</h2><p>Spurningarnar sem eftir eru falla niður.</p>`,
-    rm:`<h2 id="dh">Taka út?</h2><p>${U.rm!=null&&S.teams[U.rm]?nm(U.rm):''} missir stigin og þarf að skrá sig aftur.</p>`}[U.arm]}<div class="row"><button class="btn pri" data-a="yes">Já</button><button class="btn" data-a="keep">Hætta við</button></div></div></div>`:''}`;
-  const teams=`<div class="panel"><div class="sub"><h2>${W()}</h2><strong>${active().length}</strong></div>
+    rm:`<h2 id="dh">Taka út?</h2><p>${U.rm!=null&&S.teams[U.rm]?nm(U.rm):''} missir stigin og þarf að skrá sig aftur.</p>`,
+    gr:`<h2 id="dh">Eyða aðgangi?</h2><p>${esc(GRANTS[U.gr]?.email||'')} fer strax á frían aðgang, bæði í bingói og quiz.</p>`}[U.arm]}<div class="row"><button class="btn pri" data-a="yes">Já</button><button class="btn" data-a="keep">Hætta við</button></div></div></div>`:'';
+function umsjon(){
+  const l=Object.entries(USERS).map(([u,x])=>({u,email:String(x.email||''),name:String(x.name||''),last:+x.last||0,first:+x.first||0,g:GRANTS[ekey(x.email)],q:INFO[u]})).sort((a,b)=>b.last-a.last),own=x=>x.email===CONFIG.adminEmail.toLowerCase(),day=now()-864e5;
+  const PH={setup:'Í undirbúningi',play:'Í leik',tie:'Bráðabani',end:'Leik lokið'},gr=Object.entries(GRANTS).sort((a,b)=>(+b[1].until||0)-(+a[1].until||0));
+  const k=[['Notendur',l.length],['Virkir síðasta sólarhring',l.filter(x=>x.last>day).length],['Með greiddan aðgang',l.filter(x=>valid(x.g)&&!own(x)).length],['Quiz síðasta sólarhring',l.filter(x=>x.q?.t>day).length]];
+  return `<section class="band"><div class="wrap stack" style="gap:clamp(20px,3vw,40px)"><div><h2>Umsjón</h2><p class="mut">Aðeins þú sem eigandi sérð þessa síðu. Aðgangurinn er sameiginlegur með bingóinu: það sem þú veitir hér gildir líka þar, og öfugt.</p>${ask?`<p class="bad" role="alert">${esc(ask)}</p>`:''}</div>
+  <div class="kpis four">${k.map(x=>`<div class="kpi"><span>${x[0]}</span><strong>${x[1]}</strong></div>`).join('')}</div>
+  <div class="panel" id="grp"><h2>Veita aðgang</h2><form id="gr" class="row"><label class="ge">Google-netfang<input class="inp wide" id="grE" type="email" autocomplete="off" placeholder="netfang@gmail.com" value="${v('grE')}"></label>
+   <label>Flokkur<br><select class="inp" id="grT">${Object.entries(TIERS).map(([a,b])=>`<option value="${a}" ${U.d.grT===a?'selected':''}>${b.n}</option>`).join('')}</select></label>
+   <label>Gildistími<br><select class="inp" id="grD">${[[1,'1 sólarhringur'],[3,'3 sólarhringar'],[7,'7 sólarhringar'],[30,'30 sólarhringar']].map(x=>`<option value="${x[0]}" ${+(U.d.grD||3)===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select></label><button class="btn pri">Veita aðgang</button></form><p role="status">${esc(gmsg)}</p>
+   <ul class="names">${gr.map(([a,g])=>`<li><span style="padding:8px 0">${esc(g.email||a.replace(/,/g,'.'))}<small>${esc(TIERS[g.plan]?.n||g.plan)}, ${g.until>now()?'gildir til':'rann út'} ${fmt(+g.until)}</small></span><button class="x" data-a="grx" data-v="${esc(a)}" aria-label="Eyða aðgangi ${esc(g.email)}">Eyða</button></li>`).join('')||'<li class="mut">Enginn aðgangur skráður.</li>'}</ul></div>
+  <div class="panel"><div class="sub"><h2>Notendur</h2><strong>${l.length}</strong></div><p class="mut">Allir sem hafa skráð sig inn sem stjórnendur í bingói eða quiz, nýjasta innskráning efst.</p>
+   <ul class="names us">${l.map(x=>`<li><span>${esc(x.name||x.email)}<small>${esc(x.email)}</small></span><span>${own(x)?'Eigandi':esc(tier(x.g))}<small>${valid(x.g)&&!own(x)?'til '+fmt(+x.g.until):x.last?'Síðast '+fmt(x.last):''}</small></span><span>${x.q?`${+x.q.n||0} / ${own(x)?MAX:valid(x.g)?+x.g.players:FREE} í quiz`:'Ekkert quiz'}<small>${x.q?esc(PH[x.q.ph]||'')+(x.q.t?', '+fmt(+x.q.t):''):''}</small></span>${own(x)?'<span></span>':`<button class="btn" data-a="grf" data-v="${esc(x.email)}">Veita aðgang</button>`}</li>`).join('')||'<li class="mut">Enginn enn.</li>'}</ul></div></div></section>${dlg()}`}
+
+function admin(){
+  const box=x=>`<section class="band"><div class="wrap stack" style="gap:clamp(20px,3vw,40px)">${ask?`<p class="bad" role="alert">${esc(ask)}</p>`:''}${x}</div></section>${dlg()}`;
+  const teams=`<div class="panel"><div class="sub"><h2>${W()}</h2><strong>${active().length} / ${lim()}</strong></div>
    <label class="row" style="flex-wrap:nowrap"><input type="checkbox" id="opin" ${S.opin?'checked':''}>Opið fyrir skráningu</label>
    <ul class="names">${active().map(i=>`<li><span class="no">${S.teams[i].no}</span>${nm(i)}<button class="x" data-a="rm" data-v="${i}" aria-label="Taka út ${nm(i)}">Taka út</button></li>`).join('')||'<li class="mut">Enginn skráður enn. Opnaðu sýninguna og láttu skanna QR-kóðann.</li>'}</ul><p class="mut">Ef sími deyr skannar ${T()?'liðið':'spilarinn'} QR-kóðann hér að neðan með öðrum síma, slær inn númerið og heldur stigunum.</p><details id="qrd" ${U.qrd?'open':''}><summary>QR-kóði</summary><div class="qr" style="width:220px">${qr()}</div><p style="margin-top:10px"><button class="btn" data-a="copy">Afrita hlekk fyrir spilara</button></p><p role="status" class="mut">${esc(cmsg)}</p></details><div><button class="btn" data-a="eve">Nýtt kvöld</button></div></div>`;
   if(S.phase==='setup'){
-    const n=S.pick.length,a=active().length,ok=n===S.n&&a>=2;
+    const n=S.pick.length,a=active().length,ok=n===S.n&&a>=2&&a<=lim();
     return box(`<div class="two"><div class="stack" style="gap:20px"><div class="panel"><h2>Nýr leikur</h2>
     <fieldset><legend>Hverjir keppa?</legend><div class="radio">${[['lid','Lið, einn sími á lið'],['ein','Einstaklingar']].map(x=>`<label><input type="radio" name="mode" id="m-${x[0]}" value="${x[0]}" ${S.mode===x[0]?'checked':''}>${x[1]}</label>`).join('')}</div></fieldset>
     <fieldset><legend>Fjöldi spurninga</legend><div class="radio num">${[10,15,20].map(x=>`<label><input type="radio" name="n" id="n-${x}" value="${x}" ${S.n===x?'checked':''}>${x}</label>`).join('')}</div></fieldset>
     <label>Tími til að svara <select class="inp" id="time">${[10,15,20,30,45,60].map(x=>`<option value="${x}" ${x===S.time?'selected':''}>${x} sekúndur</option>`).join('')}</select></label>
-    <p class="${ok?'':'bad'}">${ok?`Tilbúið: ${n} spurningar og ${a} ${T()?'lið':'spilarar'}.`:n<S.n?`Það vantar ${S.n-n} í viðbót til að ná ${S.n} spurningum.`:`Það þurfa að minnsta kosti ${T()?'tvö lið':'tveir spilarar'} að skrá sig.`}</p><div class="row"><button class="btn pri" data-a="start" ${ok?'':'disabled'}>Byrja leikinn</button><a class="btn" href="#syning">Opna sýningu með QR-kóða</a></div></div>${teams}</div>
+    <p class="${ok?'':'bad'}">${ok?`Tilbúið: ${n} spurningar og ${a} ${T()?'lið':'spilarar'}.`:n<S.n?`Það vantar ${S.n-n} í viðbót til að ná ${S.n} spurningum.`:a>lim()?`Aðgangurinn nær yfir ${lim()} ${T()?'lið':'spilara'}. Taktu ${a-lim()} út til að byrja.`:`Það þurfa að minnsta kosti ${T()?'tvö lið':'tveir spilarar'} að skrá sig.`}</p>${isOwner||!grantLoaded?'':`<p class="mut">${esc(limTxt())}</p>`}<div class="row"><button class="btn pri" data-a="start" ${ok?'':'disabled'}>Byrja leikinn</button><a class="btn" href="#syning">Opna sýningu með QR-kóða</a></div></div>${teams}</div>
     <div class="stack" style="gap:20px"><div class="panel"><h2>Skrifa eigin spurningu</h2><form id="oq" class="stack"><label>Spurning<textarea class="inp wide" id="oq-q" rows="2" maxlength="160">${v('oq-q')}</textarea></label>
     <p>Merktu við rétta svarið.</p>${[0,1,2,3].map(i=>`<div class="oq"><input type="radio" name="oqr" id="oq-r${i}" value="${i}" aria-label="${LT[i]} er rétt" ${U.d.oqr==i?'checked':''}><input class="inp wide" id="oq-${i}" maxlength="60" autocomplete="off" aria-label="Svar ${LT[i]}" placeholder="Svar ${LT[i]}" value="${v('oq-'+i)}"></div>`).join('')}
     <div><button class="btn pri">Bæta spurningu við</button></div><p role="status">${esc(omsg)}</p></form></div>
@@ -2637,10 +2670,10 @@ function paint(){
 }
 let last='',lastV='';
 function draw(force){
-  const w=view();document.body.className=w==='h'?'show':w==='p'?'solo':w==='l'?'solo out':'';
+  const w=view();document.body.className=(isOwner?'own ':'')+(w==='h'?'show':w==='p'?'solo':w==='l'?'solo out':'');
   document.querySelectorAll('.tabs a').forEach(b=>b.setAttribute('aria-current',b.dataset.v===w?'page':'false'));
   $('sync').textContent=live?'Í beinni':'Tengist…';
-  let h;if(w==='l')h=auth?login():load('Tengist…');else if(w==='p')h=phone();else h=S?(w==='h'?hall():admin()):load(ask||'Sæki leikinn…');
+  let h;if(w==='l')h=auth?login():load('Tengist…');else if(w==='p')h=phone();else h=S?(w==='h'?hall():w==='u'?umsjon():admin()):load(ask||'Sæki leikinn…');
   if(h!==last||force===true){const f=document.activeElement,id=f?.id;let a=null;try{a=[f.selectionStart,f.selectionEnd]}catch{}
     $('main').innerHTML=h;last=h;const n=id&&$(id);if(n){n.focus({preventScroll:true});try{if(a&&a[0]!=null)n.setSelectionRange(...a)}catch{}}
     const g=w+(PUB?.k||'')+(PUB?.st||'');if(w==='p'&&g!==lastV)scrollTo(0,0);if(w!=='p'&&w!==lastV[0])scrollTo(0,0);lastV=g}
@@ -2657,6 +2690,10 @@ function tick(){
   if(now()>c.end+600)once('L','open',shut); // smá svigrúm fyrir hæga síma
   else if(all&&c.end-now()>3000)once('S','open',()=>{cur().end=Math.min(cur().end,now()+3000)}); // allir búnir: 3 sek. til að skipta um skoðun
 }
+const uidOf=e=>Object.keys(USERS).find(u=>String(USERS[u].email||'').toLowerCase()===String(e||'').toLowerCase());
+async function give(e,k,days){const T=TIERS[k],g={plan:k,players:T.players,cards:T.cards,until:Date.now()+days*864e5};
+  try{await db.ref('grants/'+ekey(e)).set({email:e,...g});const u=uidOf(e);if(u)await db.ref('games/'+u+'/limits').set(g);delete U.d.grE;saveU();
+    gmsg=`${e} fékk ${T.n} aðgang til ${fmt(g.until)}, bæði í bingói og quiz.`+(u?'':' Hann opnast þegar viðkomandi skráir sig inn.')}catch(x){gmsg='Tókst ekki ('+(x.code||x.message)+').'}draw(true)}
 const drop=async p=>{try{await db.ref(Q(p)).remove()}catch(e){fail(e)}};
 const act={
   signin(){msg='';auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>{msg='Innskráning mistókst: '+(e.code||e.message);draw(true)})},
@@ -2666,7 +2703,9 @@ const act={
     if(S.phase==='tie'&&S.tb.st==='ready'){if(q?.trim())S.tb.q=q.trim();if(a!=null&&a!=='')S.tb.a=+a}step()}).then(()=>{delete U.d.tbq;delete U.d.tba;saveU()})},
   ans(x){send(+x)},hv(){mut(()=>{S.hv=S.hv?'':1})},
   new(){U.arm='new'},eve(){U.arm='eve'},stop(){U.arm='stop'},rm(x){U.arm='rm';U.rm=+x},keep(){U.arm=''},
+  grf(e){U.d.grE=e;gmsg='';setTimeout(()=>{$('grp')?.scrollIntoView({block:'start'});$('grE')?.focus()})},grx(k){U.arm='gr';U.gr=k},
   yes(){const a=U.arm,r=U.rm;U.arm='';
+    if(a==='gr'){const k=U.gr,g=GRANTS[k]||{},u=uidOf(g.email);(async()=>{try{await db.ref('grants/'+k).remove();if(u)await db.ref('games/'+u+'/limits').set({plan:'fritt',players:5,cards:2,until:4102444800000});gmsg=(g.email||'')+' er nú á fríum aðgangi.'}catch(e){gmsg='Tókst ekki ('+(e.code||e.message)+').'}draw(true)})()}
     if(a==='new')mut(()=>{S={...setup(S),teams:S.teams,dev:S.dev,kodi:S.kodi,opin:S.opin};redraw()});
     if(a==='stop')mut(()=>{if(S.phase!=='play')return false;if(S.st!=='shown'){S.log=S.log.slice(0,S.i);S.i=S.log.length-1;S.st='shown'}else S.log=S.log.slice(0,S.i+1);finish()});
     if(a==='rm'){let k=[];mut(()=>{if(!S.teams[r])return false;S.teams[r].out=true;k=[];for(const u in S.dev)if(S.dev[u].t===r){k.push(u);delete S.dev[u]}}).then(()=>k.forEach(u=>drop('me/'+u)))}
@@ -2681,8 +2720,9 @@ function send(c){if(!PUB||PUB.st!=='open')return;msg='';sending=true;
   db.ref(Q('ans/')+uid).set({k:PUB.k,c,t:firebase.database.ServerValue.TIMESTAMP}).then(()=>{sending=false;draw(true)},e=>{console.error(e);sending=false;msg='Svarið barst of seint.';draw(true);setTimeout(()=>{msg='';draw(true)},4000)});draw(true)}
 function join(o){msg='';if(ME?.e)ME=null;joinT=now();db.ref(Q('join/')+uid).set({k:code(),t:firebase.database.ServerValue.TIMESTAMP,...o}).catch(e=>{console.error(e);joinT=0;msg='Skráning tókst ekki. Skannaðu QR-kóðann á skjánum aftur.';draw(true)});draw(true)}
 addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled){act[b.dataset.a](b.dataset.v);saveU();draw(true)}wake()});
-addEventListener('input',e=>{const x=e.target;if(['name','no','tgv','tbq','tba'].includes(x.id)||/^oq-[q0-3]$/.test(x.id)){U.d[x.id]=x.value;saveU()}});
+addEventListener('input',e=>{const x=e.target;if(['name','no','tgv','tbq','tba','grE'].includes(x.id)||/^oq-[q0-3]$/.test(x.id)){U.d[x.id]=x.value;saveU()}});
 addEventListener('change',e=>{const x=e.target,y=x.value;
+  if(x.id==='grT'||x.id==='grD'){U.d[x.id]=y;return saveU()}
   if(x.name==='oqr'){U.d.oqr=y;return saveU()}
   if(x.name==='mode')mut(()=>{S.mode=y;S.time=y==='lid'?30:20});else if(x.id==='time')mut(()=>{S.time=+y});
   else if(x.name==='n'){qmsg='';mut(()=>{S.n=+y;fit();fillUp()})}
@@ -2694,6 +2734,7 @@ addEventListener('change',e=>{const x=e.target,y=x.value;
 addEventListener('submit',e=>{e.preventDefault();const id=e.target.id;
   if(id==='join'){const n=$('name').value.trim();if(!n){msg='Skrifaðu nafn.';ME=null;return draw(true)}join({n})}
   if(id==='back'){const n=+$('no').value;if(!(n>=1000&&n<=9999)){msg='Númerið er fjórir tölustafir.';ME=null;return draw(true)}join({no:n})}
+  if(id==='gr'){const m=$('grE').value.trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){gmsg='Sláðu inn gilt netfang.';return draw(true)}give(m,$('grT').value,+$('grD').value)}
   if(id==='tg'){const n=$('tgv').value;if(n!==''&&isFinite(+n)){U.d.tgv='';saveU();send(+n)}}
   if(id==='oq'){const q=$('oq-q').value.trim(),o=[0,1,2,3].map(i=>$('oq-'+i).value.trim()),r=U.d.oqr;omsg='';
     if(!q||o.some(x=>!x)){omsg='Fylltu út spurninguna og öll fjögur svörin.';return draw(true)}if(r==null){omsg='Merktu við rétta svarið.';return draw(true)}
@@ -2705,11 +2746,12 @@ addEventListener('visibilitychange',()=>{wake();draw()});
 
 // ---- Firebase ----
 let subs={};
-const sub=(k,p,fn)=>{if(subs[k])return;const r=db.ref(p);subs[k]=r;r.on('value',s=>fn(s.val()),e=>{console.error(k,e);delete subs[k];if(k==='g'||k==='pub'){ask=msg='Firebase hafnaði lestri. Reglurnar vantar líklega.'}draw(true)})};
+const sub=(k,p,fn)=>{if(subs[k])return;const r=db.ref(p);subs[k]=r;r.on('value',s=>fn(s.val()),e=>{console.error(k,e);delete subs[k];if(k==='grant'){grantLoaded=true;run()}if(k==='g'||k==='pub'){ask=msg='Firebase hafnaði lestri. Reglurnar vantar líklega.'}draw(true)})};
 const unsub=()=>{for(const k in subs)subs[k].off();subs={}};
 async function wire(){
   const u=auth.currentUser;unsub();gLoaded=meLoaded=false;lastG=S=PUB=ME=MYA=null;ANS={};JOIN={};joinT=0;
   isAdmin=!!(u&&!u.isAnonymous&&u.emailVerified&&u.email);uid=u?u.uid:null;gid=solo()?info()[1]||'':isAdmin?uid:'';busy.clear();
+  isOwner=isAdmin&&u.email.toLowerCase()===CONFIG.adminEmail.toLowerCase();GRANT=null;grantLoaded=false;USERS={};GRANTS={};INFO={};infoSent='';
   if(solo()&&!gid)return draw(true);
   if(solo()){
     if(!u){draw();try{await auth.signInAnonymously()}catch(e){msg='Tenging mistókst ('+(e.code||'')+'). Endurhlaðið síðuna.';draw(true)}return}
@@ -2717,7 +2759,10 @@ async function wire(){
     sub('me',Q('me/')+uid,x=>{ME=x;meLoaded=true;if(x){joinT=0;msg='';if(x.i!=null){delete U.d.name;delete U.d.no;saveU()}}draw(true)});
     sub('mya',Q('ans/')+uid,x=>{MYA=x;draw()});
   }else if(isAdmin){
-    sub('g',Q('g'),x=>{lastG=x;S=readS();if(!x){if(!gLoaded){gLoaded=true;mut(()=>{})}return}gLoaded=true;draw();run()});
+    db.ref('users/'+uid).update({email:u.email.toLowerCase(),name:(u.displayName||'').slice(0,60),last:firebase.database.ServerValue.TIMESTAMP}).then(()=>db.ref('users/'+uid+'/first').transaction(x=>x||Date.now())).catch(e=>console.error(e));
+    if(isOwner){const o=(k,p,f)=>sub(k,p,x=>{f(x||{});if(view()==='u')draw()});o('users','users',x=>{USERS=x});o('grants','grants',x=>{GRANTS=x});o('info','quizinfo',x=>{INFO=x})}
+    else sub('grant','grants/'+ekey(u.email),x=>{GRANT=x;grantLoaded=true;draw();run()});
+    sub('g',Q('g'),x=>{lastG=x;S=readS();if(!x){if(!gLoaded){gLoaded=true;mut(()=>{})}return}gLoaded=true;report();draw();run()});
     sub('ans',Q('ans'),x=>{ANS=x||{};if(S&&(S.phase==='play'||S.phase==='tie'))paint()});
     sub('join',Q('join'),x=>{JOIN=x||{};run()});
   }
