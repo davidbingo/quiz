@@ -28,13 +28,13 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}:f
 <style>
 .top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;padding:10px max(4vw,16px)}
-.brand{display:flex;align-items:center;gap:10px;margin-right:auto}.brand h1{font-size:22px;font-weight:900}.logo{display:flex;gap:4px}.logo span{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto}.brand h1{font-size:22px;font-weight:900}h1.logo{gap:4px;font-size:17px;line-height:1}.logo span{flex:none}.logo span{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900}
 .tabs{display:flex;gap:4px;background:var(--pan);padding:4px;border-radius:999px}.tabs a{display:grid;place-items:center;text-decoration:none;color:inherit;border:0;background:none;padding:9px 16px;border-radius:999px;font-weight:700;font-size:15px;min-height:44px}.tabs [aria-current=page]{background:var(--ink);color:var(--bg)}
 .sync{font-size:13px;color:var(--mut)}body.show .top{display:none}
 @media(max-width:600px){.tabs{width:100%}.tabs a{flex:1;padding:9px 4px}}
 </style>
 <header class="top"><div class="wrap">
-<div class="brand"><div class="logo" aria-hidden="true"><span style="background:var(--B)">A</span><span style="background:var(--I)">B</span><span style="background:var(--O);color:#17151f">C</span><span style="background:var(--G)">D</span></div><h1>Pub quiz</h1></div>
+<h1 class="brand logo" aria-label="Pub quiz"><span aria-hidden="true" style="background:var(--I)">P</span><span aria-hidden="true" style="background:var(--O);color:#17151f">U</span><span aria-hidden="true" style="background:var(--G)">B</span><span aria-hidden="true" style="background:var(--N);margin-left:10px">Q</span><span aria-hidden="true" style="background:var(--B)">U</span><span aria-hidden="true" style="background:var(--I)">I</span><span aria-hidden="true" style="background:var(--O);color:#17151f">Z</span></h1>
 <nav class="tabs"><a href="#stjorn" data-v="s">Stjórnborð</a><a href="#syning" data-v="h">Sýning</a><a href="#umsjon" data-v="u">Umsjón</a></nav>
 <div class="sync" id="sync">Tengist…</div><button class="x" data-a="signout" id="signout">Skrá út</button></div></header>
 <style>
