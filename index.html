@@ -70,7 +70,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}:f
 .radio.num label{flex-basis:70px}summary{cursor:pointer;font-weight:700;min-height:44px;display:list-item;padding:10px 0}
 .oq{display:flex;gap:10px;align-items:center}
 .ov{position:fixed;inset:0;background:rgba(10,6,20,.55);display:grid;place-items:center;z-index:30;padding:16px}.dlg{background:var(--bg);border-radius:22px;padding:24px;max-width:420px;display:grid;gap:14px}
-body:not(.own) .tabs [data-v=u]{display:none}.kpis.four{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}#gr{align-items:end}.ge{flex:1 1 240px}.us li{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1.1fr) auto;gap:6px 16px;padding:10px 0;overflow-wrap:anywhere}@media(max-width:700px){.us li{grid-template-columns:1fr 1fr}.us li>:first-child{grid-column:1/-1}.us li .btn{grid-column:1/-1;justify-self:start}}.ft{font-size:min(2.6vh,1.5vw);font-weight:600}@media(max-width:900px){.ft{font-size:15px}}a.btn{display:inline-grid;place-items:center;text-decoration:none;color:inherit}a.btn.pri{color:#fff}body.solo .tabs,body.solo #signout,body.solo .sync{display:none}.nr{margin-left:auto;flex:none;font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}.off{background:var(--I);color:#fff;text-align:center;padding:6px 16px;font-weight:700}
+body:not(.own) .tabs [data-v=u]{display:none}.kpis.four{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}#gr{align-items:end}.ge{flex:1 1 240px}.us li{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1.1fr) auto;gap:6px 16px;padding:10px 0;overflow-wrap:anywhere}@media(max-width:700px){.us li{grid-template-columns:1fr 1fr}.us li>:first-child{grid-column:1/-1}.us li .btn{grid-column:1/-1;justify-self:start}}.tv{min-height:100vh;display:grid;place-items:center;text-align:center;padding:4vh 6vw}.tv h2{font-size:clamp(28px,4vw,60px)}.tv p{font-size:clamp(17px,2vw,32px)}.pcode{font-size:clamp(56px,13vw,220px);font-weight:900;line-height:1.1;letter-spacing:.04em;font-variant-numeric:tabular-nums}.ft{font-size:min(2.6vh,1.5vw);font-weight:600}@media(max-width:900px){.ft{font-size:15px}}a.btn{display:inline-grid;place-items:center;text-decoration:none;color:inherit}a.btn.pri{color:#fff}body.solo .tabs,body.solo #signout,body.solo .sync{display:none}.nr{margin-left:auto;flex:none;font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}.off{background:var(--I);color:#fff;text-align:center;padding:6px 16px;font-weight:700}
 /* Sími */
 .ph{max-width:480px;margin:auto}.pbar{display:flex;align-items:center;gap:14px;padding:12px max(4vw,16px);background:var(--pan)}.pbar .ball{--s:58px}.pbar strong{font-size:19px;display:block;line-height:1.2;overflow-wrap:anywhere}.pbar label{margin-left:auto;font-size:13px;color:var(--mut);max-width:42%}.pbar .inp{display:block;color:var(--ink);width:100%}
 .time{height:12px;border-radius:9px;background:var(--pan);overflow:hidden}.time i{display:block;height:100%;background:var(--I);border-radius:9px;transition:width .25s linear}
@@ -79,6 +79,72 @@ body:not(.own) .tabs [data-v=u]{display:none}.kpis.four{grid-template-columns:re
 .hist{display:flex;flex-wrap:wrap;gap:5px}.hist span{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:var(--pan);color:var(--mut)}.hist .y{background:var(--G);color:#fff}
 .try{border-top:2px dashed var(--line);padding-top:14px;margin-top:6px}
 </style>
+<style>@supports not (color:light-dark(#000,#fff)){:root{--bg:#ffffff;--ink:#17151f;--mut:#5f5b6b;--line:#e7e4ee;--pan:#f4f2f8;--paper:#ffffff;--red:#c9201a;--B:#1f5fd6;--I:#e2342d;--N:#7a52c7;--G:#0d8049;--O:#f0a500}}
+@supports not (width:min(1px,2px)){
+/* Sama útlit og Bingó og Félagsvist: litkúlur, Rubik, ávöl spjöld */
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#17151f;--mut:#5f5b6b;--line:#e7e4ee;--pan:#f4f2f8;--paper:#ffffff;--red:#c9201a;--B:#1f5fd6;--I:#e2342d;--N:#7a52c7;--G:#0d8049;--O:#f0a500}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.15;text-wrap:balance}h2{font-size:3vw;font-weight:800}h3{font-size:17px}
+.band{padding:3.5vw 4vw}.wrap{max-width:1240px;margin:0 auto}.stack{display:grid;gap:14px;align-content:start}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--B);outline-offset:2px}
+.btn{min-height:44px;padding:10px 18px;border-radius:999px;border:2px solid var(--line);background:var(--paper);font-weight:700}.btn.pri{background:var(--I);border-color:var(--I);color:#fff}.btn:disabled{opacity:.45;cursor:default}
+.inp{min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--paper);font-size:16px;max-width:100%}.wide{width:100%}
+.mut{color:var(--mut)}.bad{color:var(--red);font-weight:700}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sub{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;padding:10px 4vw}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto}.brand h1{font-size:22px;font-weight:900}h1.logo{gap:4px;font-size:17px;line-height:1}.logo span{flex:none}.logo span{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900}
+.tabs{display:flex;gap:4px;background:var(--pan);padding:4px;border-radius:999px}.tabs a{display:grid;place-items:center;text-decoration:none;color:inherit;border:0;background:none;padding:9px 16px;border-radius:999px;font-weight:700;font-size:15px;min-height:44px}.tabs [aria-current=page]{background:var(--ink);color:var(--bg)}
+.sync{font-size:13px;color:var(--mut)}body.show .top{display:none}
+@media(max-width:600px){.tabs{width:100%}.tabs a{flex:1;padding:9px 4px}}
+
+
+.ball{--c:var(--B);--s:64px;width:var(--s);height:var(--s);border-radius:50%;flex:none;display:grid;place-items:center;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.55),transparent 34%),radial-gradient(circle at 50% 60%,var(--c),color-mix(in srgb,var(--c) 70%,#000) 100%);box-shadow:0 calc(var(--s)*.06) calc(var(--s)*.14) rgba(0,0,0,.22)}
+.ball b{width:64%;height:64%;border-radius:50%;background:#fff;color:#17151f;display:grid;place-items:center;line-height:1;font-weight:900;font-size:calc(var(--s)*.36);font-variant-numeric:tabular-nums}
+.ball.pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{from{transform:scale(.4) rotate(-90deg);opacity:0}}
+/* Sýning */
+#hall{min-height:100vh;height:100vh;display:grid;grid-template-columns:minmax(0,28fr) minmax(0,72fr);grid-template-rows:minmax(0,1fr);gap:2.4vw;padding:2.6vh 2.4vw;overflow:hidden}
+.sl{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2vh;border-radius:3vh;background:var(--pan);padding:2.5vh 1.5vw;text-align:center}
+.sl .big{--s:20vw}.op>span{flex:1;overflow-wrap:anywhere}.op.long{font-size:2.05vw}.scnt{white-space:nowrap}.last{margin-top:3vh;gap:2vw}.last .qr{width:20vw}.scnt{font-weight:800;font-size:2.1vw;line-height:1.2}
+.sbtn{display:grid;gap:1.2vh;width:420px}.sbtn .btn{font-size:1.5vw;min-height:44px}
+.slinks{display:flex;gap:18px}.slinks button,.slinks a{border:0;background:none;color:var(--mut);font-size:14px;text-decoration:underline;text-underline-offset:3px;min-height:44px}
+.sr{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:3vh}
+.ask{display:grid;align-content:center;gap:1.6vh}.ask h2{font-size:4.3vw;font-weight:900}.ask p{font-size:2vw;font-weight:700}
+.ops{display:grid;grid-template-columns:1fr 1fr;gap:2vh 1.4vw}
+.op{position:relative;overflow:hidden;display:flex;align-items:center;gap:1.2vw;background:var(--pan);border-radius:2.4vh;padding:2vh 1.4vw;min-height:19vh;font-size:2.6vw;font-weight:800;line-height:1.15}.op .ball{--s:6.4vw}.op>*{position:relative}.op i{position:absolute;bottom:0;left:0;height:1vh;background:var(--c)}.op em{margin-left:auto;font-style:normal;font-weight:900}
+.op.right{background:var(--G);color:#fff}.op.right i{background:#fff}.op.wrong{opacity:.5}
+.lst{display:grid;grid-template-columns:repeat(var(--k),minmax(0,1fr));grid-auto-flow:column;grid-template-rows:repeat(var(--r),minmax(0,1fr));gap:1.2vh 1.4vw}
+.pl{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--pan);border-radius:1.6vh;padding:.6vh 1.4vw;max-height:14vh;font-size:2.2vw;line-height:1.15;font-weight:700}.pl b{font-weight:900;font-size:1.25em;font-variant-numeric:tabular-nums}.pl span{overflow-wrap:anywhere}.pl.first{background:color-mix(in srgb,var(--O) 45%,var(--pan))}
+.qr{width:24vw;background:#fff;border-radius:2vh;padding:1vh;line-height:0}.qr svg{width:100%;height:auto}.url{font-size:1.1vw;overflow-wrap:anywhere}.wn{font-size:3vw;font-weight:900;overflow-wrap:anywhere}.slinks a{display:grid;place-items:center}
+@media (max-width:900px),(max-aspect-ratio:1/1){#hall{height:auto;min-height:0;grid-template-rows:none;grid-template-columns:minmax(0,1fr);gap:16px;padding:16px;overflow:visible}.sl{padding:18px 16px;gap:12px;border-radius:22px}.sl .big{--s:130px}.scnt{font-size:20px}.sbtn .btn{font-size:17px;min-height:50px}.sr{grid-template-rows:auto;gap:16px}.ask h2{font-size:28px}.ask p{font-size:16px}.ops{gap:10px}.op{min-height:72px;font-size:19px;padding:12px;gap:12px;border-radius:16px}.op .ball{--s:48px}.op i{height:6px}.lst{grid-auto-flow:row;grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:6px}.pl{font-size:17px;padding:9px 12px;border-radius:12px}.qr{width:70vw}.last .qr{width:180px}.scnt{white-space:normal}.op.long{font-size:18px}.url{font-size:14px}}
+@media(max-width:560px){.ops{grid-template-columns:minmax(0,1fr)}}
+/* Stjórnborð */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3vw;align-items:start}@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.panel{border:2px solid var(--line);border-radius:22px;padding:2.5vw;display:grid;gap:14px;align-content:start}.panel .lst{display:grid;grid-auto-flow:row;grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:6px}.panel .pl{font-size:16px;padding:8px 12px;border-radius:12px;max-height:none}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.kpi{background:var(--pan);border-radius:14px;padding:12px}.kpi span{display:block;font-size:13px;color:var(--mut)}.kpi strong{font-size:24px;font-weight:900;line-height:1.2}
+.sm{list-style:none;margin:0;padding:0;display:grid;gap:6px}.sm li{display:flex;gap:10px;align-items:center;background:var(--pan);border-radius:12px;padding:8px 12px;font-weight:500}.sm .ball{--s:32px;box-shadow:none}.sm li.right{background:color-mix(in srgb,var(--G) 24%,var(--pan));font-weight:700}.sm em{margin-left:auto;font-style:normal;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{background:var(--pan);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:700}.chips .ok{background:var(--G);color:#fff}
+.names{list-style:none;padding:0;margin:0}.names li{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);font-weight:500;min-height:48px}.names .x{margin-left:auto;flex:none}.x{border:0;background:none;color:var(--mut);font-size:14px;min-height:44px;padding:0 8px;border-radius:10px}.x:hover{color:var(--red)}
+.names label{display:flex;gap:12px;align-items:center;flex:1;padding:8px 0;cursor:pointer}input[type=checkbox],input[type=radio]{width:22px;height:22px;flex:none;accent-color:var(--I);margin:0}.names small{display:block;color:var(--mut);font-size:13px}
+.no{font-variant-numeric:tabular-nums;font-size:14px;background:var(--pan);border-radius:8px;padding:2px 8px;font-weight:700}
+.radio{display:flex;gap:10px;flex-wrap:wrap}.radio label{flex:1 1 130px;display:flex;gap:10px;align-items:center;padding:8px 14px;border:2px solid var(--line);border-radius:12px;min-height:48px}fieldset{border:0;padding:0;margin:0}legend{padding:0;margin-bottom:6px;font-weight:700}
+.radio.num label{flex-basis:70px}summary{cursor:pointer;font-weight:700;min-height:44px;display:list-item;padding:10px 0}
+.oq{display:flex;gap:10px;align-items:center}
+.ov{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(10,6,20,.55);display:grid;place-items:center;z-index:30;padding:16px}.dlg{background:var(--bg);border-radius:22px;padding:24px;max-width:420px;display:grid;gap:14px}
+body:not(.own) .tabs [data-v=u]{display:none}.kpis.four{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}#gr{align-items:end}.ge{flex:1 1 240px}.us li{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1.1fr) auto;gap:6px 16px;padding:10px 0;overflow-wrap:anywhere}@media(max-width:700px){.us li{grid-template-columns:1fr 1fr}.us li>:first-child{grid-column:1/-1}.us li .btn{grid-column:1/-1;justify-self:start}}.tv{min-height:100vh;display:grid;place-items:center;text-align:center;padding:4vh 6vw}.tv h2{font-size:4vw}.tv p{font-size:2vw}.pcode{font-size:13vw;font-weight:900;line-height:1.1;letter-spacing:.04em;font-variant-numeric:tabular-nums}.ft{font-size:1.5vw;font-weight:600}@media(max-width:900px){.ft{font-size:15px}}a.btn{display:inline-grid;place-items:center;text-decoration:none;color:inherit}a.btn.pri{color:#fff}body.solo .tabs,body.solo #signout,body.solo .sync{display:none}.nr{margin-left:auto;flex:none;font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}.off{background:var(--I);color:#fff;text-align:center;padding:6px 16px;font-weight:700}
+/* Sími */
+.ph{max-width:480px;margin:auto}.pbar{display:flex;align-items:center;gap:14px;padding:12px 4vw;background:var(--pan)}.pbar .ball{--s:58px}.pbar strong{font-size:19px;display:block;line-height:1.2;overflow-wrap:anywhere}.pbar label{margin-left:auto;font-size:13px;color:var(--mut);max-width:42%}.pbar .inp{display:block;color:var(--ink);width:100%}
+.time{height:12px;border-radius:9px;background:var(--pan);overflow:hidden}.time i{display:block;height:100%;background:var(--I);border-radius:9px;transition:width .25s linear}
+.pick{display:grid;gap:10px}.pick button{display:flex;align-items:center;gap:14px;text-align:left;border:3px solid var(--line);background:var(--paper);border-radius:18px;padding:10px 14px;min-height:68px;font-size:18px;font-weight:700;line-height:1.2}.pick .ball{--s:44px}.pick [aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 20%,var(--paper))}.pick .right{border-color:var(--G);background:color-mix(in srgb,var(--G) 24%,var(--paper))}.pick button:disabled{cursor:default}
+.res{border-radius:22px;padding:18px;background:var(--pan);font-weight:500}.res strong{display:block;font-size:34px;font-weight:900;line-height:1.1}.res.y{background:var(--G);color:#fff}
+.hist{display:flex;flex-wrap:wrap;gap:5px}.hist span{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:var(--pan);color:var(--mut)}.hist .y{background:var(--G);color:#fff}
+.try{border-top:2px dashed var(--line);padding-top:14px;margin-top:6px}
+}
+@supports not (color:color-mix(in srgb,red,blue)){.ball{background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.55),transparent 34%),var(--c)}.pl.first{background:#f3d48a}.pick .right,.sm li.right{background:#cfe8da}.pick [aria-pressed=true]{background:var(--pan)}}</style>
 <main id="main"></main>
 <script>
 /* Firebase-verkefnið bingo2-57594, sama og bingo2 notar */
@@ -2391,471 +2457,1454 @@ var qrcode = function() {
 
 </script>
 <script>
-(()=>{
-"use strict";
-// ---- Spurningabanki: [flokkur, spurning, fjórir möguleikar, númer rétta svarsins (0-3)] ----
-const BANK=[
-['Ísland','Hver er lengsta á Íslands?',['Jökulsá á Fjöllum','Þjórsá','Ölfusá','Skjálfandafljót'],1],
-['Heimurinn','Hver er höfuðborg Ástralíu?',['Sydney','Melbourne','Canberra','Perth'],2],
-['Menning','Hver samdi lagið við þjóðsöng Íslendinga?',['Sveinbjörn Sveinbjörnsson','Sigvaldi Kaldalóns','Páll Ísólfsson','Jón Leifs'],0],
-['Náttúra','Hvaða landspendýr var á Íslandi fyrir landnám?',['Hreindýr','Minkur','Kanína','Refur'],3],
-['Íþróttir','Hvað eru margir leikmenn í hvoru liði inni á velli í handbolta, með markverði?',['5','6','7','11'],2],
-['Saga','Hver varð fyrsti forseti Íslands?',['Ásgeir Ásgeirsson','Sveinn Björnsson','Kristján Eldjárn','Jón Sigurðsson'],1],
-['Matur','Hvert er aðalhráefnið í hummus?',['Kjúklingabaunir','Linsubaunir','Kartöflur','Eggaldin'],0],
-['Náttúra','Hvaða reikistjarna er næst sólu?',['Venus','Mars','Jörðin','Merkúr'],3],
-['Saga','Hvaða ár hófst eldgosið í Heimaey?',['1963','1970','1973','1980'],2],
-['Menning','Hver málaði Mónu Lísu?',['Michelangelo','Leonardo da Vinci','Rafael','Rembrandt'],1],
-['Heimurinn','Hvert er dýpsta stöðuvatn heims?',['Baíkalvatn','Viktoríuvatn','Tanganyikavatn','Loch Ness'],0],
-['Íþróttir','Í hvaða sæti lenti íslenska karlalandsliðið í handbolta á Ólympíuleikunum í Peking 2008?',['Fyrsta','Þriðja','Fjórða','Öðru'],3],
-['Bókmenntir','Hvaða Íslendingur fékk Nóbelsverðlaunin í bókmenntum árið 1955?',['Gunnar Gunnarsson','Halldór Laxness','Þórbergur Þórðarson','Davíð Stefánsson'],1],
-['Náttúra','Hvert er efnatákn gulls?',['Ag','Gu','Au','Fe'],2],
-['Tónlist','Í hvaða sæti lenti Selma Björnsdóttir í Eurovision árið 1999?',['Öðru','Fyrsta','Fjórða','Áttunda'],0],
-['Saga','Hvaða ár var Vigdís Finnbogadóttir fyrst kjörin forseti?',['1968','1976','1984','1980'],3],
-['Bókmenntir','Hvað hét kona Gunnars á Hlíðarenda í Njálu?',['Bergþóra','Guðrún Ósvífursdóttir','Hallgerður langbrók','Auður djúpúðga'],2],
-['Tónlist','Hvað eru margir strengir á venjulegri fiðlu?',['Þrír','Fjórir','Fimm','Sex'],1],
-['Náttúra','Hvaða lofttegund er mest af í andrúmslofti jarðar?',['Nitur','Súrefni','Koltvísýringur','Vetni'],0],
-['Heimurinn','Hver er höfuðborg Kanada?',['Toronto','Montréal','Vancouver','Ottawa'],3],
-['Ísland','Hver er stærsti jökull Íslands?',['Langjökull','Vatnajökull','Hofsjökull','Mýrdalsjökull'],1],
-['Ísland','Í hvaða landshluta er Látrabjarg?',['Á Austfjörðum','Á Norðurlandi','Á Suðurlandi','Á Vestfjörðum'],3],
-['Ísland','Við hvaða fjörð stendur Akureyri?',['Eyjafjörð','Skagafjörð','Skjálfanda','Siglufjörð'],0],
-['Ísland','Hvaða ár voru Hvalfjarðargöngin opnuð?',['1988','1994','1998','2004'],2],
-['Ísland','Hvaða eyja varð til í neðansjávargosi sem hófst árið 1963?',['Kolbeinsey','Surtsey','Papey','Málmey'],1],
-['Saga','Hver er talinn fyrsti landnámsmaður Íslands?',['Ingólfur Arnarson','Skalla-Grímur Kveldúlfsson','Eiríkur rauði','Leifur heppni'],0],
-['Saga','Hvaða ár fengu konur á Íslandi, 40 ára og eldri, kosningarétt til Alþingis?',['1908','1920','1944','1915'],3],
-['Saga','Hverjir hernámu Ísland í maí 1940?',['Bandaríkjamenn','Þjóðverjar','Bretar','Kanadamenn'],2],
-['Saga','Hvaða ár féll Berlínarmúrinn?',['1985','1987','1989','1991'],2],
-['Saga','Hver steig fyrstur manna fæti á tunglið?',['Neil Armstrong','Buzz Aldrin','Júrí Gagarín','Michael Collins'],0],
-['Saga','Hvaða farþegaskip sökk í jómfrúarferð sinni í apríl 1912?',['Lusitania','Titanic','Britannic','Queen Mary'],1],
-['Bókmenntir','Hver skrifaði bækurnar um Nonna og Manna?',['Jón Trausti','Stefán Jónsson','Ármann Kr. Einarsson','Jón Sveinsson'],3],
-['Bókmenntir','Hver skrifaði glæpasöguna Mýrina?',['Yrsa Sigurðardóttir','Ragnar Jónasson','Arnaldur Indriðason','Ævar Örn Jósepsson'],2],
-['Bókmenntir','Hver skapaði Línu Langsokk?',['Tove Jansson','Astrid Lindgren','Thorbjørn Egner','H.C. Andersen'],1],
-['Menning','Hver samdi leikritið Hamlet?',['William Shakespeare','Henrik Ibsen','August Strindberg','Molière'],0],
-['Tónlist','Með hvaða hljómsveit söng Freddie Mercury?',['Genesis','Led Zeppelin','Pink Floyd','Queen'],3],
-['Tónlist','Með hvaða hljómsveit söng Björk á níunda áratugnum?',['Stuðmönnum','Mezzoforte','Sykurmolunum','Sálinni hans Jóns míns'],2],
-['Tónlist','Frá hvaða landi er hljómsveitin ABBA?',['Noregi','Svíþjóð','Danmörku','Finnlandi'],1],
-['Tónlist','Hvað eru margar svartar nótur á venjulegu píanói með 88 nótum?',['36','32','40','52'],0],
-['Íþróttir','Í hvaða grein vann Vilhjálmur Einarsson til silfurverðlauna á Ólympíuleikunum 1956?',['Langstökki','Hástökki','Kúluvarpi','Þrístökki'],3],
-['Íþróttir','Hvað eru margar holur á golfvelli í fullri stærð?',['9','12','18','24'],2],
-['Íþróttir','Hvaða þjóð sigruðu Íslendingar í 16 liða úrslitum á EM karla í fótbolta 2016?',['Frakka','Englendinga','Portúgala','Austurríkismenn'],1],
-['Náttúra','Hvað hefur kónguló marga fætur?',['Átta','Sex','Tíu','Tólf'],0],
-['Náttúra','Hvert er stærsta dýr jarðar?',['Afríkufíll','Búrhvalur','Langreyður','Steypireyður'],3],
-['Náttúra','Hver er stærsta reikistjarnan í sólkerfinu okkar?',['Satúrnus','Neptúnus','Júpíter','Úranus'],2],
-['Náttúra','Hvaða dýr hleypur hraðast allra landdýra?',['Ljón','Blettatígur','Veðhlaupahestur','Antilópa'],1],
-['Heimurinn','Í hvaða landi er Inkaborgin Machu Picchu?',['Perú','Mexíkó','Síle','Kólumbíu'],0],
-['Heimurinn','Hvert er stærsta land í heimi að flatarmáli?',['Kína','Kanada','Bandaríkin','Rússland'],3],
-['Heimurinn','Hvað heitir gjaldmiðillinn í Japan?',['Júan','Vonn','Jen','Bat'],2],
-['Matur','Úr hvaða baunum er tófú búið til?',['Kjúklingabaunum','Sojabaunum','Nýrnabaunum','Linsubaunum'],1]
-].map((x,i)=>({id:'b'+i,k:x[0],q:x[1],o:x[2],r:x[3]}));
-const TIE=[['Hvað er Hvannadalshnúkur margir metrar á hæð?',2110],['Hvað eru mörg bein í fullorðnum manni?',206],['Hvaða ár var Alþingi stofnað?',930]];
-// ---- Potturinn Ísland 2026: flett upp í fréttum og heimildum 29. desember 2026 ----
-const Y26=[
-["Stjórnmál", "Í hvaða mánuði 2026 var kosið um hvort hefja ætti aðildarviðræður við ESB á ný?", ["Í maí", "Í júní", "Í ágúst", "Í október"], 2],
-["Stjórnmál", "Hver varð niðurstaðan í þjóðaratkvæðagreiðslunni um ESB-viðræður?", ["Já með 52,8%", "Nei með 52,8%", "Nei með 61,3%", "Já með 50,4%"], 1],
-["Stjórnmál", "Hver var kjörsóknin í þjóðaratkvæðagreiðslunni um ESB-viðræður?", ["Um 82%", "Um 62%", "Um 72%", "Um 92%"], 0],
-["Stjórnmál", "Í hvaða kjördæmi var hæst hlutfall sem sagði já við ESB-viðræðum?", ["Suðvesturkjördæmi", "Suðurkjördæmi", "Norðvesturkjördæmi", "Reykjavík norður"], 3],
-["Stjórnmál", "Hver varð borgarstjóri í Reykjavík í júní 2026?", ["Pétur Marteinsson", "Björg Magnúsdóttir", "Hildur Björnsdóttir", "Einar Þorsteinsson"], 2],
-["Stjórnmál", "Hvaða flokkar mynduðu meirihluta í borgarstjórn Reykjavíkur vorið 2026?", ["Sjálfstæðisfl., Viðreisn og Framsókn", "Sjálfstæðisflokkur og Miðflokkur", "Samfylking, Viðreisn og Píratar", "Sjálfstæðisfl., Miðfl. og Framsókn"], 0],
-["Stjórnmál", "Hver var oddviti Samfylkingarinnar í borgarstjórnarkosningunum 2026?", ["Heiða Björg Hilmisdóttir", "Pétur Marteinsson", "Dagur B. Eggertsson", "Skúli Helgason"], 1],
-["Stjórnmál", "Fyrir hvaða flokk var Ari Edwald oddviti í Reykjavík 2026?", ["Viðreisn", "Sjálfstæðisflokkinn", "Framsóknarflokkinn", "Miðflokkinn"], 3],
-["Stjórnmál", "Hvar var nýr meirihluti í Reykjavík kynntur í maí 2026?", ["Í Höfða", "Í Perlunni", "Í Viðey", "Í Hörpu"], 2],
-["Stjórnmál", "Hvað fékk Sjálfstæðisflokkurinn marga af 23 borgarfulltrúum í Reykjavík 2026?", ["6", "9", "11", "13"], 1],
-["Stjórnmál", "Hver var kjörinn formaður Framsóknarflokksins í febrúar 2026?", ["Lilja Alfreðsdóttir", "Einar Þorsteinsson", "Willum Þór Þórsson", "Ásmundur Einar Daðason"], 0],
-["Stjórnmál", "Hvaða tveir flokkar misstu alla fulltrúa sína í borgarstjórn 2026?", ["Viðreisn og Framsókn", "Vinstri græn og Sósíalistar", "Píratar og Vinstri græn", "Píratar og Flokkur fólksins"], 3],
-["Stjórnmál", "Hvaða dag fóru sveitarstjórnarkosningarnar 2026 fram?", ["9. maí", "16. maí", "23. maí", "30. maí"], 1],
-["Viðskipti", "Hvaða forstjóri Landsvirkjunar hætti haustið 2026 eftir 17 ár í starfi?", ["Bjarni Bjarnason", "Guðmundur Ingi Ásmundsson", "Hörður Arnarson", "Páll Erland"], 2],
-["Viðskipti", "Hver var ráðin forstjóri Landsvirkjunar seint á árinu 2026?", ["Kristín Linda Árnadóttir", "Halla Hrund Logadóttir", "Birna Einarsdóttir", "Ásta S. Fjeldsted"], 3],
-["Stjórnmál", "Með hvaða landi tilkynnti Ísland í mars 2026 um aðkomu að máli Suður-Afríku gegn Ísrael?", ["Hollandi", "Noregi", "Írlandi", "Spáni"], 0],
-["Náttúra", "Hvaða dag varð almyrkvi á sólu á Íslandi 2026?", ["12. júlí", "21. ágúst", "12. ágúst", "2. september"], 2],
-["Náttúra", "Hvenær hafði almyrkvi síðast sést á Íslandi á undan þeim sem varð 2026?", ["1954", "1912", "1973", "1999"], 0],
-["Náttúra", "Hvar á landi á Íslandi stóð almyrkvinn 2026 lengst?", ["Á Reykjanestá", "Á Snæfellsjökli", "Á Hornbjargi", "Á Látrabjargi"], 3],
-["Náttúra", "Hvað stóð almyrkvinn 2026 lengi yfir í miðborg Reykjavíkur?", ["Um 10 sekúndur", "Um eina mínútu", "Um þrjár mínútur", "Um sjö mínútur"], 1],
-["Náttúra", "Hvaða ár sást almyrkvi síðast frá Reykjavík á undan þeim sem varð 2026?", ["1104", "1627", "1433", "1783"], 2],
-["Náttúra", "Hvar fundust tveir hvítabirnir í desember 2026?", ["Á Skaga", "Á Hornströndum", "Á Langanesi", "Í Grímsey"], 0],
-["Íþróttir", "Fyrir hverjum tapaði Ísland með einu marki í leiknum um brons á EM í handbolta 2026?", ["Þýskalandi", "Svíþjóð", "Ungverjalandi", "Króatíu"], 3],
-["Íþróttir", "Hvaða Íslendingur var valinn í úrvalslið EM karla í handbolta 2026?", ["Ómar Ingi Magnússon", "Gísli Þorgeir Kristjánsson", "Viktor Gísli Hallgrímsson", "Bjarki Már Elísson"], 1],
-["Íþróttir", "Hverjum mætti Ísland í undanúrslitum á EM karla í handbolta 2026?", ["Frakklandi", "Þýskalandi", "Danmörku", "Noregi"], 2],
-["Íþróttir", "Hverja vann Ísland með átta mörkum og komst þannig í undanúrslit á EM í handbolta 2026?", ["Slóveníu", "Sviss", "Ungverjaland", "Svíþjóð"], 0],
-["Íþróttir", "Hverja vann kvennalandsliðið í fótbolta í umspili og komst á HM í fyrsta sinn?", ["Spán", "Danmörku", "Ítalíu", "Portúgal"], 3],
-["Íþróttir", "Hvar fer HM kvenna í fótbolta fram sem Ísland tryggði sér sæti á í desember 2026?", ["Í Ástralíu", "Í Brasilíu", "Í Bandaríkjunum", "Í Mexíkó"], 1],
-["Íþróttir", "Hver þjálfaði kvennalandsliðið í fótbolta þegar það komst á HM í fyrsta sinn?", ["Freyr Alexandersson", "Jón Þór Hauksson", "Þorsteinn Halldórsson", "Arnar Gunnlaugsson"], 2],
-["Íþróttir", "Hver skoraði síðasta markið í leiknum sem tryggði stelpunum okkar sæti á HM?", ["Sveindís Jane Jónsdóttir", "Hlín Eiríksdóttir", "Arna Eiríksdóttir", "Glódís Perla Viggósdóttir"], 0],
-["Íþróttir", "Hvaða lið varð Íslandsmeistari karla í fótbolta 2026?", ["KR", "Fram", "Breiðablik", "Víkingur R."], 3],
-["Íþróttir", "Hvaða lið varð bikarmeistari karla í fótbolta 2026?", ["Víkingur R.", "Breiðablik", "Fylkir", "Valur"], 1],
-["Íþróttir", "Hvaða lið lék til úrslita í bikarkeppni karla í fótbolta í fyrsta sinn 2026?", ["Fylkir", "Grótta", "Afturelding", "Njarðvík"], 2],
-["Íþróttir", "Hvaða lið varð Íslandsmeistari kvenna í fótbolta þriðja árið í röð 2026?", ["Breiðablik", "FH", "Stjarnan", "Þróttur R."], 0],
-["Íþróttir", "Hvaða sigursæla lið féll úr Bestu deild kvenna í fótbolta 2026?", ["Stjarnan", "FH", "Þór/KA", "Valur"], 3],
-["Íþróttir", "Hvaða lið varð Íslandsmeistari karla í handbolta vorið 2026?", ["FH", "Valur", "Haukar", "Afturelding"], 1],
-["Íþróttir", "Hvaða lið varð Íslandsmeistari kvenna í körfubolta vorið 2026?", ["Haukar", "Keflavík", "Njarðvík", "Grindavík"], 2],
-["Íþróttir", "Hvað kepptu margir Íslendingar á Vetrarólympíuleikunum 2026?", ["5", "2", "9", "14"], 0],
-["Íþróttir", "Í hvaða landi voru Vetrarólympíuleikarnir 2026 haldnir?", ["Frakklandi", "Sviss", "Austurríki", "Ítalíu"], 3],
-["Íþróttir", "Hver sló 27 ára gamalt Íslandsmet Mörthu Ernstsdóttur í maraþoni 2026?", ["Elín Edda Sigurðardóttir", "Andrea Kolbeinsdóttir", "Rannveig Oddsdóttir", "Hulda Guðný Kjartansdóttir"], 1],
-["Íþróttir", "Með hvaða spænska liði varð Tryggvi Snær Hlinason Evrópubikarmeistari 2026?", ["Zaragoza", "Valencia", "Bilbao", "Real Madrid"], 2],
-["Íþróttir", "Hver var knapi ársins 2026 og vann þrjá Íslandsmeistaratitla?", ["Jakob Svavar Sigurðsson", "Árni Björn Pálsson", "Teitur Árnason", "Hans Þór Hilmarsson"], 0],
-["Tónlist", "Fyrir hvaða plötu fékk Laufey Grammy-verðlaun 2026?", ["Bewitched", "Typical of Me", "Everything I Know About Love", "A Matter of Time"], 3],
-["Tónlist", "Hvaða íslenska tónlistarkona var tilnefnd til Grammy-verðlauna í nóvember 2026, auk Laufeyjar?", ["Emilíana Torrini", "Björk", "Hildur Guðnadóttir", "GDRN"], 1],
-["Tónlist", "Hvaða hljómsveit fékk heiðursverðlaun Íslensku tónlistarverðlaunanna 2026?", ["Stuðmenn", "Sálin hans Jóns míns", "Todmobile", "Nýdönsk"], 2],
-["Tónlist", "Hver átti rokkplötu ársins á Íslensku tónlistarverðlaununum 2026?", ["Of Monsters and Men", "Kaleo", "Mammút", "Skálmöld"], 0],
-["Tónlist", "Hverjir áttu texta ársins 2026, „Eitt af blómunum“?", ["KK og GDRN", "Birnir og Bríet", "Jónas Sig og Mugison", "Páll Óskar og Benni Hemm Hemm"], 3],
-["Tónlist", "Hvaða rappari vann til verðlauna fyrir plötuna Dyrnar 2026?", ["Herra Hnetusmjör", "Birnir", "Aron Can", "Emmsjé Gauti"], 1],
-["Tónlist", "Hvaða hljómsveit vann Músíktilraunir 2026?", ["Brenninetla", "Gammosíur", "Falinn gjóður", "Zötzy"], 2],
-["Menning", "Hvaða mynd var valin kvikmynd ársins á Eddunni 2026?", ["Ástin sem eftir er", "Eldarnir", "Fjallið", "The Damned"], 0],
-["Menning", "Hver var valinn leikstjóri ársins á Eddunni 2026?", ["Baltasar Kormákur", "Rúnar Rúnarsson", "Grímur Hákonarson", "Hlynur Pálmason"], 3],
-["Menning", "Hvað var valið leikið sjónvarpsefni ársins á Eddunni 2026?", ["Felix og Klara", "Vigdís", "King and Conqueror", "Ráðherrann"], 1],
-["Tónlist", "Hvaða hljómsveit var aðalnúmerið á tónleikunum Bergmáli á Þingvöllum í júní 2026?", ["Sigur Rós", "Hjálmar", "Kaleo", "Stuðmenn"], 2],
-["Dægurmál", "Hvernig gekk Íslandi í Eurovision 2026?", ["Ísland tók ekki þátt", "Lenti í öðru sæti", "Komst ekki upp úr undankeppni", "Lenti í síðasta sæti"], 0]
-].map((x,i)=>({id:'y'+i,k:x[0],q:x[1],o:x[2],r:x[3]}));
-const KEY='pubquiz-ui',LT='ABCD',COL=['B','I','O','G'];
-const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-// S = allt sem stjórnandi á (geymt í quiz/<stjórnandi>/g/adm), PUB = það sem símarnir mega sjá, U = aðeins í þessum vafra
-let S=null,PUB=null,ANS={},JOIN={},ME=null,MYA=null,uid=null,isAdmin=false,db=null,auth=null,live=false,off=0;
-let isOwner=false,GRANT=null,grantLoaded=false,USERS={},GRANTS={},INFO={},LOGS={},infoSent='',gmsg='';
-let gLoaded=false,meLoaded=false,lastG=null,ask='',msg='',omsg='',qmsg='',cmsg='',sending=false,joinT=0,fkSel=null;
-let U={};try{U=JSON.parse(localStorage.getItem(KEY))||{}}catch{}U.d??={};
-const saveU=()=>{try{localStorage.setItem(KEY,JSON.stringify(U))}catch{}};
-// Hver stjórnandi á sinn eigin leik undir quiz/<auðkenni hans>
-let gid='';const Q=p=>'quiz/'+gid+'/'+p;
-const now=()=>Date.now()+off,rnd=n=>{const r=new Uint32Array(1);crypto.getRandomValues(r);return r[0]%n};
-const newCode=()=>String(10000+rnd(90000));
-
-// ---- Aðgangur, sá sami og í bingo2 ----
-const TIERS={litid:{n:'20 manna',players:20,cards:3},stort:{n:'100 manna',players:100,cards:5}},FREE=5,MAX=100;
-const ekey=e=>String(e||'').trim().toLowerCase().replace(/\./g,',');
-const MAN=['janúar','febrúar','mars','apríl','maí','júní','júlí','ágúst','september','október','nóvember','desember'];
-const fmt=x=>{const d=new Date(x);return isNaN(d)?'':`${d.getDate()}. ${MAN[d.getMonth()]} ${d.getFullYear()}`};
-const valid=g=>!!(g&&g.until>now()&&g.players>0),lim=()=>isOwner?MAX:valid(GRANT)?Math.min(MAX,GRANT.players):FREE;
-const tier=g=>valid(g)?(TIERS[g.plan]?.n||g.players+' manna'):'Frítt';
-const limTxt=()=>isOwner?'':valid(GRANT)?`${tier(GRANT)} aðgangur, gildir til ${fmt(GRANT.until)}: allt að ${lim()} ${T()?'lið':'spilarar'}.`:`Frítt: allt að ${FREE} ${T()?'lið':'spilarar'}. Þarftu fleiri? Sendu póst á ${CONFIG.adminEmail}.`;
-// Sæti sem losnar er endurnýtt, svo númer liðs fari aldrei yfir hámarkið (reglurnar í Firebase athuga það líka)
-function seat(){let i=S.teams.findIndex((t,k)=>t.out&&S.win!==k&&!(S.tb&&S.tb.who.includes(k)));if(i>=0){S.log.forEach(q=>{delete q.ans[i]});return i}i=S.teams.length;return i<lim()?i:-1}
-
-// ---- Reglur leiksins ----
-const T=()=>(isAdmin&&!solo()?S:PUB).mode==='lid',W=()=>T()?'Lið':'Spilarar';
-const POTS={alm:['Almennar',BANK],y26:['Ísland 2026',Y26],mix:['Blandað',[...BANK,...Y26]]};
-const pot=()=>POTS[S.pot]?S.pot:'alm',allQ=()=>[...S.own,...BANK,...Y26];
-const cur=()=>S.phase==='tie'?S.tb:S,L=()=>S.log[S.i];
-const key=()=>S.phase==='tie'?S.gid+'-t'+S.tbn:S.gid+'-'+S.i;
-const active=()=>S.teams.map((_,i)=>i).filter(i=>!S.teams[i].out),who=()=>S.phase==='tie'?S.tb.who.filter(i=>!S.teams[i].out):active();
-// Svörin koma beint úr símunum þar til rétt svar er sýnt, þá eru þau vistuð með leiknum
-function fromPhones(){const o={},k=key();for(const u in ANS){const a=ANS[u],d=S.dev[u];if(a&&a.k===k&&d&&who().includes(d.t)&&typeof a.c==='number')o[d.t]=a.c}return o}
-const ans=()=>cur().st==='shown'?(S.phase==='tie'?S.tb.ans:L().ans):fromPhones();
-const done=k=>k<S.i||S.phase!=='play'||(k===S.i&&S.st==='shown');
-const hit=(k,t)=>done(k)&&!S.log[k].void&&S.log[k].ans[t]===S.log[k].r;
-const score=t=>S.log.reduce((a,_,k)=>a+(hit(k,t)?1:0),0);
-const order=l=>{l.sort((a,b)=>b.s-a.s||String(a.n).localeCompare(b.n,'is'));return l.map(x=>({...x,p:1+l.filter(y=>y.s>x.s).length,s:Math.floor(x.s)}))};
-const rank=()=>order(active().map(i=>({i,n:S.teams[i].n,s:score(i)+(S.win===i?.5:0)})));
-const topTie=()=>{const l=rank().filter(x=>x.p===1);return l.length>1?l.map(x=>x.i):null};
-const near=()=>{const d=i=>S.tb.ans[i]==null?Infinity:Math.abs(S.tb.ans[i]-S.tb.a),w=who(),m=Math.min(...w.map(d));return w.filter(i=>d(i)===m)};
-const newNo=()=>{let n;do n=1000+rnd(9000);while(S.teams.some(t=>t.no===n));return n};
-const lastQ=()=>S.i+1>=S.log.length;
-const SHOW=1500; // ms frá því að lokað er þar til rétt svar birtist
-function shut(){const c=cur();c.st='locked';c.shut=now()}
-function open(){const c=cur();c.st='open';c.end=now()+S.time*1000;S.hv=''}
-function toTie(w){const n=S.tbn||0,t=TIE[n%TIE.length];S.tbn=n+1;S.phase='tie';S.hv='';S.tb={q:t[0],a:t[1],st:'ready',ans:{},who:w}}
-function step(){
-  const c=cur();if(c.st==='ready')return open();if(c.st==='open')return shut();
-  if(c.st==='locked'){const a=fromPhones();if(S.phase==='tie')S.tb.ans=a;else L().ans=a;c.st='shown';
-    if(S.phase==='tie'){const n=near();if(n.length===1)S.win=n[0]}return}
-  if(S.phase==='tie')return S.win!=null?finish():toTie(near());
-  if(!lastQ()){S.i++;return open()}finish();
-}
-function finish(){const t=S.win==null&&topTie();if(t)return toTie(t);S.phase='end';S.hv=''}
-const label=()=>({ready:S.phase==='play'&&S.i===0?'Hefja leik':'Setja spurningu í loftið',open:'Loka fyrir svör',locked:'Svarið birtist…'})[cur().st]||(S.phase==='tie'?(S.win!=null?'Sýna úrslit':'Annar bráðabani'):lastQ()?(topTie()?'Fara í bráðabana':'Sýna úrslit'):'Næsta spurning');
-function begin(ids){S.log=ids.map(id=>({...allQ().find(q=>q.id===id),ans:{}}));S.i=0;S.st='ready';S.phase='play';S.win=null;S.tb=null;S.hv='';S.gid=Date.now().toString(36);S.used=[...S.used.filter(x=>!ids.includes(x)),...ids]}
-const mixed=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
-// Næstu spurningar til að draga: eigin ónotaðar, svo ónotaðar úr bankanum, svo þær sem lengst er síðan voru notaðar
-const pool=()=>{const B=POTS[pot()][1],f=l=>l.map(q=>q.id).filter(x=>!S.pick.includes(x)),nu=x=>!S.used.includes(x);
-  return [...f(S.own).filter(nu),...mixed(f(B).filter(nu)),...S.used.filter(x=>!S.pick.includes(x)&&[...S.own,...B].some(q=>q.id===x))]};
-const fillUp=()=>{S.pick.push(...pool().slice(0,Math.max(0,S.n-S.pick.length)))};
-function fit(){while(S.pick.length>S.n){let i=S.pick.length-1;while(i>=0&&S.pick[i][0]==='o')i--;S.pick.splice(i<0?S.pick.length-1:i,1)}}
-const redraw=()=>{S.pick=[];fillUp();S.pick=mixed(S.pick)};
-const setup=o=>({v:1,phase:'setup',mode:o?.mode||'lid',time:o?.time||30,n:o?.n||10,pot:o?.pot||'alm',own:o?.own||[],used:o?.used||[],tbn:o?.tbn||0,pick:[],log:[],i:0,win:null,tb:null,hv:'',opin:true,teams:[],dev:{},kodi:newCode()});
-// ---- /Reglur leiksins ----
-
-// ---- Vistun ----
-// Það sem fer í símana. Spurningin fer ekki fyrr en hún er í loftinu og rétta svarið ekki fyrr en það er sýnt.
-function pub(){
-  const p={ph:S.phase,mode:S.mode,time:S.time,opin:S.opin,h:S.teams.map((t,i)=>t.out?null:S.log.map((_,k)=>done(k)?(hit(k,i)?'1':'0'):'').join('')),win:S.win};
-  if(S.phase==='play'||S.phase==='tie'){const c=cur(),tie=S.phase==='tie',on=c.st!=='ready',sh=c.st==='shown';
-    Object.assign(p,{st:c.st,k:key(),i:S.i,tie,end:c.st==='open'?c.end:0});
-    if(tie){p.who=c.who;p.whoN=c.who.map(i=>S.teams[i].n)}
-    if(on){p.q=tie?c.q:L().q;if(!tie)p.o=L().o}
-    if(sh){if(tie)p.a=c.a;else{p.r=L().r;p.void=!!L().void}}}
-  return p}
-const pack=()=>{const c=S.phase==='play'||S.phase==='tie'?cur():{};return {adm:JSON.stringify(S),pub:JSON.stringify(pub()),kodi:S.kodi,opin:S.opin,now:c.st==='open'?key():'',end:c.st==='open'?c.end:0}};
-const readS=()=>lastG?.adm?JSON.parse(lastG.adm):null;
-function fail(e){console.error(e);const c=String(e?.code||e?.message||e);ask=/permission/i.test(c)?'Firebase hafnaði vistuninni. Nýju reglurnar vantar líklega (Realtime Database → Rules).':'Vistun mistókst: '+c;draw(true)}
-// Allar breytingar fara í gegnum færslu, svo stjórnborð og sýning geta verið opin í tveimur gluggum samtímis
-async function mut(fn){
-  try{const r=await db.ref(Q('g')).transaction(g=>{
-      if(!g&&lastG)return null;
-      S=g?.adm?JSON.parse(g.adm):setup();if(!g)redraw();
-      if(fn()===false)return;return pack()});
-    S=readS();if(r.committed)ask='';report();draw(true);return r.committed}
-  catch(e){S=readS();fail(e);return false}}
-// Stutt yfirlit fyrir umsjónarsíðu eigandans
-// Tölfræði um erfiðleika: fjöldi svara og réttra svara við hverri spurningu úr bönkunum, án nafna.
-// Skráð undir auðkenni leiksins, svo leiðréttingar skrifast yfir en telja ekki tvisvar. Leikir með færri en fjögur svör telja ekki.
-let statSent='';
-function stat(){if(!S.gid||!S.log.length||S.phase==='setup')return;const s={};
-  S.log.forEach((q,k)=>{if(!done(k)||q.void||!/^[by]\d+$/.test(q.id))return;const a=Object.values(q.ans||{}).filter(x=>x!=null);if(a.length>=4)s[q.id]={n:a.length,r:a.filter(x=>x===q.r).length}});
-  const j=S.gid+JSON.stringify(s);if(j===statSent)return;const had=statSent.startsWith(S.gid+'{"');statSent=j;const p=db.ref('quizlog/'+gid+'/'+S.gid);
-  if(Object.keys(s).length)p.set({s,t:firebase.database.ServerValue.TIMESTAMP}).catch(e=>console.error(e));else if(had)p.remove().catch(e=>console.error(e))}
-const LEV=[[90,'Mjög auðveld'],[70,'Auðveld'],[50,'Miðlungs'],[30,'Erfið'],[0,'Mjög erfið']],MINN=10,level=p=>LEV.find(l=>p>=l[0])[1];
-function tally(){const o={};for(const u in LOGS)for(const g in LOGS[u]){const s=LOGS[u][g]?.s||{};for(const q in s){const x=o[q]??={n:0,r:0};x.n+=+s[q].n||0;x.r+=+s[q].r||0}}
-  return [...BANK,...Y26].map(q=>({...q,n:o[q.id]?.n||0,c:o[q.id]?.r||0})).map(q=>({...q,p:q.n?Math.round(q.c/q.n*100):null}))}
-function report(){if(!S)return;stat();const o={n:active().length,ph:S.phase},j=JSON.stringify(o);if(j===infoSent)return;infoSent=j;
-  db.ref('quizinfo/'+gid).set({...o,t:firebase.database.ServerValue.TIMESTAMP}).catch(e=>console.error(e))}
-const busy=new Set();
-async function handle(u,j){ // skráning úr síma
-  if(!isOwner&&!grantLoaded)return;
-  const id=u+j.t;if(busy.has(id))return;busy.add(id);
-  let rep=null,kick=[];
-  const ok=i=>({i,n:S.teams[i].n,no:S.teams[i].no});
-  await mut(()=>{kick=[];const d=S.dev[u];if(d&&d.rq===j.t){rep=ok(d.t);return false}
-    if(j.no!=null){const i=S.teams.findIndex(t=>!t.out&&t.no===j.no);if(i<0){rep={e:'Ekkert fannst með því númeri.'};return false}
-      for(const x in S.dev)if(S.dev[x].t===i&&x!==u){kick.push(x);delete S.dev[x]}S.dev[u]={t:i,rq:j.t};rep=ok(i);return}
-    if(d&&!S.teams[d.t].out){rep=ok(d.t);return false}
-    const n=String(j.n||'').trim().slice(0,30);if(!n||S.teams.some(t=>!t.out&&t.n.toLowerCase()===n.toLowerCase())){rep={e:'Nafnið er þegar á skrá. Veldu annað.'};return false}
-    const i=active().length<lim()?seat():-1;if(i<0){rep={e:'Leikurinn er fullur. Ekki er pláss fyrir fleiri.'};return false}
-    S.teams[i]={n,no:newNo()};S.dev[u]={t:i,rq:j.t};rep=ok(i)});
-  if(!rep){busy.delete(id);return}
-  try{await db.ref(Q('me/')+u).set({...rep,rq:j.t});for(const x of kick)await db.ref(Q('me/')+x).remove();
-    await db.ref(Q('join/')+u).transaction(c=>c&&c.t!==j.t?undefined:null)}catch(e){busy.delete(id);fail(e)}
-}
-// ---- /Vistun ----
-
-const solo=()=>/^#lid\b/.test(location.hash),view=()=>solo()?'p':!isAdmin?'l':location.hash==='#syning'?'h':isOwner&&location.hash==='#umsjon'?'u':'s';
-const info=()=>location.hash.match(/^#lid-([A-Za-z0-9_]{3,64})-(\d{5})$/)||[],code=()=>info()[2]||'';
-const joinURL=()=>location.origin+location.pathname+'#lid-'+gid+'-'+S.kodi;
-let qrC={};const qr=()=>{const u=joinURL();if(!qrC[u]){const q=qrcode(0,'M');q.addData(u);q.make();qrC={[u]:q.createSvgTag({cellSize:8,margin:16,scalable:true})}}return qrC[u]};
-const nm=i=>esc(S.teams[i].n),v=id=>esc(U.d[id]??'');
-const ball=(c,x,cls='',at='')=>`<div class="ball ${cls}" style="--c:var(--${c})"><b ${at}>${x}</b></div>`;
-const list=(l,k=1)=>`<div class="lst" style="--k:${k};--r:${Math.max(k>1?1:6,Math.ceil(l.length/k))}">${l.map(x=>`<div class="pl ${x.p===1&&x.s?'first':''}"><span>${x.p}.</span><span>${esc(x.n)}</span><b>${x.s}</b></div>`).join('')||'<p class="mut">Enginn skráður enn</p>'}</div>`;
-const endAt=()=>solo()?PUB?.end:cur().end,left=()=>Math.max(0,Math.ceil((endAt()-now())/1000));
-const cnt=()=>{const a=ans(),w=who();return w.filter(i=>a[i]!=null).length+'/'+w.length};
-const votes=()=>{const n=[0,0,0,0],a=ans();active().forEach(i=>{if(a[i]!=null)n[a[i]]++});return n};
-const bigBall=()=>{const c=cur();return c.st==='open'?ball('I',left(),'big','data-left'):ball(S.phase==='tie'?'N':COL[S.i%4],S.phase==='tie'?'?':S.i+1,'big')};
-const used=q=>S.used.includes(q.id)?'. Notuð áður':'';
-const load=t=>`<section class="band"><div class="stack ph"><p class="mut">${t}</p></div></section>`;
-
-function login(){return `<section class="band"><div class="panel ph"><h2>Stýrðu þínu eigin Pub quizi</h2><p>Skráðu þig inn með Google til að stýra leik. Spilarar þurfa engan aðgang, þeir skanna bara QR-kóða.</p><div><button class="btn pri" data-a="signin">Skrá inn með Google</button></div><p role="status" class="bad">${esc(msg)}</p><p class="mut">Ókeypis fyrir allt að 5 lið eða spilara.</p><p class="mut">Með því að skrá þig inn staðfestir þú að hafa kynnt þér <a href="https://davidbingo.github.io/bingo2/#personuvernd" target="_blank" rel="noopener">persónuverndarstefnuna</a>.</p><p class="mut">Ertu spilari? Skannaðu QR-kóðann á skjánum í salnum.</p></div></section>`}
-
-const dlg=()=>U.arm?`<div class="ov"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dh">${{
-    new:`<h2 id="dh">Hefja nýjan leik?</h2><p>Stigin í þessum leik hreinsast. ${W()} haldast á skrá.</p>`,
-    eve:`<h2 id="dh">Nýtt kvöld?</h2><p>Allir eru teknir af skrá og QR-kóðinn endurnýjast. Þínar eigin spurningar haldast.</p>`,
-    stop:`<h2 id="dh">Ljúka leik núna?</h2><p>Spurningarnar sem eftir eru falla niður.</p>`,
-    rm:`<h2 id="dh">Taka út?</h2><p>${U.rm!=null&&S.teams[U.rm]?nm(U.rm):''} missir stigin og þarf að skrá sig aftur.</p>`,
-    gr:`<h2 id="dh">Eyða aðgangi?</h2><p>${esc(GRANTS[U.gr]?.email||'')} fer strax á frían aðgang, bæði í bingói og quiz.</p>`}[U.arm]}<div class="row"><button class="btn pri" data-a="yes">Já</button><button class="btn" data-a="keep">Hætta við</button></div></div></div>`:'';
-function levels(){
-  const l=tally(),e=l.filter(q=>q.n>=MINN).sort((a,b)=>a.p-b.p),w=l.filter(q=>q.n<MINN);
-  return `<div class="panel"><h2>Erfiðleiki spurninga</h2><p class="mut">Hlutfall réttra svara í öllum leikjum þar sem minnst fjögur svör bárust. Spurning fær flokk þegar svörin eru orðin ${MINN}. Engin nöfn eru geymd.</p>
-  <div class="kpis four">${LEV.map(x=>`<div class="kpi"><span>${x[1]}</span><strong>${e.filter(q=>level(q.p)===x[1]).length}</strong></div>`).join('')}<div class="kpi"><span>Of fá svör</span><strong>${w.length}</strong></div></div>
-  ${e.length?`<details id="lev" ${U.lev?'open':''}><summary>Sjá spurningarnar, þær erfiðustu fyrst</summary><ul class="names">${e.map(q=>`<li><span style="padding:8px 0;flex:1">${esc(q.q)}<small>${level(q.p)}, ${q.c} af ${q.n} svöruðu rétt</small></span><strong>${q.p}%</strong></li>`).join('')}</ul></details>`:''}</div>`}
-function umsjon(){
-  const l=Object.entries(USERS).map(([u,x])=>({u,email:String(x.email||''),name:String(x.name||''),last:+x.last||0,first:+x.first||0,g:GRANTS[ekey(x.email)],q:INFO[u]})).sort((a,b)=>b.last-a.last),own=x=>x.email===CONFIG.adminEmail.toLowerCase(),day=now()-864e5;
-  const PH={setup:'Í undirbúningi',play:'Í leik',tie:'Bráðabani',end:'Leik lokið'},gr=Object.entries(GRANTS).sort((a,b)=>(+b[1].until||0)-(+a[1].until||0));
-  const k=[['Notendur',l.length],['Virkir síðasta sólarhring',l.filter(x=>x.last>day).length],['Með greiddan aðgang',l.filter(x=>valid(x.g)&&!own(x)).length],['Quiz síðasta sólarhring',l.filter(x=>x.q?.t>day).length]];
-  return `<section class="band"><div class="wrap stack" style="gap:clamp(20px,3vw,40px)"><div><h2>Umsjón</h2><p class="mut">Aðeins þú sem eigandi sérð þessa síðu. Aðgangurinn er sameiginlegur með bingóinu: það sem þú veitir hér gildir líka þar, og öfugt.</p>${ask?`<p class="bad" role="alert">${esc(ask)}</p>`:''}</div>
-  <div class="kpis four">${k.map(x=>`<div class="kpi"><span>${x[0]}</span><strong>${x[1]}</strong></div>`).join('')}</div>
-  <div class="panel" id="grp"><h2>Veita aðgang</h2><form id="gr" class="row"><label class="ge">Google-netfang<input class="inp wide" id="grE" type="email" autocomplete="off" placeholder="netfang@gmail.com" value="${v('grE')}"></label>
-   <label>Flokkur<br><select class="inp" id="grT">${Object.entries(TIERS).map(([a,b])=>`<option value="${a}" ${U.d.grT===a?'selected':''}>${b.n}</option>`).join('')}</select></label>
-   <label>Gildistími<br><select class="inp" id="grD">${[[1,'1 sólarhringur'],[3,'3 sólarhringar'],[7,'7 sólarhringar'],[30,'30 sólarhringar']].map(x=>`<option value="${x[0]}" ${+(U.d.grD||3)===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select></label><button class="btn pri">Veita aðgang</button></form><p role="status">${esc(gmsg)}</p>
-   <ul class="names">${gr.map(([a,g])=>`<li><span style="padding:8px 0">${esc(g.email||a.replace(/,/g,'.'))}<small>${esc(TIERS[g.plan]?.n||g.plan)}, ${g.until>now()?'gildir til':'rann út'} ${fmt(+g.until)}</small></span><button class="x" data-a="grx" data-v="${esc(a)}" aria-label="Eyða aðgangi ${esc(g.email)}">Eyða</button></li>`).join('')||'<li class="mut">Enginn aðgangur skráður.</li>'}</ul></div>
-  <div class="panel"><div class="sub"><h2>Notendur</h2><strong>${l.length}</strong></div><p class="mut">Allir sem hafa skráð sig inn sem stjórnendur í bingói eða quiz, nýjasta innskráning efst.</p>
-   <ul class="names us">${l.map(x=>`<li><span>${esc(x.name||x.email)}<small>${esc(x.email)}</small></span><span>${own(x)?'Eigandi':esc(tier(x.g))}<small>${valid(x.g)&&!own(x)?'til '+fmt(+x.g.until):x.last?'Síðast '+fmt(x.last):''}</small></span><span>${x.q?`${+x.q.n||0} / ${own(x)?MAX:valid(x.g)?+x.g.players:FREE} í quiz`:'Ekkert quiz'}<small>${x.q?esc(PH[x.q.ph]||'')+(x.q.t?', '+fmt(+x.q.t):''):''}</small></span>${own(x)?'<span></span>':`<button class="btn" data-a="grf" data-v="${esc(x.email)}">Veita aðgang</button>`}</li>`).join('')||'<li class="mut">Enginn enn.</li>'}</ul></div>${levels()}</div></section>${dlg()}`}
-
-const svor=()=>!!U.svor,svorHak=()=>`<label class="row" style="flex-wrap:nowrap"><input type="checkbox" id="svor" ${svor()?'checked':''}>Sýna svör</label>`;
-function admin(){
-  const box=x=>`<section class="band"><div class="wrap stack" style="gap:clamp(20px,3vw,40px)">${ask?`<p class="bad" role="alert">${esc(ask)}</p>`:''}${x}</div></section>${dlg()}`;
-  const teams=`<div class="panel"><div class="sub"><h2>${W()}</h2><strong>${active().length} / ${lim()}</strong></div>
-   <label class="row" style="flex-wrap:nowrap"><input type="checkbox" id="opin" ${S.opin?'checked':''}>Opið fyrir skráningu</label>
-   <ul class="names">${active().map(i=>`<li><span class="no">${S.teams[i].no}</span>${nm(i)}<button class="x" data-a="rm" data-v="${i}" aria-label="Taka út ${nm(i)}">Taka út</button></li>`).join('')||'<li class="mut">Enginn skráður enn. Opnaðu sýninguna og láttu skanna QR-kóðann.</li>'}</ul><p class="mut">Ef sími deyr skannar ${T()?'liðið':'spilarinn'} QR-kóðann hér að neðan með öðrum síma, slær inn númerið og heldur stigunum.</p><details id="qrd" ${U.qrd?'open':''}><summary>QR-kóði</summary><div class="qr" style="width:220px">${qr()}</div><p style="margin-top:10px"><button class="btn" data-a="copy">Afrita hlekk fyrir spilara</button></p><p role="status" class="mut">${esc(cmsg)}</p></details><div><button class="btn" data-a="eve">Nýtt kvöld</button></div></div>`;
-  if(S.phase==='setup'){
-    const n=S.pick.length,a=active().length,ok=n===S.n&&a>=2&&a<=lim();
-    return box(`<div class="two"><div class="stack" style="gap:20px"><div class="panel"><h2>Nýr leikur</h2>
-    <fieldset><legend>Hverjir keppa?</legend><div class="radio">${[['lid','Lið, einn sími á lið'],['ein','Einstaklingar']].map(x=>`<label><input type="radio" name="mode" id="m-${x[0]}" value="${x[0]}" ${S.mode===x[0]?'checked':''}>${x[1]}</label>`).join('')}</div></fieldset>
-    <fieldset><legend>Fjöldi spurninga</legend><div class="radio num">${[10,15,20].map(x=>`<label><input type="radio" name="n" id="n-${x}" value="${x}" ${S.n===x?'checked':''}>${x}</label>`).join('')}</div></fieldset>
-    <fieldset><legend>Úr hvaða potti?</legend><div class="radio">${Object.entries(POTS).map(([a,b])=>`<label><input type="radio" name="pot" id="pot-${a}" value="${a}" ${pot()===a?'checked':''}><span>${b[0]}<small class="mut" style="display:block">${b[1].length} spurningar</small></span></label>`).join('')}</div></fieldset>
-    <label>Tími til að svara <select class="inp" id="time">${[10,15,20,30,45,60].map(x=>`<option value="${x}" ${x===S.time?'selected':''}>${x} sekúndur</option>`).join('')}</select></label>
-    <p class="${ok?'':'bad'}">${ok?`Tilbúið: ${n} spurningar og ${a} ${T()?'lið':'spilarar'}.`:n<S.n?`Það vantar ${S.n-n} í viðbót til að ná ${S.n} spurningum.`:a>lim()?`Aðgangurinn nær yfir ${lim()} ${T()?'lið':'spilara'}. Taktu ${a-lim()} út til að byrja.`:`Það þurfa að minnsta kosti ${T()?'tvö lið':'tveir spilarar'} að skrá sig.`}</p>${isOwner||!grantLoaded?'':`<p class="mut">${esc(limTxt())}</p>`}<div class="row"><button class="btn pri" data-a="start" ${ok?'':'disabled'}>Byrja leikinn</button><a class="btn" href="#syning">Opna sýningu með QR-kóða</a></div></div>${teams}</div>
-    <div class="stack" style="gap:20px"><div class="panel"><h2>Skrifa eigin spurningu</h2><form id="oq" class="stack"><label>Spurning<textarea class="inp wide" id="oq-q" rows="2" maxlength="160">${v('oq-q')}</textarea></label>
-    <p>Merktu við rétta svarið.</p>${[0,1,2,3].map(i=>`<div class="oq"><input type="radio" name="oqr" id="oq-r${i}" value="${i}" aria-label="${LT[i]} er rétt" ${U.d.oqr==i?'checked':''}><input class="inp wide" id="oq-${i}" maxlength="60" autocomplete="off" aria-label="Svar ${LT[i]}" placeholder="Svar ${LT[i]}" value="${v('oq-'+i)}"></div>`).join('')}
-    <div><button class="btn pri">Bæta spurningu við</button></div><p role="status">${esc(omsg)}</p></form></div>
-    <div class="panel"><div class="sub"><h2>Spurningar í leiknum</h2><strong>${n} af ${S.n}</strong></div><div class="row"><button class="btn" data-a="draga">Draga nýjar</button>${svorHak()}${n<S.n?`<button class="btn pri" data-a="fylla">Fylla upp í ${S.n}</button>`:''}</div>
-    <ul class="names">${S.pick.map((id,i)=>{const q=allQ().find(x=>x.id===id);return `<li><span class="no">${i+1}</span><span style="padding:8px 0">${esc(q.q)}<small>${esc(q.k)}${svor()?`. Rétt: ${esc(q.o[q.r])}`:''}${used(q)}</small></span><button class="x" data-a="swap" data-v="${id}" aria-label="Skipta út spurningu ${i+1}">Skipta</button></li>`}).join('')}</ul>
-    <details id="bank" ${U.bank?'open':''}><summary>Velja sjálf úr öllum ${allQ().length} spurningunum</summary><p role="status" class="bad">${esc(qmsg)}</p>
-    ${[['Þínar spurningar',S.own],[POTS.alm[0],BANK],[POTS.y26[0],Y26]].filter(g=>g[1].length).map(g=>`<h3 style="margin:18px 0 4px">${g[0]}</h3><ul class="names">${g[1].map(q=>`<li><label><input type="checkbox" id="q-${q.id}" data-q="${q.id}" ${S.pick.includes(q.id)?'checked':''}><span>${esc(q.q)}<small>${esc(q.k)}${svor()?`. Rétt: ${esc(q.o[q.r])}`:''}${used(q)}</small></span></label>${q.id[0]==='o'?`<button class="x" data-a="del" data-v="${q.id}">Eyða</button>`:''}</li>`).join('')}</ul>`).join('')}</details></div></div></div>`)}
-  const c=cur(),tie=S.phase==='tie',q=tie?null:L(),vs=!tie&&votes();
-  let lv;
-  if(S.phase==='end')lv=`<h2>Leiknum er lokið</h2><p>Sigurvegari: <strong>${rank().filter(x=>x.p===1).map(x=>esc(x.n)).join(' og ')}</strong></p><div class="row"><a class="btn pri" href="#syning">Opna sýningu</a></div>`;
-  else lv=`<div class="row" style="flex-wrap:nowrap">${bigBall()}<div><h2>${tie?'Bráðabani':`Spurning ${S.i+1} af ${S.log.length}`}</h2><p class="mut">${{ready:'Ekki komin í loftið',open:'Í loftinu',locked:'Lokað fyrir svör',shown:tie?(S.win!=null?'Sigurvegari: '+nm(S.win):'Enn jafnt'):`${vs[q.r]} með rétt svar`}[c.st]}</p></div></div>
-   <button class="btn pri" data-a="step" data-v="${key()}/${c.st}" ${c.st==='locked'?'disabled':''}>${label()}</button>
-   ${tie&&c.st==='ready'?`<p>Jafnt á toppnum: <strong>${c.who.map(nm).join(', ')}</strong>. Sá vinnur sem er næst réttu svari.</p><label>Spurning<input class="inp wide" id="tbq" maxlength="160" value="${esc(U.d.tbq??c.q)}"></label>${svorHak()}${svor()?`<label>Rétt tala <input class="inp" id="tba" type="number" value="${esc(U.d.tba??c.a)}"></label>`:'<p class="mut">Hakaðu við „Sýna svör“ ef þú breytir spurningunni, því þá þarf líka að breyta réttu tölunni.</p>'}`:`${svorHak()}<h3>${esc(tie?c.q:q.q)}</h3>`}
-   ${tie?(c.st==='ready'||!(svor()||c.st==='shown')?'':`<p>Rétt svar: <strong>${c.a}</strong></p>`):`<ul class="sm">${q.o.map((o,i)=>`<li class="${i===q.r&&(svor()||c.st==='shown')?'right':''}">${ball(COL[i],LT[i])}${esc(o)}<em>${c.st==='shown'?vs[i]:i===q.r&&svor()?'Rétt svar':''}</em></li>`).join('')}</ul>`}
-   ${!tie&&c.st==='shown'&&!lastQ()?`<p class="mut">Næst: ${esc(S.log[S.i+1].q)} Fer beint í loftið.</p>`:''}
-   ${c.st==='open'?`<p>Svarað: <strong data-cnt>${cnt()}</strong></p><div class="chips">${who().map(i=>`<span data-t="${i}" class="${ans()[i]!=null?'ok':''}">${nm(i)}</span>`).join('')}</div>`:''}`;
-  const dn=S.log.map((_,k)=>k).filter(done),fk=dn.includes(fkSel)?fkSel:dn[dn.length-1],f=S.log[fk];
-  return box(`<div class="two"><div class="panel">${lv}<div class="row"><button class="btn" data-a="new">Nýr leikur</button>${S.phase==='play'&&c.st!=='open'&&dn.length?'<button class="btn" data-a="stop">Ljúka leik núna</button>':''}</div></div>
-  <div class="panel"><div class="sub"><h2>Staðan</h2>${S.phase==='end'?'':`<button class="btn" data-a="hv">${S.hv?'Taka stöðu af skjá':'Sýna í salnum'}</button>`}</div>${list(rank())}</div></div>
-  <div class="two">${f?`<div class="panel"><h2>Leiðrétta spurningu</h2><p class="mut">Ef svarið reynist rangt eða spurningin gölluð. Stigin uppfærast strax hjá öllum.</p><label>Spurning<select class="inp wide" id="fk">${dn.map(k=>`<option value="${k}" ${k===fk?'selected':''}>${k+1}. ${esc(S.log[k].q)}</option>`).join('')}</select></label><label>Rétt svar<select class="inp wide" id="fr">${f.o.map((o,i)=>`<option value="${i}" ${i===f.r?'selected':''}>${LT[i]}: ${esc(o)}</option>`).join('')}</select></label><label class="row"><input type="checkbox" id="fv" ${f.void?'checked':''}>Ógilda spurninguna, enginn fær stig</label></div>`:''}${teams}</div>`);
-}
-function hall(){
-  const links='<div class="slinks"><button data-a="full">Fullur skjár</button><a href="#stjorn">Stjórnborð</a></div>';
-  const wrap=(l,r)=>`<div id="hall"><div class="sl">${l}${ask?`<p class="bad">${esc(ask)}</p>`:''}${links}</div><div class="sr">${r}</div></div>`;
-  // Aðeins efstu fimm sætin í salnum. Ef mörg eru jöfn eru mest átta sýnd.
-  const ranks=()=>{const l=rank(),top=l.filter(x=>x.p<=5),z=top.slice(0,8),m=top.length-z.length;
-    return list(z)+(l.length>z.length?`<p class="mut ft">${m?`${m} til viðbótar eru jöfn í ${top[top.length-1].p}. sæti. `:'Fimm efstu sætin. '}${T()?'Hvert lið sér':'Hver og einn sér'} sitt sæti í símanum.</p>`:'')};
-  if(S.phase==='setup'){const a=active().length,why=S.pick.length!==S.n?'Spurningar vantar, sjá stjórnborð':a<2?`Minnst ${T()?'tvö lið':'tveir spilarar'} þurfa að vera á skrá`:a>lim()?`Of margir á skrá, hámarkið er ${lim()}`:'';
-   return wrap((S.opin?`<div class="scnt">Skannaðu og skráðu ${T()?'liðið':'þig'}</div><div class="qr">${qr()}</div>`:'<div class="scnt">Skráning er lokuð</div>')+`<div class="sbtn"><button class="btn pri" data-a="go" ${why?'disabled':''}>Hefja leik</button></div><p class="mut" style="min-height:1.5em">${why}</p>`,`<div class="ask" style="align-content:start"><h2>${active().length?`${active().length} ${T()?'lið':active().length===1?'spilari':'spilarar'} á skrá`:'Pub quiz'}</h2><div class="chips">${active().map(i=>`<span style="font-size:min(3.6vh,26px)">${nm(i)}</span>`).join('')||`<p class="mut">${T()?'Einn sími á lið. Finnið gott nafn á liðið.':'Bíð eftir spilurum…'}</p>`}</div></div>`);}
-  if(S.phase==='end'){const w=rank().filter(x=>x.p===1);return wrap(`${ball('O','1.','big')}<div class="scnt">Sigurvegari kvöldsins</div><h2 class="wn">${w.map(x=>esc(x.n)).join(' og ')}</h2><div class="scnt">${w[0]?.s??0} stig</div>`,ranks())}
-  const c=cur(),tie=S.phase==='tie',btn=`<div class="sbtn"><button class="btn pri" data-a="step" data-v="${key()}/${c.st}" ${c.st==='locked'?'disabled':''}>${label()}</button><button class="btn" data-a="hv" ${c.st==='shown'||c.st==='ready'?'':'disabled'}>${S.hv?'Fela stöðuna':'Sýna stöðuna'}</button></div>`;
-  const sl=`${bigBall()}<div class="scnt">${c.st==='open'?`Svarað: <span data-cnt>${cnt()}</span>`:c.st==='locked'?'Tíminn er búinn':tie?'Bráðabani':`Spurning ${S.i+1} af ${S.log.length}`}</div>${btn}`;
-  if(S.hv)return wrap(sl,ranks());
-  if(tie){const a=ans();return wrap(sl,`<div class="ask">${c.st==='ready'?`<p class="mut">Jafnt á toppnum</p><h2>${c.who.map(nm).join(' og ')}</h2><p>Sá vinnur sem er næst réttu svari.</p>`:`<h2>${esc(c.q)}</h2>${c.st==='shown'?`<h2 style="color:var(--red)">${c.a}</h2><p>${S.win!=null?'Sigurvegari: '+nm(S.win):'Enn jafnt'}</p>`:''}`}</div>${c.st==='shown'?`<div class="ops">${c.who.map(i=>`<div class="op ${S.win===i?'right':''}" style="min-height:0">${nm(i)}<em>${a[i]??'–'}</em></div>`).join('')}</div>`:'<div></div>'}`)}
-  const q=L();if(c.st==='ready')return wrap(sl,`<div class="ask"><h2>${S.i?`Spurning ${S.i+1}`:'Leikurinn er að hefjast'}</h2><p>${S.time} sekúndur til að svara. Eitt stig fyrir rétt svar.</p>${S.opin&&!S.i?`<div class="row last"><div class="qr">${qr()}</div><p>Enn er hægt að skrá ${T()?'lið':'sig'}</p></div>`:''}</div><div></div>`);
-  const vs=votes(),sh=c.st==='shown',tot=Math.max(1,active().length);
-  return wrap(sl,`<div class="ask"><h2>${esc(q.q)}</h2></div><div class="ops">${q.o.map((o,i)=>`<div class="op ${q.o.some(x=>x.split(' ').some(y=>y.length>12))?'long ':''}${sh?(i===q.r?'right':'wrong'):''}" style="--c:var(--${COL[i]})">${ball(COL[i],LT[i])}<span>${esc(o)}</span>${sh?`<em>${vs[i]}</em><i style="width:${vs[i]/tot*100}%"></i>`:''}</div>`).join('')}</div>`);
-}
-function phone(){
-  if(!info()[1])return `<section class="band"><div class="panel ph"><h2>Velkomin í Pub quiz</h2><p>Skannaðu QR-kóðann á skjánum í salnum til að vera með.</p></div></section>`;
-  if(!uid||!gLoaded||!meLoaded)return load(msg||'Tengist…');
-  const P=PUB,me=ME&&ME.i!=null&&P&&P.h?.[ME.i]!=null?ME:null;
-  if(!P)return load('Leikurinn er ekki byrjaður. Hinkraðu aðeins.');
-  if(!me){
-    if(!code())return `<section class="band"><div class="panel ph"><h2>Velkomin í Pub quiz</h2><p>Skannaðu QR-kóðann á skjánum í salnum til að vera með.</p></div></section>`;
-    const wait=joinT&&!(ME&&ME.e);
-    return `<section class="band"><div class="stack ph"><h2>Velkomin í Pub quiz</h2>
-    ${P.opin?`<form id="join" class="panel"><label>${T()?'Nafn liðsins':'Nafnið þitt'}<input id="name" class="inp wide" autocomplete="off" maxlength="30" value="${v('name')}"></label><button class="btn pri" ${wait?'disabled':''}>${T()?'Skrá liðið':'Skrá mig'}</button></form>`:'<p>Skráningu er lokið.</p>'}
-    <p role="status">${wait?(now()-joinT>8000?'Bíð eftir að stjórnandinn opni stjórnborðið…':'Skrái…'):`<span class="bad">${esc(ME?.e||msg)}</span>`}</p>
-    <form id="back" class="panel"><label>Þegar á skrá? Sláðu inn númerið<input id="no" class="inp wide" inputmode="numeric" autocomplete="off" maxlength="4" value="${v('no')}"></label><button class="btn" ${wait?'disabled':''}>Halda áfram</button></form><p class="mut" style="font-size:14px">Gælunafn dugar. <a href="https://davidbingo.github.io/bingo2/#personuvernd" target="_blank" rel="noopener">Persónuverndarstefna</a></p></div></section>`}
-  const i=me.i,h=P.h[i],x=order(P.h.map((s,k)=>s==null?null:{i:k,n:'',s:[...s].filter(c=>c==='1').length+(P.win===k?.5:0)}).filter(Boolean)).find(r=>r.i===i);
-  const a=MYA&&MYA.k===P.k?MYA.c:null,tie=P.tie;
-  const page=(b,sub,body)=>`<div class="pbar">${b}<div><strong>${esc(me.n)}</strong><span class="mut">${sub}</span></div><span class="nr">Nr. ${me.no}</span></div>${live?'':'<p class="off">Samband rofnaði, tengist aftur…</p>'}<section class="band"><div class="stack ph">${body}<p role="status" class="bad">${esc(msg)}</p></div></section>`;
-  if(P.ph==='setup')return page(ball('G','✓'),'Á skrá',`<div class="res y"><strong>${T()?'Þið eruð með!':'Þú ert með!'}</strong>Leikurinn byrjar þegar allir eru komnir. Hafðu símann opinn.</div><p class="mut">Geymdu númerið ${me.no}. Með því er hægt að halda áfram í öðrum síma.</p>`);
-  const hist=`<div><h3 style="margin-bottom:8px">Svörin ${T()?'ykkar':'þín'}</h3><div class="hist">${[...h].map(c=>`<span class="${c==='1'?'y':''}" aria-label="${c==='1'?'Rétt':'Rangt'}">${c==='1'?'✓':'✗'}</span>`).join('')||'<p class="mut">Engin enn</p>'}</div></div>`;
-  if(P.ph==='end')return page(ball('O',x.p+'.'),x.s+' stig',`<div class="res ${x.p===1?'y':''}"><strong>${x.p===1?'Sigur!':x.p+'. sæti'}</strong>${x.s} stig. Takk fyrir leikinn!</div>${hist}`);
-  const late=P.st==='open'&&now()>P.end+300,st=late?'locked':P.st,b=st==='open'?ball('I',left(),'','data-left'):ball(tie?'N':COL[P.i%4],tie?'?':P.i+1),sub=`${x.p}. sæti, ${x.s} stig`,bar=st==='open'?'<div class="time"><i data-bar></i></div>':'';
-  if(st==='ready')return page(b,sub,`<div class="res"><strong>${tie?'Bráðabani':`Spurning ${P.i+1}`}</strong>${tie?(P.who.includes(i)?'Sá vinnur sem er næst réttu svari.':'Hér keppa '+P.whoN.map(esc).join(' og ')+'.'):'Hún birtist hér þegar stjórnandinn setur hana í loftið.'}</div>${hist}`);
-  if(tie){const inn=P.who.includes(i),won=P.win===i;return page(b,sub,`${bar}<h2>${esc(P.q)}</h2>${st==='shown'?`<div class="res ${won?'y':''}"><strong>${won?'Sigur!':'Svarið er '+P.a}</strong>${won?`Rétt svar er ${P.a}. `:''}${inn?`${T()?'Þið sögðuð':'Þú sagðir'} ${a??'ekkert'}.`:''}</div>`:!inn?`<p>Hér keppa ${P.whoN.map(esc).join(' og ')}.</p>`:st==='open'?`<form id="tg" class="row"><label>Talan ${T()?'ykkar':'þín'} <input id="tgv" class="inp" type="number" inputmode="numeric" value="${v('tgv')}"></label><button class="btn pri">Senda</button></form><p role="status">${sending?'Sendi…':a!=null?`Skráð: ${a}. Það má breyta þar til tíminn er búinn.`:''}</p>`:`<div class="res"><strong>Tíminn er búinn</strong>${a!=null?'Skráð: '+a:'Ekkert svar barst'}</div>`}`)}
-  const sh=st==='shown',good=sh&&!P.void&&a===P.r;
-  return page(b,sub,`${bar}${sh?`<div class="res ${good?'y':''}"><strong>${P.void?'Ógild spurning':good?'Rétt!':a==null?'Ekkert svar':'Rangt'}</strong>${P.void?'Enginn fær stig.':good?'Eitt stig í hús.':`Rétt svar: ${esc(P.o[P.r])}`}</div>`:''}<h2>${esc(P.q)}</h2><div class="pick">${P.o.map((o,k)=>`<button data-a="ans" data-v="${k}" style="--c:var(--${COL[k]})" class="${sh&&k===P.r?'right':''}" aria-pressed="${a===k}" ${st==='open'?'':'disabled'}>${ball(COL[k],LT[k])}${esc(o)}</button>`).join('')}</div>
-  <p role="status">${st==='open'?(sending?'Sendi svarið…':a!=null?`${LT[a]} er skráð. Það má skipta um skoðun þar til tíminn er búinn.`:'Veldu eitt svar.'):st==='locked'?(a!=null?`Tíminn er búinn. ${LT[a]} er skráð.`:'Tíminn er búinn. Ekkert svar barst.'):''}</p>${sh?hist:''}`);
-}
-function paint(){
-  document.querySelectorAll('[data-left]').forEach(e=>e.textContent=left());
-  document.querySelectorAll('[data-bar]').forEach(e=>e.style.width=Math.max(0,Math.min(100,(PUB.end-now())/PUB.time/10))+'%');
-  if(isAdmin&&!solo()){const a=ans();document.querySelectorAll('[data-cnt]').forEach(e=>e.textContent=cnt());document.querySelectorAll('[data-t]').forEach(e=>e.classList.toggle('ok',a[e.dataset.t]!=null))}
-}
-let last='',lastV='';
-function draw(force){
-  const w=view();document.body.className=(isOwner?'own ':'')+(w==='h'?'show':w==='p'?'solo':w==='l'?'solo out':'');
-  document.querySelectorAll('.tabs a').forEach(b=>b.setAttribute('aria-current',b.dataset.v===w?'page':'false'));
-  $('sync').textContent=live?'Í beinni':'Tengist…';
-  let h;if(w==='l')h=auth?login():load('Tengist…');else if(w==='p')h=phone();else h=S?(w==='h'?hall():w==='u'?umsjon():admin()):load(ask||'Sæki leikinn…');
-  if(h!==last||force===true){const f=document.activeElement,id=f?.id;let a=null;try{a=[f.selectionStart,f.selectionEnd]}catch{}
-    $('main').innerHTML=h;last=h;const n=id&&$(id);if(n){n.focus({preventScroll:true});try{if(a&&a[0]!=null)n.setSelectionRange(...a)}catch{}}
-    const g=w+(PUB?.k||'')+(PUB?.st||'');if(w==='p'&&g!==lastV)scrollTo(0,0);if(w!=='p'&&w!==lastV[0])scrollTo(0,0);lastV=g}
-  if(w==='p'?PUB?.st==='open'&&PUB.end:S&&(S.phase==='play'||S.phase==='tie')&&cur().st==='open')paint();
-}
-let auto='';
-function tick(){
-  const w=view();if(w==='p'){if(PUB?.st==='open'){if(now()>PUB.end+300)draw();else paint()}else if(joinT)draw();return}
-  if(!isAdmin||!S||(S.phase!=='play'&&S.phase!=='tie')||!['open','locked'].includes(cur().st))return;
-  const c=cur(),k=key(),a=ans(),all=who().length&&who().every(i=>a[i]!=null);
-  const once=(t,st,f)=>{if(auto===k+t)return;auto=k+t;mut(()=>{const x=S.phase==='play'||S.phase==='tie';if(!x||key()!==k||cur().st!==st)return false;return f()}).then(ok=>{if(!ok)setTimeout(()=>{if(auto===k+t)auto=''},2000)})};
-  if(c.st==='locked'){if(now()>=(c.shut||0)+SHOW)once('V','locked',step);return}
-  paint();
-  if(now()>c.end+600)once('L','open',shut); // smá svigrúm fyrir hæga síma
-  else if(all&&c.end-now()>3000)once('S','open',()=>{cur().end=Math.min(cur().end,now()+3000)}); // allir búnir: 3 sek. til að skipta um skoðun
-}
-const uidOf=e=>Object.keys(USERS).find(u=>String(USERS[u].email||'').toLowerCase()===String(e||'').toLowerCase());
-async function give(e,k,days){const T=TIERS[k],g={plan:k,players:T.players,cards:T.cards,until:Date.now()+days*864e5};
-  try{await db.ref('grants/'+ekey(e)).set({email:e,...g});const u=uidOf(e);if(u)await db.ref('games/'+u+'/limits').set(g);delete U.d.grE;saveU();
-    gmsg=`${e} fékk ${T.n} aðgang til ${fmt(g.until)}, bæði í bingói og quiz.`+(u?'':' Hann opnast þegar viðkomandi skráir sig inn.')}catch(x){gmsg='Tókst ekki ('+(x.code||x.message)+').'}draw(true)}
-const drop=async p=>{try{await db.ref(Q(p)).remove()}catch(e){fail(e)}};
-const act={
-  signin(){msg='';auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>{msg='Innskráning mistókst: '+(e.code||e.message);draw(true)})},
-  copy(){navigator.clipboard.writeText(joinURL()).then(()=>{cmsg='Hlekkurinn er afritaður.'},()=>{cmsg=joinURL()}).then(()=>{draw(true);setTimeout(()=>{cmsg='';draw(true)},6000)})},
-  signout(){auth.signOut()},
-  step(x){const q=U.d.tbq,a=U.d.tba;mut(()=>{if(!(S.phase==='play'||S.phase==='tie')||key()+'/'+cur().st!==x)return false; // tvísmellur eða annar gluggi á undan
-    if(S.phase==='tie'&&S.tb.st==='ready'){if(q?.trim())S.tb.q=q.trim();if(a!=null&&a!=='')S.tb.a=+a}step()}).then(()=>{delete U.d.tbq;delete U.d.tba;saveU()})},
-  ans(x){send(+x)},hv(){mut(()=>{S.hv=S.hv?'':1})},
-  new(){U.arm='new'},eve(){U.arm='eve'},stop(){U.arm='stop'},rm(x){U.arm='rm';U.rm=+x},keep(){U.arm=''},
-  grf(e){U.d.grE=e;gmsg='';setTimeout(()=>{$('grp')?.scrollIntoView({block:'start'});$('grE')?.focus()})},grx(k){U.arm='gr';U.gr=k},
-  yes(){const a=U.arm,r=U.rm;U.arm='';
-    if(a==='gr'){const k=U.gr,g=GRANTS[k]||{},u=uidOf(g.email);(async()=>{try{await db.ref('grants/'+k).remove();if(u)await db.ref('games/'+u+'/limits').set({plan:'fritt',players:5,cards:2,until:4102444800000});gmsg=(g.email||'')+' er nú á fríum aðgangi.'}catch(e){gmsg='Tókst ekki ('+(e.code||e.message)+').'}draw(true)})()}
-    if(a==='new')mut(()=>{S={...setup(S),teams:S.teams,dev:S.dev,kodi:S.kodi,opin:S.opin};redraw()});
-    if(a==='stop')mut(()=>{if(S.phase!=='play')return false;if(S.st!=='shown'){S.log=S.log.slice(0,S.i);S.i=S.log.length-1;S.st='shown'}else S.log=S.log.slice(0,S.i+1);finish()});
-    if(a==='rm'){let k=[];mut(()=>{if(!S.teams[r])return false;S.teams[r]={n:'',no:0,out:true};if(S.tb)S.tb.who=S.tb.who.filter(i=>i!==r);S.log.forEach(q=>{delete q.ans[r]});k=[];for(const u in S.dev)if(S.dev[u].t===r){k.push(u);delete S.dev[u]}}).then(()=>k.forEach(u=>drop('me/'+u)))}
-    if(a==='eve')mut(()=>{S=setup(S);redraw()}).then(ok=>{if(ok)['me','join','ans'].forEach(drop)})},
-  draga(){qmsg='';mut(redraw)},fylla(){qmsg='';mut(fillUp)},
-  swap(id){mut(()=>{const p=pool()[0],i=S.pick.indexOf(id);if(!p||i<0)return false;S.pick[i]=p})},
-  del(id){mut(()=>{S.own=S.own.filter(q=>q.id!==id);S.pick=S.pick.filter(x=>x!==id)})},
-  go(){mut(()=>{if(S.phase!=='setup'||S.pick.length!==S.n||active().length<2||active().length>lim())return false;begin(S.pick);open()})}, // beint úr sýningunni: fyrsta spurning fer strax í loftið
-  start(){mut(()=>{if(S.phase!=='setup'||S.pick.length!==S.n)return false;begin(S.pick)})},
-  full(){(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.())?.catch?.(()=>{})}
-};
-function send(c){if(!PUB||PUB.st!=='open')return;msg='';sending=true;
-  db.ref(Q('ans/')+uid).set({k:PUB.k,c,t:firebase.database.ServerValue.TIMESTAMP}).then(()=>{sending=false;draw(true)},e=>{console.error(e);sending=false;msg='Svarið barst of seint.';draw(true);setTimeout(()=>{msg='';draw(true)},4000)});draw(true)}
-function join(o){msg='';if(ME?.e)ME=null;joinT=now();db.ref(Q('join/')+uid).set({k:code(),t:firebase.database.ServerValue.TIMESTAMP,...o}).catch(e=>{console.error(e);joinT=0;msg='Skráning tókst ekki. Skannaðu QR-kóðann á skjánum aftur.';draw(true)});draw(true)}
-addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled){act[b.dataset.a](b.dataset.v);saveU();draw(true)}wake()});
-addEventListener('input',e=>{const x=e.target;if(['name','no','tgv','tbq','tba','grE'].includes(x.id)||/^oq-[q0-3]$/.test(x.id)){U.d[x.id]=x.value;saveU()}});
-addEventListener('change',e=>{const x=e.target,y=x.value;
-  if(x.id==='grT'||x.id==='grD'){U.d[x.id]=y;return saveU()}
-  if(x.id==='svor'){U.svor=x.checked;saveU();return draw(true)}
-  if(x.name==='oqr'){U.d.oqr=y;return saveU()}
-  if(x.name==='mode')mut(()=>{S.mode=y;S.time=y==='lid'?30:20});else if(x.id==='time')mut(()=>{S.time=+y});
-  else if(x.name==='pot'){qmsg='';mut(()=>{S.pot=y;S.pick=S.pick.filter(i=>i[0]==='o');fillUp();S.pick=mixed(S.pick)})}
-  else if(x.name==='n'){qmsg='';mut(()=>{S.n=+y;fit();fillUp()})}
-  else if(x.id==='opin'){const c=x.checked;mut(()=>{S.opin=c})}
-  else if(x.dataset.q){const c=x.checked,q=x.dataset.q;qmsg='';if(c&&S.pick.length>=S.n){qmsg=`Það eru þegar ${S.n} spurningar í leiknum. Taktu hakið af einni fyrst.`;return draw(true)}
-    mut(()=>{S.pick=S.pick.filter(i=>i!==q);if(c)S.pick.push(q)})}
-  else if(x.id==='fk'){fkSel=+y;draw(true)}
-  else if(x.id==='fr'||x.id==='fv'){const k=+$('fk').value,r=+$('fr').value,o=$('fv').checked;mut(()=>{if(!S.log[k])return false;S.log[k].r=r;S.log[k].void=o})}});
-addEventListener('submit',e=>{e.preventDefault();const id=e.target.id;
-  if(id==='join'){const n=$('name').value.trim();if(!n){msg='Skrifaðu nafn.';ME=null;return draw(true)}join({n})}
-  if(id==='back'){const n=+$('no').value;if(!(n>=1000&&n<=9999)){msg='Númerið er fjórir tölustafir.';ME=null;return draw(true)}join({no:n})}
-  if(id==='gr'){const m=$('grE').value.trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){gmsg='Sláðu inn gilt netfang.';return draw(true)}give(m,$('grT').value,+$('grD').value)}
-  if(id==='tg'){const n=$('tgv').value;if(n!==''&&isFinite(+n)){U.d.tgv='';saveU();send(+n)}}
-  if(id==='oq'){const q=$('oq-q').value.trim(),o=[0,1,2,3].map(i=>$('oq-'+i).value.trim()),r=U.d.oqr;omsg='';
-    if(!q||o.some(x=>!x)){omsg='Fylltu út spurninguna og öll fjögur svörin.';return draw(true)}if(r==null){omsg='Merktu við rétta svarið.';return draw(true)}
-    const nid='o'+Date.now();mut(()=>{S.own.unshift({id:nid,k:'Eigin spurning',q,o,r:+r});S.pick.push(nid);fit()}).then(ok=>{if(ok){for(const k of ['oq-q','oq-0','oq-1','oq-2','oq-3','oqr'])delete U.d[k];saveU();omsg=S.pick.includes(nid)?'Spurningin er komin í leikinn.':'Spurningin er vistuð en leikurinn er fullur.'}draw(true)})}});
-addEventListener('toggle',e=>{if(['bank','qrd','lev'].includes(e.target.id)){U[e.target.id]=e.target.open;saveU()}},true);
-// Heldur skjánum vakandi á sýningu og í símum
-let lock=null;async function wake(){if(lock||view()==='s'||view()==='l'||document.hidden)return;try{lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>{lock=null})}catch{}}
-addEventListener('visibilitychange',()=>{wake();draw()});
-
-// ---- Firebase ----
-let subs={};
-const sub=(k,p,fn)=>{if(subs[k])return;const r=db.ref(p);subs[k]=r;r.on('value',s=>fn(s.val()),e=>{console.error(k,e);delete subs[k];if(k==='grant'){grantLoaded=true;run()}if(k==='g'||k==='pub'){ask=msg='Firebase hafnaði lestri. Reglurnar vantar líklega.'}draw(true)})};
-const unsub=()=>{for(const k in subs)subs[k].off();subs={}};
-async function wire(){
-  const u=auth.currentUser;unsub();gLoaded=meLoaded=false;lastG=S=PUB=ME=MYA=null;ANS={};JOIN={};joinT=0;
-  isAdmin=!!(u&&!u.isAnonymous&&u.emailVerified&&u.email);uid=u?u.uid:null;gid=solo()?info()[1]||'':isAdmin?uid:'';busy.clear();
-  isOwner=isAdmin&&u.email.toLowerCase()===CONFIG.adminEmail.toLowerCase();GRANT=null;grantLoaded=false;USERS={};GRANTS={};INFO={};LOGS={};infoSent='';statSent='';
-  if(solo()&&!gid)return draw(true);
-  if(solo()){
-    if(!u){draw();try{await auth.signInAnonymously()}catch(e){msg='Tenging mistókst ('+(e.code||'')+'). Endurhlaðið síðuna.';draw(true)}return}
-    sub('pub',Q('g/pub'),x=>{PUB=x?JSON.parse(x):null;gLoaded=true;draw()});
-    sub('me',Q('me/')+uid,x=>{ME=x;meLoaded=true;if(x){joinT=0;msg='';if(x.i!=null){delete U.d.name;delete U.d.no;saveU()}}draw(true)});
-    sub('mya',Q('ans/')+uid,x=>{MYA=x;draw()});
-  }else if(isAdmin){
-    db.ref('users/'+uid).update({email:u.email.toLowerCase(),name:(u.displayName||'').slice(0,60),last:firebase.database.ServerValue.TIMESTAMP}).then(()=>db.ref('users/'+uid+'/first').transaction(x=>x||Date.now())).catch(e=>console.error(e));
-    if(isOwner){const o=(k,p,f)=>sub(k,p,x=>{f(x||{});if(view()==='u')draw()});o('users','users',x=>{USERS=x});o('grants','grants',x=>{GRANTS=x});o('info','quizinfo',x=>{INFO=x});watchLogs()}
-    else sub('grant','grants/'+ekey(u.email),x=>{GRANT=x;grantLoaded=true;draw();run()});
-    sub('g',Q('g'),x=>{lastG=x;S=readS();if(!x){if(!gLoaded){gLoaded=true;mut(()=>{})}return}gLoaded=true;report();draw();run()});
-    sub('ans',Q('ans'),x=>{ANS=x||{};if(S&&(S.phase==='play'||S.phase==='tie'))paint()});
-    sub('join',Q('join'),x=>{JOIN=x||{};run()});
+(() => {
+  "use strict";
+  var _a;
+  const BANK = [
+    ["Ísland", "Hver er lengsta á Íslands?", ["Jökulsá á Fjöllum", "Þjórsá", "Ölfusá", "Skjálfandafljót"], 1],
+    ["Heimurinn", "Hver er höfuðborg Ástralíu?", ["Sydney", "Melbourne", "Canberra", "Perth"], 2],
+    ["Menning", "Hver samdi lagið við þjóðsöng Íslendinga?", ["Sveinbjörn Sveinbjörnsson", "Sigvaldi Kaldalóns", "Páll Ísólfsson", "Jón Leifs"], 0],
+    ["Náttúra", "Hvaða landspendýr var á Íslandi fyrir landnám?", ["Hreindýr", "Minkur", "Kanína", "Refur"], 3],
+    ["Íþróttir", "Hvað eru margir leikmenn í hvoru liði inni á velli í handbolta, með markverði?", ["5", "6", "7", "11"], 2],
+    ["Saga", "Hver varð fyrsti forseti Íslands?", ["Ásgeir Ásgeirsson", "Sveinn Björnsson", "Kristján Eldjárn", "Jón Sigurðsson"], 1],
+    ["Matur", "Hvert er aðalhráefnið í hummus?", ["Kjúklingabaunir", "Linsubaunir", "Kartöflur", "Eggaldin"], 0],
+    ["Náttúra", "Hvaða reikistjarna er næst sólu?", ["Venus", "Mars", "Jörðin", "Merkúr"], 3],
+    ["Saga", "Hvaða ár hófst eldgosið í Heimaey?", ["1963", "1970", "1973", "1980"], 2],
+    ["Menning", "Hver málaði Mónu Lísu?", ["Michelangelo", "Leonardo da Vinci", "Rafael", "Rembrandt"], 1],
+    ["Heimurinn", "Hvert er dýpsta stöðuvatn heims?", ["Baíkalvatn", "Viktoríuvatn", "Tanganyikavatn", "Loch Ness"], 0],
+    ["Íþróttir", "Í hvaða sæti lenti íslenska karlalandsliðið í handbolta á Ólympíuleikunum í Peking 2008?", ["Fyrsta", "Þriðja", "Fjórða", "Öðru"], 3],
+    ["Bókmenntir", "Hvaða Íslendingur fékk Nóbelsverðlaunin í bókmenntum árið 1955?", ["Gunnar Gunnarsson", "Halldór Laxness", "Þórbergur Þórðarson", "Davíð Stefánsson"], 1],
+    ["Náttúra", "Hvert er efnatákn gulls?", ["Ag", "Gu", "Au", "Fe"], 2],
+    ["Tónlist", "Í hvaða sæti lenti Selma Björnsdóttir í Eurovision árið 1999?", ["Öðru", "Fyrsta", "Fjórða", "Áttunda"], 0],
+    ["Saga", "Hvaða ár var Vigdís Finnbogadóttir fyrst kjörin forseti?", ["1968", "1976", "1984", "1980"], 3],
+    ["Bókmenntir", "Hvað hét kona Gunnars á Hlíðarenda í Njálu?", ["Bergþóra", "Guðrún Ósvífursdóttir", "Hallgerður langbrók", "Auður djúpúðga"], 2],
+    ["Tónlist", "Hvað eru margir strengir á venjulegri fiðlu?", ["Þrír", "Fjórir", "Fimm", "Sex"], 1],
+    ["Náttúra", "Hvaða lofttegund er mest af í andrúmslofti jarðar?", ["Nitur", "Súrefni", "Koltvísýringur", "Vetni"], 0],
+    ["Heimurinn", "Hver er höfuðborg Kanada?", ["Toronto", "Montréal", "Vancouver", "Ottawa"], 3],
+    ["Ísland", "Hver er stærsti jökull Íslands?", ["Langjökull", "Vatnajökull", "Hofsjökull", "Mýrdalsjökull"], 1],
+    ["Ísland", "Í hvaða landshluta er Látrabjarg?", ["Á Austfjörðum", "Á Norðurlandi", "Á Suðurlandi", "Á Vestfjörðum"], 3],
+    ["Ísland", "Við hvaða fjörð stendur Akureyri?", ["Eyjafjörð", "Skagafjörð", "Skjálfanda", "Siglufjörð"], 0],
+    ["Ísland", "Hvaða ár voru Hvalfjarðargöngin opnuð?", ["1988", "1994", "1998", "2004"], 2],
+    ["Ísland", "Hvaða eyja varð til í neðansjávargosi sem hófst árið 1963?", ["Kolbeinsey", "Surtsey", "Papey", "Málmey"], 1],
+    ["Saga", "Hver er talinn fyrsti landnámsmaður Íslands?", ["Ingólfur Arnarson", "Skalla-Grímur Kveldúlfsson", "Eiríkur rauði", "Leifur heppni"], 0],
+    ["Saga", "Hvaða ár fengu konur á Íslandi, 40 ára og eldri, kosningarétt til Alþingis?", ["1908", "1920", "1944", "1915"], 3],
+    ["Saga", "Hverjir hernámu Ísland í maí 1940?", ["Bandaríkjamenn", "Þjóðverjar", "Bretar", "Kanadamenn"], 2],
+    ["Saga", "Hvaða ár féll Berlínarmúrinn?", ["1985", "1987", "1989", "1991"], 2],
+    ["Saga", "Hver steig fyrstur manna fæti á tunglið?", ["Neil Armstrong", "Buzz Aldrin", "Júrí Gagarín", "Michael Collins"], 0],
+    ["Saga", "Hvaða farþegaskip sökk í jómfrúarferð sinni í apríl 1912?", ["Lusitania", "Titanic", "Britannic", "Queen Mary"], 1],
+    ["Bókmenntir", "Hver skrifaði bækurnar um Nonna og Manna?", ["Jón Trausti", "Stefán Jónsson", "Ármann Kr. Einarsson", "Jón Sveinsson"], 3],
+    ["Bókmenntir", "Hver skrifaði glæpasöguna Mýrina?", ["Yrsa Sigurðardóttir", "Ragnar Jónasson", "Arnaldur Indriðason", "Ævar Örn Jósepsson"], 2],
+    ["Bókmenntir", "Hver skapaði Línu Langsokk?", ["Tove Jansson", "Astrid Lindgren", "Thorbjørn Egner", "H.C. Andersen"], 1],
+    ["Menning", "Hver samdi leikritið Hamlet?", ["William Shakespeare", "Henrik Ibsen", "August Strindberg", "Molière"], 0],
+    ["Tónlist", "Með hvaða hljómsveit söng Freddie Mercury?", ["Genesis", "Led Zeppelin", "Pink Floyd", "Queen"], 3],
+    ["Tónlist", "Með hvaða hljómsveit söng Björk á níunda áratugnum?", ["Stuðmönnum", "Mezzoforte", "Sykurmolunum", "Sálinni hans Jóns míns"], 2],
+    ["Tónlist", "Frá hvaða landi er hljómsveitin ABBA?", ["Noregi", "Svíþjóð", "Danmörku", "Finnlandi"], 1],
+    ["Tónlist", "Hvað eru margar svartar nótur á venjulegu píanói með 88 nótum?", ["36", "32", "40", "52"], 0],
+    ["Íþróttir", "Í hvaða grein vann Vilhjálmur Einarsson til silfurverðlauna á Ólympíuleikunum 1956?", ["Langstökki", "Hástökki", "Kúluvarpi", "Þrístökki"], 3],
+    ["Íþróttir", "Hvað eru margar holur á golfvelli í fullri stærð?", ["9", "12", "18", "24"], 2],
+    ["Íþróttir", "Hvaða þjóð sigruðu Íslendingar í 16 liða úrslitum á EM karla í fótbolta 2016?", ["Frakka", "Englendinga", "Portúgala", "Austurríkismenn"], 1],
+    ["Náttúra", "Hvað hefur kónguló marga fætur?", ["Átta", "Sex", "Tíu", "Tólf"], 0],
+    ["Náttúra", "Hvert er stærsta dýr jarðar?", ["Afríkufíll", "Búrhvalur", "Langreyður", "Steypireyður"], 3],
+    ["Náttúra", "Hver er stærsta reikistjarnan í sólkerfinu okkar?", ["Satúrnus", "Neptúnus", "Júpíter", "Úranus"], 2],
+    ["Náttúra", "Hvaða dýr hleypur hraðast allra landdýra?", ["Ljón", "Blettatígur", "Veðhlaupahestur", "Antilópa"], 1],
+    ["Heimurinn", "Í hvaða landi er Inkaborgin Machu Picchu?", ["Perú", "Mexíkó", "Síle", "Kólumbíu"], 0],
+    ["Heimurinn", "Hvert er stærsta land í heimi að flatarmáli?", ["Kína", "Kanada", "Bandaríkin", "Rússland"], 3],
+    ["Heimurinn", "Hvað heitir gjaldmiðillinn í Japan?", ["Júan", "Vonn", "Jen", "Bat"], 2],
+    ["Matur", "Úr hvaða baunum er tófú búið til?", ["Kjúklingabaunum", "Sojabaunum", "Nýrnabaunum", "Linsubaunum"], 1]
+  ].map((x, i) => ({ id: "b" + i, k: x[0], q: x[1], o: x[2], r: x[3] }));
+  const TIE = [["Hvað er Hvannadalshnúkur margir metrar á hæð?", 2110], ["Hvað eru mörg bein í fullorðnum manni?", 206], ["Hvaða ár var Alþingi stofnað?", 930]];
+  const Y26 = [
+    ["Stjórnmál", "Í hvaða mánuði 2026 var kosið um hvort hefja ætti aðildarviðræður við ESB á ný?", ["Í maí", "Í júní", "Í ágúst", "Í október"], 2],
+    ["Stjórnmál", "Hver varð niðurstaðan í þjóðaratkvæðagreiðslunni um ESB-viðræður?", ["Já með 52,8%", "Nei með 52,8%", "Nei með 61,3%", "Já með 50,4%"], 1],
+    ["Stjórnmál", "Hver var kjörsóknin í þjóðaratkvæðagreiðslunni um ESB-viðræður?", ["Um 82%", "Um 62%", "Um 72%", "Um 92%"], 0],
+    ["Stjórnmál", "Í hvaða kjördæmi var hæst hlutfall sem sagði já við ESB-viðræðum?", ["Suðvesturkjördæmi", "Suðurkjördæmi", "Norðvesturkjördæmi", "Reykjavík norður"], 3],
+    ["Stjórnmál", "Hver varð borgarstjóri í Reykjavík í júní 2026?", ["Pétur Marteinsson", "Björg Magnúsdóttir", "Hildur Björnsdóttir", "Einar Þorsteinsson"], 2],
+    ["Stjórnmál", "Hvaða flokkar mynduðu meirihluta í borgarstjórn Reykjavíkur vorið 2026?", ["Sjálfstæðisfl., Viðreisn og Framsókn", "Sjálfstæðisflokkur og Miðflokkur", "Samfylking, Viðreisn og Píratar", "Sjálfstæðisfl., Miðfl. og Framsókn"], 0],
+    ["Stjórnmál", "Hver var oddviti Samfylkingarinnar í borgarstjórnarkosningunum 2026?", ["Heiða Björg Hilmisdóttir", "Pétur Marteinsson", "Dagur B. Eggertsson", "Skúli Helgason"], 1],
+    ["Stjórnmál", "Fyrir hvaða flokk var Ari Edwald oddviti í Reykjavík 2026?", ["Viðreisn", "Sjálfstæðisflokkinn", "Framsóknarflokkinn", "Miðflokkinn"], 3],
+    ["Stjórnmál", "Hvar var nýr meirihluti í Reykjavík kynntur í maí 2026?", ["Í Höfða", "Í Perlunni", "Í Viðey", "Í Hörpu"], 2],
+    ["Stjórnmál", "Hvað fékk Sjálfstæðisflokkurinn marga af 23 borgarfulltrúum í Reykjavík 2026?", ["6", "9", "11", "13"], 1],
+    ["Stjórnmál", "Hver var kjörinn formaður Framsóknarflokksins í febrúar 2026?", ["Lilja Alfreðsdóttir", "Einar Þorsteinsson", "Willum Þór Þórsson", "Ásmundur Einar Daðason"], 0],
+    ["Stjórnmál", "Hvaða tveir flokkar misstu alla fulltrúa sína í borgarstjórn 2026?", ["Viðreisn og Framsókn", "Vinstri græn og Sósíalistar", "Píratar og Vinstri græn", "Píratar og Flokkur fólksins"], 3],
+    ["Stjórnmál", "Hvaða dag fóru sveitarstjórnarkosningarnar 2026 fram?", ["9. maí", "16. maí", "23. maí", "30. maí"], 1],
+    ["Viðskipti", "Hvaða forstjóri Landsvirkjunar hætti haustið 2026 eftir 17 ár í starfi?", ["Bjarni Bjarnason", "Guðmundur Ingi Ásmundsson", "Hörður Arnarson", "Páll Erland"], 2],
+    ["Viðskipti", "Hver var ráðin forstjóri Landsvirkjunar seint á árinu 2026?", ["Kristín Linda Árnadóttir", "Halla Hrund Logadóttir", "Birna Einarsdóttir", "Ásta S. Fjeldsted"], 3],
+    ["Stjórnmál", "Með hvaða landi tilkynnti Ísland í mars 2026 um aðkomu að máli Suður-Afríku gegn Ísrael?", ["Hollandi", "Noregi", "Írlandi", "Spáni"], 0],
+    ["Náttúra", "Hvaða dag varð almyrkvi á sólu á Íslandi 2026?", ["12. júlí", "21. ágúst", "12. ágúst", "2. september"], 2],
+    ["Náttúra", "Hvenær hafði almyrkvi síðast sést á Íslandi á undan þeim sem varð 2026?", ["1954", "1912", "1973", "1999"], 0],
+    ["Náttúra", "Hvar á landi á Íslandi stóð almyrkvinn 2026 lengst?", ["Á Reykjanestá", "Á Snæfellsjökli", "Á Hornbjargi", "Á Látrabjargi"], 3],
+    ["Náttúra", "Hvað stóð almyrkvinn 2026 lengi yfir í miðborg Reykjavíkur?", ["Um 10 sekúndur", "Um eina mínútu", "Um þrjár mínútur", "Um sjö mínútur"], 1],
+    ["Náttúra", "Hvaða ár sást almyrkvi síðast frá Reykjavík á undan þeim sem varð 2026?", ["1104", "1627", "1433", "1783"], 2],
+    ["Náttúra", "Hvar fundust tveir hvítabirnir í desember 2026?", ["Á Skaga", "Á Hornströndum", "Á Langanesi", "Í Grímsey"], 0],
+    ["Íþróttir", "Fyrir hverjum tapaði Ísland með einu marki í leiknum um brons á EM í handbolta 2026?", ["Þýskalandi", "Svíþjóð", "Ungverjalandi", "Króatíu"], 3],
+    ["Íþróttir", "Hvaða Íslendingur var valinn í úrvalslið EM karla í handbolta 2026?", ["Ómar Ingi Magnússon", "Gísli Þorgeir Kristjánsson", "Viktor Gísli Hallgrímsson", "Bjarki Már Elísson"], 1],
+    ["Íþróttir", "Hverjum mætti Ísland í undanúrslitum á EM karla í handbolta 2026?", ["Frakklandi", "Þýskalandi", "Danmörku", "Noregi"], 2],
+    ["Íþróttir", "Hverja vann Ísland með átta mörkum og komst þannig í undanúrslit á EM í handbolta 2026?", ["Slóveníu", "Sviss", "Ungverjaland", "Svíþjóð"], 0],
+    ["Íþróttir", "Hverja vann kvennalandsliðið í fótbolta í umspili og komst á HM í fyrsta sinn?", ["Spán", "Danmörku", "Ítalíu", "Portúgal"], 3],
+    ["Íþróttir", "Hvar fer HM kvenna í fótbolta fram sem Ísland tryggði sér sæti á í desember 2026?", ["Í Ástralíu", "Í Brasilíu", "Í Bandaríkjunum", "Í Mexíkó"], 1],
+    ["Íþróttir", "Hver þjálfaði kvennalandsliðið í fótbolta þegar það komst á HM í fyrsta sinn?", ["Freyr Alexandersson", "Jón Þór Hauksson", "Þorsteinn Halldórsson", "Arnar Gunnlaugsson"], 2],
+    ["Íþróttir", "Hver skoraði síðasta markið í leiknum sem tryggði stelpunum okkar sæti á HM?", ["Sveindís Jane Jónsdóttir", "Hlín Eiríksdóttir", "Arna Eiríksdóttir", "Glódís Perla Viggósdóttir"], 0],
+    ["Íþróttir", "Hvaða lið varð Íslandsmeistari karla í fótbolta 2026?", ["KR", "Fram", "Breiðablik", "Víkingur R."], 3],
+    ["Íþróttir", "Hvaða lið varð bikarmeistari karla í fótbolta 2026?", ["Víkingur R.", "Breiðablik", "Fylkir", "Valur"], 1],
+    ["Íþróttir", "Hvaða lið lék til úrslita í bikarkeppni karla í fótbolta í fyrsta sinn 2026?", ["Fylkir", "Grótta", "Afturelding", "Njarðvík"], 2],
+    ["Íþróttir", "Hvaða lið varð Íslandsmeistari kvenna í fótbolta þriðja árið í röð 2026?", ["Breiðablik", "FH", "Stjarnan", "Þróttur R."], 0],
+    ["Íþróttir", "Hvaða sigursæla lið féll úr Bestu deild kvenna í fótbolta 2026?", ["Stjarnan", "FH", "Þór/KA", "Valur"], 3],
+    ["Íþróttir", "Hvaða lið varð Íslandsmeistari karla í handbolta vorið 2026?", ["FH", "Valur", "Haukar", "Afturelding"], 1],
+    ["Íþróttir", "Hvaða lið varð Íslandsmeistari kvenna í körfubolta vorið 2026?", ["Haukar", "Keflavík", "Njarðvík", "Grindavík"], 2],
+    ["Íþróttir", "Hvað kepptu margir Íslendingar á Vetrarólympíuleikunum 2026?", ["5", "2", "9", "14"], 0],
+    ["Íþróttir", "Í hvaða landi voru Vetrarólympíuleikarnir 2026 haldnir?", ["Frakklandi", "Sviss", "Austurríki", "Ítalíu"], 3],
+    ["Íþróttir", "Hver sló 27 ára gamalt Íslandsmet Mörthu Ernstsdóttur í maraþoni 2026?", ["Elín Edda Sigurðardóttir", "Andrea Kolbeinsdóttir", "Rannveig Oddsdóttir", "Hulda Guðný Kjartansdóttir"], 1],
+    ["Íþróttir", "Með hvaða spænska liði varð Tryggvi Snær Hlinason Evrópubikarmeistari 2026?", ["Zaragoza", "Valencia", "Bilbao", "Real Madrid"], 2],
+    ["Íþróttir", "Hver var knapi ársins 2026 og vann þrjá Íslandsmeistaratitla?", ["Jakob Svavar Sigurðsson", "Árni Björn Pálsson", "Teitur Árnason", "Hans Þór Hilmarsson"], 0],
+    ["Tónlist", "Fyrir hvaða plötu fékk Laufey Grammy-verðlaun 2026?", ["Bewitched", "Typical of Me", "Everything I Know About Love", "A Matter of Time"], 3],
+    ["Tónlist", "Hvaða íslenska tónlistarkona var tilnefnd til Grammy-verðlauna í nóvember 2026, auk Laufeyjar?", ["Emilíana Torrini", "Björk", "Hildur Guðnadóttir", "GDRN"], 1],
+    ["Tónlist", "Hvaða hljómsveit fékk heiðursverðlaun Íslensku tónlistarverðlaunanna 2026?", ["Stuðmenn", "Sálin hans Jóns míns", "Todmobile", "Nýdönsk"], 2],
+    ["Tónlist", "Hver átti rokkplötu ársins á Íslensku tónlistarverðlaununum 2026?", ["Of Monsters and Men", "Kaleo", "Mammút", "Skálmöld"], 0],
+    ["Tónlist", "Hverjir áttu texta ársins 2026, „Eitt af blómunum“?", ["KK og GDRN", "Birnir og Bríet", "Jónas Sig og Mugison", "Páll Óskar og Benni Hemm Hemm"], 3],
+    ["Tónlist", "Hvaða rappari vann til verðlauna fyrir plötuna Dyrnar 2026?", ["Herra Hnetusmjör", "Birnir", "Aron Can", "Emmsjé Gauti"], 1],
+    ["Tónlist", "Hvaða hljómsveit vann Músíktilraunir 2026?", ["Brenninetla", "Gammosíur", "Falinn gjóður", "Zötzy"], 2],
+    ["Menning", "Hvaða mynd var valin kvikmynd ársins á Eddunni 2026?", ["Ástin sem eftir er", "Eldarnir", "Fjallið", "The Damned"], 0],
+    ["Menning", "Hver var valinn leikstjóri ársins á Eddunni 2026?", ["Baltasar Kormákur", "Rúnar Rúnarsson", "Grímur Hákonarson", "Hlynur Pálmason"], 3],
+    ["Menning", "Hvað var valið leikið sjónvarpsefni ársins á Eddunni 2026?", ["Felix og Klara", "Vigdís", "King and Conqueror", "Ráðherrann"], 1],
+    ["Tónlist", "Hvaða hljómsveit var aðalnúmerið á tónleikunum Bergmáli á Þingvöllum í júní 2026?", ["Sigur Rós", "Hjálmar", "Kaleo", "Stuðmenn"], 2],
+    ["Dægurmál", "Hvernig gekk Íslandi í Eurovision 2026?", ["Ísland tók ekki þátt", "Lenti í öðru sæti", "Komst ekki upp úr undankeppni", "Lenti í síðasta sæti"], 0]
+  ].map((x, i) => ({ id: "y" + i, k: x[0], q: x[1], o: x[2], r: x[3] }));
+  const KEY = "pubquiz-ui", LT = "ABCD", COL = ["B", "I", "O", "G"];
+  const $ = (i) => document.getElementById(i), esc = (s) => String(s).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
+  let S = null, PUB = null, ANS = {}, JOIN = {}, ME = null, MYA = null, uid = null, isAdmin = false, db = null, auth = null, live = false, off = 0;
+  let isOwner = false, GRANT = null, grantLoaded = false, USERS = {}, GRANTS = {}, INFO = {}, LOGS = {}, infoSent = "", gmsg = "";
+  let gLoaded = false, meLoaded = false, lastG = null, ask = "", msg = "", omsg = "", qmsg = "", cmsg = "", sending = false, joinT = 0, fkSel = null;
+  let U = {};
+  try {
+    U = JSON.parse(localStorage.getItem(KEY)) || {};
+  } catch (e) {
   }
-  draw(true)}
-// Tölfræðin er aðeins sótt þegar umsjónarsíðan er opin
-function watchLogs(){if(isOwner&&view()==='u')sub('logs','quizlog',x=>{LOGS=x||{};if(view()==='u')draw()})}
-function run(){if(S)for(const u in JOIN)if(JOIN[u]?.t)handle(u,JOIN[u])}
-addEventListener('hashchange',()=>{msg='';if((solo()?info()[1]||'':isAdmin?uid:'')!==gid)wire();else draw(true);watchLogs();wake()});
-try{firebase.initializeApp(CONFIG.firebase);db=firebase.database();
-  db.ref('.info/connected').on('value',s=>{live=s.val()===true;draw()});db.ref('.info/serverTimeOffset').on('value',s=>{off=s.val()||0});
-  const a=firebase.auth();a.onAuthStateChanged(()=>{auth=a;wire()});setInterval(tick,250);draw();
-}catch(e){console.error(e);$('main').innerHTML=load('Ekki tókst að tengjast. Endurhlaðið síðuna.')}
+  (_a = U.d) != null ? _a : U.d = {};
+  const saveU = () => {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(U));
+    } catch (e) {
+    }
+  };
+  let gid = "";
+  const Q = (p) => "quiz/" + gid + "/" + p;
+  const now = () => Date.now() + off, rnd = (n) => {
+    const r = new Uint32Array(1);
+    crypto.getRandomValues(r);
+    return r[0] % n;
+  };
+  const newCode = () => String(1e4 + rnd(9e4));
+  const TIERS = { litid: { n: "20 manna", players: 20, cards: 3 }, stort: { n: "100 manna", players: 100, cards: 5 } }, FREE = 5, MAX = 100;
+  const ekey = (e) => String(e || "").trim().toLowerCase().replace(/\./g, ",");
+  const MAN = ["janúar", "febrúar", "mars", "apríl", "maí", "júní", "júlí", "ágúst", "september", "október", "nóvember", "desember"];
+  const fmt = (x) => {
+    const d = new Date(x);
+    return isNaN(d) ? "" : "".concat(d.getDate(), ". ").concat(MAN[d.getMonth()], " ").concat(d.getFullYear());
+  };
+  const valid = (g) => !!(g && g.until > now() && g.players > 0), lim = () => isOwner ? MAX : valid(GRANT) ? Math.min(MAX, GRANT.players) : FREE;
+  const tier = (g) => {
+    var _a2;
+    return valid(g) ? ((_a2 = TIERS[g.plan]) == null ? void 0 : _a2.n) || g.players + " manna" : "Frítt";
+  };
+  const limTxt = () => isOwner ? "" : valid(GRANT) ? "".concat(tier(GRANT), " aðgangur, gildir til ").concat(fmt(GRANT.until), ": allt að ").concat(lim(), " ").concat(T() ? "lið" : "spilarar", ".") : "Frítt: allt að ".concat(FREE, " ").concat(T() ? "lið" : "spilarar", ". Þarftu fleiri? Sendu póst á ").concat(CONFIG.adminEmail, ".");
+  function seat() {
+    let i = S.teams.findIndex((t, k) => t.out && S.win !== k && !(S.tb && S.tb.who.includes(k)));
+    if (i >= 0) {
+      S.log.forEach((q) => {
+        delete q.ans[i];
+      });
+      return i;
+    }
+    i = S.teams.length;
+    return i < lim() ? i : -1;
+  }
+  const T = () => (solo() ? PUB : S).mode === "lid", W = () => T() ? "Lið" : "Spilarar";
+  const POTS = { alm: ["Almennar", BANK], y26: ["Ísland 2026", Y26], mix: ["Blandað", [...BANK, ...Y26]] };
+  const pot = () => POTS[S.pot] ? S.pot : "alm", allQ = () => [...S.own, ...BANK, ...Y26];
+  const cur = () => S.phase === "tie" ? S.tb : S, L = () => S.log[S.i];
+  const key = () => S.phase === "tie" ? S.gid + "-t" + S.tbn : S.gid + "-" + S.i;
+  const active = () => S.teams.map((_, i) => i).filter((i) => !S.teams[i].out), who = () => S.phase === "tie" ? S.tb.who.filter((i) => !S.teams[i].out) : active();
+  function fromPhones() {
+    const o = {}, k = key();
+    for (const u in ANS) {
+      const a = ANS[u], d = S.dev[u];
+      if (a && a.k === k && d && who().includes(d.t) && typeof a.c === "number") o[d.t] = a.c;
+    }
+    return o;
+  }
+  const ans = () => cur().st === "shown" ? S.phase === "tie" ? S.tb.ans : L().ans : fromPhones();
+  const done = (k) => k < S.i || S.phase !== "play" || k === S.i && S.st === "shown";
+  const hit = (k, t) => done(k) && !S.log[k].void && S.log[k].ans[t] === S.log[k].r;
+  const score = (t) => S.log.reduce((a, _, k) => a + (hit(k, t) ? 1 : 0), 0);
+  const order = (l) => {
+    l.sort((a, b) => b.s - a.s || String(a.n).localeCompare(b.n, "is"));
+    return l.map((x) => ({ ...x, p: 1 + l.filter((y) => y.s > x.s).length, s: Math.floor(x.s) }));
+  };
+  const rank = () => order(active().map((i) => ({ i, n: S.teams[i].n, s: score(i) + (S.win === i ? 0.5 : 0) })));
+  const topTie = () => {
+    const l = rank().filter((x) => x.p === 1);
+    return l.length > 1 ? l.map((x) => x.i) : null;
+  };
+  const near = () => {
+    const d = (i) => S.tb.ans[i] == null ? Infinity : Math.abs(S.tb.ans[i] - S.tb.a), w = who(), m = Math.min(...w.map(d));
+    return w.filter((i) => d(i) === m);
+  };
+  const newNo = () => {
+    let n;
+    do
+      n = 1e3 + rnd(9e3);
+    while (S.teams.some((t) => t.no === n));
+    return n;
+  };
+  const lastQ = () => S.i + 1 >= S.log.length;
+  const SHOW = 1500;
+  function shut() {
+    const c = cur();
+    c.st = "locked";
+    c.shut = now();
+  }
+  function open() {
+    const c = cur();
+    c.st = "open";
+    c.end = now() + S.time * 1e3;
+    S.hv = "";
+  }
+  function toTie(w) {
+    const n = S.tbn || 0, t = TIE[n % TIE.length];
+    S.tbn = n + 1;
+    S.phase = "tie";
+    S.hv = "";
+    S.tb = { q: t[0], a: t[1], st: "ready", ans: {}, who: w };
+  }
+  function step() {
+    const c = cur();
+    if (c.st === "ready") return open();
+    if (c.st === "open") return shut();
+    if (c.st === "locked") {
+      const a = fromPhones();
+      if (S.phase === "tie") S.tb.ans = a;
+      else L().ans = a;
+      c.st = "shown";
+      if (S.phase === "tie") {
+        const n = near();
+        if (n.length === 1) S.win = n[0];
+      }
+      return;
+    }
+    if (S.phase === "tie") return S.win != null ? finish() : toTie(near());
+    if (!lastQ()) {
+      S.i++;
+      return open();
+    }
+    finish();
+  }
+  function finish() {
+    const t = S.win == null && topTie();
+    if (t) return toTie(t);
+    S.phase = "end";
+    S.hv = "";
+  }
+  const label = () => ({ ready: S.phase === "play" && S.i === 0 ? "Hefja leik" : "Setja spurningu í loftið", open: "Loka fyrir svör", locked: "Svarið birtist…" })[cur().st] || (S.phase === "tie" ? S.win != null ? "Sýna úrslit" : "Annar bráðabani" : lastQ() ? topTie() ? "Fara í bráðabana" : "Sýna úrslit" : "Næsta spurning");
+  function begin(ids) {
+    S.log = ids.map((id) => ({ ...allQ().find((q) => q.id === id), ans: {} }));
+    S.i = 0;
+    S.st = "ready";
+    S.phase = "play";
+    S.win = null;
+    S.tb = null;
+    S.hv = "";
+    S.gid = Date.now().toString(36);
+    S.used = [...S.used.filter((x) => !ids.includes(x)), ...ids];
+  }
+  const mixed = (a) => {
+    a = [...a];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = rnd(i + 1);
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+  const pool = () => {
+    const B = POTS[pot()][1], f = (l) => l.map((q) => q.id).filter((x) => !S.pick.includes(x)), nu = (x) => !S.used.includes(x);
+    return [...f(S.own).filter(nu), ...mixed(f(B).filter(nu)), ...S.used.filter((x) => !S.pick.includes(x) && [...S.own, ...B].some((q) => q.id === x))];
+  };
+  const fillUp = () => {
+    S.pick.push(...pool().slice(0, Math.max(0, S.n - S.pick.length)));
+  };
+  function fit() {
+    while (S.pick.length > S.n) {
+      let i = S.pick.length - 1;
+      while (i >= 0 && S.pick[i][0] === "o") i--;
+      S.pick.splice(i < 0 ? S.pick.length - 1 : i, 1);
+    }
+  }
+  const redraw = () => {
+    S.pick = [];
+    fillUp();
+    S.pick = mixed(S.pick);
+  };
+  const setup = (o) => ({ v: 1, phase: "setup", mode: (o == null ? void 0 : o.mode) || "lid", time: (o == null ? void 0 : o.time) || 30, n: (o == null ? void 0 : o.n) || 10, pot: (o == null ? void 0 : o.pot) || "alm", own: (o == null ? void 0 : o.own) || [], used: (o == null ? void 0 : o.used) || [], tbn: (o == null ? void 0 : o.tbn) || 0, tok: (o == null ? void 0 : o.tok) || "", pick: [], log: [], i: 0, win: null, tb: null, hv: "", opin: true, teams: [], dev: {}, kodi: newCode() });
+  function pub() {
+    const p = { ph: S.phase, mode: S.mode, time: S.time, opin: S.opin, h: S.teams.map((t, i) => t.out ? null : S.log.map((_, k) => done(k) ? hit(k, i) ? "1" : "0" : "").join("")), win: S.win };
+    if (S.phase === "play" || S.phase === "tie") {
+      const c = cur(), tie = S.phase === "tie", on = c.st !== "ready", sh = c.st === "shown";
+      Object.assign(p, { st: c.st, k: key(), i: S.i, tie, end: c.st === "open" ? c.end : 0 });
+      if (tie) {
+        p.who = c.who;
+        p.whoN = c.who.map((i) => S.teams[i].n);
+      }
+      if (on) {
+        p.q = tie ? c.q : L().q;
+        if (!tie) p.o = L().o;
+      }
+      if (sh) {
+        if (tie) p.a = c.a;
+        else {
+          p.r = L().r;
+          p.void = !!L().void;
+        }
+      }
+    }
+    return p;
+  }
+  const pack = () => {
+    const c = S.phase === "play" || S.phase === "tie" ? cur() : {};
+    return { adm: JSON.stringify(S), pub: JSON.stringify(pub()), kodi: S.kodi, opin: S.opin, now: c.st === "open" ? key() : "", end: c.st === "open" ? c.end : 0 };
+  };
+  const readS = () => (lastG == null ? void 0 : lastG.adm) ? JSON.parse(lastG.adm) : null;
+  function fail(e) {
+    console.error(e);
+    const c = String((e == null ? void 0 : e.code) || (e == null ? void 0 : e.message) || e);
+    ask = /permission/i.test(c) ? "Firebase hafnaði vistuninni. Nýju reglurnar vantar líklega (Realtime Database → Rules)." : "Vistun mistókst: " + c;
+    draw(true);
+  }
+  async function mut(fn) {
+    try {
+      const r = await db.ref(Q("g")).transaction((g) => {
+        if (!g && lastG) return null;
+        S = (g == null ? void 0 : g.adm) ? JSON.parse(g.adm) : setup();
+        if (!g) redraw();
+        if (fn() === false) return;
+        return pack();
+      });
+      S = readS();
+      if (r.committed) ask = "";
+      report();
+      draw(true);
+      return r.committed;
+    } catch (e) {
+      S = readS();
+      fail(e);
+      return false;
+    }
+  }
+  let statSent = "";
+  function stat() {
+    if (!S.gid || !S.log.length || S.phase === "setup") return;
+    const s = {};
+    S.log.forEach((q, k) => {
+      if (!done(k) || q.void || !/^[by]\d+$/.test(q.id)) return;
+      const a = Object.values(q.ans || {}).filter((x) => x != null);
+      if (a.length >= 4) s[q.id] = { n: a.length, r: a.filter((x) => x === q.r).length };
+    });
+    const j = S.gid + JSON.stringify(s);
+    if (j === statSent) return;
+    const had = statSent.startsWith(S.gid + '{"');
+    statSent = j;
+    const p = db.ref("quizlog/" + gid + "/" + S.gid);
+    if (Object.keys(s).length) p.set({ s, t: firebase.database.ServerValue.TIMESTAMP }).catch((e) => console.error(e));
+    else if (had) p.remove().catch((e) => console.error(e));
+  }
+  const LEV = [[90, "Mjög auðveld"], [70, "Auðveld"], [50, "Miðlungs"], [30, "Erfið"], [0, "Mjög erfið"]], MINN = 10, level = (p) => LEV.find((l) => p >= l[0])[1];
+  function tally() {
+    var _a2, _b;
+    const o = {};
+    for (const u in LOGS) for (const g in LOGS[u]) {
+      const s = ((_a2 = LOGS[u][g]) == null ? void 0 : _a2.s) || {};
+      for (const q in s) {
+        const x = (_b = o[q]) != null ? _b : o[q] = { n: 0, r: 0 };
+        x.n += +s[q].n || 0;
+        x.r += +s[q].r || 0;
+      }
+    }
+    return [...BANK, ...Y26].map((q) => {
+      var _a3, _b2;
+      return { ...q, n: ((_a3 = o[q.id]) == null ? void 0 : _a3.n) || 0, c: ((_b2 = o[q.id]) == null ? void 0 : _b2.r) || 0 };
+    }).map((q) => ({ ...q, p: q.n ? Math.round(q.c / q.n * 100) : null }));
+  }
+  function report() {
+    if (!S) return;
+    stat();
+    mirror();
+    const o = { n: active().length, ph: S.phase }, j = JSON.stringify(o);
+    if (j === infoSent) return;
+    infoSent = j;
+    db.ref("quizinfo/" + gid).set({ ...o, t: firebase.database.ServerValue.TIMESTAMP }).catch((e) => console.error(e));
+  }
+  let CNT = "", lastScr = "", lastCnt = "", PAIR = "", pairRef = null, scrTok = "", tvMsg = "";
+  const SKEY = "pubquiz-skjar", tv = () => /^#skjar\b/.test(location.hash);
+  const token = () => {
+    const b = new Uint8Array(20);
+    crypto.getRandomValues(b);
+    return [...b].map((x) => "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789"[x % 54]).join("");
+  };
+  function scr() {
+    const on = S.st !== "ready", b = S.tb;
+    return {
+      phase: S.phase,
+      mode: S.mode,
+      time: S.time,
+      n: S.n,
+      i: S.i,
+      st: S.st,
+      end: S.end || 0,
+      win: S.win,
+      hv: S.hv,
+      opin: S.opin,
+      kodi: S.kodi,
+      gid: S.gid || "",
+      tbn: S.tbn || 0,
+      dev: {},
+      pick: [],
+      own: [],
+      used: [],
+      teams: S.teams.map((x) => ({ n: x.n, out: !!x.out })),
+      log: S.log.map((q, k) => ({ ...S.phase === "play" && k === S.i && on ? { q: q.q, o: q.o } : {}, ...done(k) ? { r: q.r, void: !!q.void, ans: q.ans } : { ans: {} } })),
+      tb: b ? { q: b.st === "ready" ? "" : b.q, a: b.st === "shown" ? b.a : null, st: b.st, end: b.end || 0, who: b.who, ans: b.st === "shown" ? b.ans : {} } : null
+    };
+  }
+  function mirror() {
+    if (!S || !S.tok || !isAdmin) return;
+    const j = JSON.stringify(scr());
+    if (S.tok + j !== lastScr) {
+      lastScr = S.tok + j;
+      db.ref(Q("skjar/" + S.tok + "/s")).set(j).catch((e) => {
+        lastScr = "";
+        console.error(e);
+      });
+    }
+    mirrorCnt();
+  }
+  function mirrorCnt() {
+    if (!S || !S.tok || !isAdmin || S.phase !== "play" && S.phase !== "tie") return;
+    const c = cnt();
+    if (S.tok + c !== lastCnt) {
+      lastCnt = S.tok + c;
+      db.ref(Q("skjar/" + S.tok + "/c")).set(c).catch((e) => {
+        lastCnt = "";
+        console.error(e);
+      });
+    }
+  }
+  async function pairTV(code2) {
+    tvMsg = "Tengi…";
+    draw(true);
+    try {
+      const p = (await db.ref("pair/" + code2).once("value")).val();
+      if (!p) {
+        tvMsg = "Kóðinn fannst ekki. Athugaðu tölurnar á skjánum.";
+        return;
+      }
+      if (p.a !== "quiz") {
+        tvMsg = "Þetta er kóði frá bingóinu. Opnaðu quiz-síðuna á skjánum.";
+        return;
+      }
+      if (!S.tok && !await mut(() => {
+        if (S.tok) return false;
+        S.tok = token();
+      }) && !S.tok) {
+        tvMsg = "Tókst ekki að tengja.";
+        return;
+      }
+      lastScr = "";
+      const j = JSON.stringify(scr());
+      await db.ref(Q("skjar/" + S.tok + "/s")).set(j);
+      lastScr = S.tok + j;
+      await db.ref("pair/" + code2).update({ g: gid, k: S.tok, q: true });
+      tvMsg = "Skjárinn er tengdur.";
+      delete U.d.tvk;
+      saveU();
+    } catch (e) {
+      console.error(e);
+      tvMsg = /permission/i.test(e.code || e.message) ? "Firebase hafnaði tengingunni. Nýju reglurnar vantar líklega." : "Tókst ekki að tengja (" + (e.code || e.message) + ").";
+    } finally {
+      draw(true);
+    }
+  }
+  const readTV = () => {
+    try {
+      const x = JSON.parse(localStorage.getItem(SKEY));
+      return x && x.g && x.k ? x : null;
+    } catch (e) {
+      return null;
+    }
+  }, saveTV = (x) => {
+    try {
+      x ? localStorage.setItem(SKEY, JSON.stringify(x)) : localStorage.removeItem(SKEY);
+    } catch (e) {
+    }
+  };
+  function dropPair() {
+    if (pairRef) {
+      pairRef.off();
+      pairRef.remove().catch(() => {
+      });
+      pairRef = null;
+    }
+    PAIR = "";
+  }
+  async function newPair() {
+    if (!uid || PAIR) return;
+    const c = PAIR = String(1e5 + rnd(9e5)), p = db.ref("pair/" + c);
+    try {
+      await p.set({ u: uid, t: Date.now(), a: "quiz" });
+    } catch (e) {
+      PAIR = "";
+      tvMsg = "Næ ekki sambandi, reyni aftur…";
+      draw(true);
+      setTimeout(newPair, 4e3);
+      return;
+    }
+    tvMsg = "";
+    pairRef = p;
+    p.onDisconnect().remove().catch(() => {
+    });
+    draw(true);
+    p.on("value", (s) => {
+      const x = s.val();
+      if (!x) {
+        if (pairRef === p) {
+          p.off();
+          pairRef = null;
+          PAIR = "";
+          setTimeout(newPair, 500);
+        }
+        return;
+      }
+      if (x.g && x.k) {
+        const good = x.q === true;
+        p.onDisconnect().cancel().catch(() => {
+        });
+        dropPair();
+        if (good) {
+          saveTV({ g: x.g, k: x.k });
+          wire();
+        } else newPair();
+      }
+    });
+  }
+  function wireTV() {
+    const x = readTV();
+    gid = x ? x.g : "";
+    scrTok = x ? x.k : "";
+    S = null;
+    CNT = "";
+    if (!x) return newPair();
+    sub("scr", Q("skjar/" + scrTok + "/s"), (y) => {
+      if (!y) {
+        unsub();
+        saveTV(null);
+        S = null;
+        gid = "";
+        return newPair();
+      }
+      S = JSON.parse(y);
+      draw();
+    });
+    sub("cnt", Q("skjar/" + scrTok + "/c"), (y) => {
+      CNT = y || "";
+      if (S) draw();
+    });
+    wake();
+  }
+  const tvPage = () => '<div class="tv"><div class="stack"><h2>Tengja þennan skjá</h2><div class="pcode">'.concat(PAIR && pairRef ? PAIR.slice(0, 3) + " " + PAIR.slice(3) : "··· ···", '</div><p>Opnaðu stjórnborðið í símanum eða tölvunni, finndu <strong>Sjónvarp</strong> og sláðu inn kóðann.</p><p class="mut">Enginn þarf að skrá sig inn á þessum skjá. Hann sýnir bara leikinn.</p><p class="bad">').concat(esc(tvMsg || msg), "</p></div></div>");
+  const tvPanel = () => '<div class="panel"><h2>Sjónvarp</h2><p class="mut">Opnaðu <strong>'.concat(esc(location.host + location.pathname), '#skjar</strong> á sjónvarpi eða skjávarpa. Þar birtist sex stafa kóði sem þú slærð inn hér. Þú stýrir svo leiknum héðan.</p>\n  <form id="tvf" class="row"><input class="inp" id="tvk" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="123456" aria-label="Skjákóði" style="width:9em;font-size:20px;font-weight:700" value="').concat(v("tvk"), '"><button class="btn pri">Tengja skjá</button></form><p role="status">').concat(esc(tvMsg), "</p>").concat(S.tok ? '<div><button class="btn" data-a="tvoff">Aftengja alla skjái</button></div>' : "", "</div>");
+  const busy = /* @__PURE__ */ new Set();
+  async function handle(u, j) {
+    if (!isOwner && !grantLoaded) return;
+    const id = u + j.t;
+    if (busy.has(id)) return;
+    busy.add(id);
+    let rep = null, kick = [];
+    const ok = (i) => ({ i, n: S.teams[i].n, no: S.teams[i].no });
+    await mut(() => {
+      kick = [];
+      const d = S.dev[u];
+      if (d && d.rq === j.t) {
+        rep = ok(d.t);
+        return false;
+      }
+      if (j.no != null) {
+        const i2 = S.teams.findIndex((t) => !t.out && t.no === j.no);
+        if (i2 < 0) {
+          rep = { e: "Ekkert fannst með því númeri." };
+          return false;
+        }
+        for (const x in S.dev) if (S.dev[x].t === i2 && x !== u) {
+          kick.push(x);
+          delete S.dev[x];
+        }
+        S.dev[u] = { t: i2, rq: j.t };
+        rep = ok(i2);
+        return;
+      }
+      if (d && !S.teams[d.t].out) {
+        rep = ok(d.t);
+        return false;
+      }
+      const n = String(j.n || "").trim().slice(0, 30);
+      if (!n || S.teams.some((t) => !t.out && t.n.toLowerCase() === n.toLowerCase())) {
+        rep = { e: "Nafnið er þegar á skrá. Veldu annað." };
+        return false;
+      }
+      const i = active().length < lim() ? seat() : -1;
+      if (i < 0) {
+        rep = { e: "Leikurinn er fullur. Ekki er pláss fyrir fleiri." };
+        return false;
+      }
+      S.teams[i] = { n, no: newNo() };
+      S.dev[u] = { t: i, rq: j.t };
+      rep = ok(i);
+    });
+    if (!rep) {
+      busy.delete(id);
+      return;
+    }
+    try {
+      await db.ref(Q("me/") + u).set({ ...rep, rq: j.t });
+      for (const x of kick) await db.ref(Q("me/") + x).remove();
+      await db.ref(Q("join/") + u).transaction((c) => c && c.t !== j.t ? void 0 : null);
+    } catch (e) {
+      busy.delete(id);
+      fail(e);
+    }
+  }
+  const solo = () => /^#lid\b/.test(location.hash), view = () => tv() ? "t" : solo() ? "p" : !isAdmin ? "l" : location.hash === "#syning" ? "h" : isOwner && location.hash === "#umsjon" ? "u" : "s";
+  const info = () => location.hash.match(/^#lid-([A-Za-z0-9_]{3,64})-(\d{5})$/) || [], code = () => info()[2] || "";
+  const joinURL = () => location.origin + location.pathname + "#lid-" + gid + "-" + S.kodi;
+  let qrC = {};
+  const qr = () => {
+    const u = joinURL();
+    if (!qrC[u]) {
+      const q = qrcode(0, "M");
+      q.addData(u);
+      q.make();
+      qrC = { [u]: q.createSvgTag({ cellSize: 8, margin: 16, scalable: true }) };
+    }
+    return qrC[u];
+  };
+  const nm = (i) => esc(S.teams[i].n), v = (id) => {
+    var _a2;
+    return esc((_a2 = U.d[id]) != null ? _a2 : "");
+  };
+  const ball = (c, x, cls = "", at = "") => '<div class="ball '.concat(cls, '" style="--c:var(--').concat(c, ')"><b ').concat(at, ">").concat(x, "</b></div>");
+  const list = (l, k = 1) => '<div class="lst" style="--k:'.concat(k, ";--r:").concat(Math.max(k > 1 ? 1 : 6, Math.ceil(l.length / k)), '">').concat(l.map((x) => '<div class="pl '.concat(x.p === 1 && x.s ? "first" : "", '"><span>').concat(x.p, ".</span><span>").concat(esc(x.n), "</span><b>").concat(x.s, "</b></div>")).join("") || '<p class="mut">Enginn skráður enn</p>', "</div>");
+  const endAt = () => solo() ? PUB == null ? void 0 : PUB.end : cur().end, left = () => Math.max(0, Math.ceil((endAt() - now()) / 1e3));
+  const cnt = () => {
+    if (tv()) return CNT;
+    const a = ans(), w = who();
+    return w.filter((i) => a[i] != null).length + "/" + w.length;
+  };
+  const votes = () => {
+    const n = [0, 0, 0, 0], a = ans();
+    active().forEach((i) => {
+      if (a[i] != null) n[a[i]]++;
+    });
+    return n;
+  };
+  const bigBall = () => {
+    const c = cur();
+    return c.st === "open" ? ball("I", left(), "big", "data-left") : ball(S.phase === "tie" ? "N" : COL[S.i % 4], S.phase === "tie" ? "?" : S.i + 1, "big");
+  };
+  const used = (q) => S.used.includes(q.id) ? ". Notuð áður" : "";
+  const load = (t) => '<section class="band"><div class="stack ph"><p class="mut">'.concat(t, "</p></div></section>");
+  function login() {
+    return '<section class="band"><div class="panel ph"><h2>Stýrðu þínu eigin Pub quizi</h2><p>Skráðu þig inn með Google til að stýra leik. Spilarar þurfa engan aðgang, þeir skanna bara QR-kóða.</p><div><button class="btn pri" data-a="signin">Skrá inn með Google</button></div><p role="status" class="bad">'.concat(esc(msg), '</p><p class="mut">Ókeypis fyrir allt að 5 lið eða spilara.</p><p class="mut">Með því að skrá þig inn staðfestir þú að hafa kynnt þér <a href="https://davidbingo.github.io/bingo2/#personuvernd" target="_blank" rel="noopener">persónuverndarstefnuna</a>.</p><p class="mut">Ertu spilari? Skannaðu QR-kóðann á skjánum í salnum.</p><p class="mut">Er þetta sjónvarp eða skjávarpi? <a href="#skjar">Fáðu skjákóða</a></p></div></section>');
+  }
+  const dlg = () => {
+    var _a2;
+    return U.arm ? '<div class="ov"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dh">'.concat({
+      new: '<h2 id="dh">Hefja nýjan leik?</h2><p>Stigin í þessum leik hreinsast. '.concat(W(), " haldast á skrá.</p>"),
+      eve: '<h2 id="dh">Nýtt kvöld?</h2><p>Allir eru teknir af skrá og QR-kóðinn endurnýjast. Þínar eigin spurningar haldast.</p>',
+      stop: '<h2 id="dh">Ljúka leik núna?</h2><p>Spurningarnar sem eftir eru falla niður.</p>',
+      rm: '<h2 id="dh">Taka út?</h2><p>'.concat(U.rm != null && S.teams[U.rm] ? nm(U.rm) : "", " missir stigin og þarf að skrá sig aftur.</p>"),
+      gr: '<h2 id="dh">Eyða aðgangi?</h2><p>'.concat(esc(((_a2 = GRANTS[U.gr]) == null ? void 0 : _a2.email) || ""), " fer strax á frían aðgang, bæði í bingói og quiz.</p>")
+    }[U.arm], '<div class="row"><button class="btn pri" data-a="yes">Já</button><button class="btn" data-a="keep">Hætta við</button></div></div></div>') : "";
+  };
+  function levels() {
+    const l = tally(), e = l.filter((q) => q.n >= MINN).sort((a, b) => a.p - b.p), w = l.filter((q) => q.n < MINN);
+    return '<div class="panel"><h2>Erfiðleiki spurninga</h2><p class="mut">Hlutfall réttra svara í öllum leikjum þar sem minnst fjögur svör bárust. Spurning fær flokk þegar svörin eru orðin '.concat(MINN, '. Engin nöfn eru geymd.</p>\n  <div class="kpis four">').concat(LEV.map((x) => '<div class="kpi"><span>'.concat(x[1], "</span><strong>").concat(e.filter((q) => level(q.p) === x[1]).length, "</strong></div>")).join(""), '<div class="kpi"><span>Of fá svör</span><strong>').concat(w.length, "</strong></div></div>\n  ").concat(e.length ? '<details id="lev" '.concat(U.lev ? "open" : "", '><summary>Sjá spurningarnar, þær erfiðustu fyrst</summary><ul class="names">').concat(e.map((q) => '<li><span style="padding:8px 0;flex:1">'.concat(esc(q.q), "<small>").concat(level(q.p), ", ").concat(q.c, " af ").concat(q.n, " svöruðu rétt</small></span><strong>").concat(q.p, "%</strong></li>")).join(""), "</ul></details>") : "", "</div>");
+  }
+  function umsjon() {
+    const l = Object.entries(USERS).map(([u, x]) => ({ u, email: String(x.email || ""), name: String(x.name || ""), last: +x.last || 0, first: +x.first || 0, g: GRANTS[ekey(x.email)], q: INFO[u] })).sort((a, b) => b.last - a.last), own = (x) => x.email === CONFIG.adminEmail.toLowerCase(), day = now() - 864e5;
+    const PH = { setup: "Í undirbúningi", play: "Í leik", tie: "Bráðabani", end: "Leik lokið" }, gr = Object.entries(GRANTS).sort((a, b) => (+b[1].until || 0) - (+a[1].until || 0));
+    const k = [["Notendur", l.length], ["Virkir síðasta sólarhring", l.filter((x) => x.last > day).length], ["Með greiddan aðgang", l.filter((x) => valid(x.g) && !own(x)).length], ["Quiz síðasta sólarhring", l.filter((x) => {
+      var _a2;
+      return ((_a2 = x.q) == null ? void 0 : _a2.t) > day;
+    }).length]];
+    return '<section class="band"><div class="wrap stack" style="gap:clamp(20px,3vw,40px)"><div><h2>Umsjón</h2><p class="mut">Aðeins þú sem eigandi sérð þessa síðu. Aðgangurinn er sameiginlegur með bingóinu: það sem þú veitir hér gildir líka þar, og öfugt.</p>'.concat(ask ? '<p class="bad" role="alert">'.concat(esc(ask), "</p>") : "", '</div>\n  <div class="kpis four">').concat(k.map((x) => '<div class="kpi"><span>'.concat(x[0], "</span><strong>").concat(x[1], "</strong></div>")).join(""), '</div>\n  <div class="panel" id="grp"><h2>Veita aðgang</h2><form id="gr" class="row"><label class="ge">Google-netfang<input class="inp wide" id="grE" type="email" autocomplete="off" placeholder="netfang@gmail.com" value="').concat(v("grE"), '"></label>\n   <label>Flokkur<br><select class="inp" id="grT">').concat(Object.entries(TIERS).map(([a, b]) => '<option value="'.concat(a, '" ').concat(U.d.grT === a ? "selected" : "", ">").concat(b.n, "</option>")).join(""), '</select></label>\n   <label>Gildistími<br><select class="inp" id="grD">').concat([[1, "1 sólarhringur"], [3, "3 sólarhringar"], [7, "7 sólarhringar"], [30, "30 sólarhringar"]].map((x) => '<option value="'.concat(x[0], '" ').concat(+(U.d.grD || 3) === x[0] ? "selected" : "", ">").concat(x[1], "</option>")).join(""), '</select></label><button class="btn pri">Veita aðgang</button></form><p role="status">').concat(esc(gmsg), '</p>\n   <ul class="names">').concat(gr.map(([a, g]) => {
+      var _a2;
+      return '<li><span style="padding:8px 0">'.concat(esc(g.email || a.replace(/,/g, ".")), "<small>").concat(esc(((_a2 = TIERS[g.plan]) == null ? void 0 : _a2.n) || g.plan), ", ").concat(g.until > now() ? "gildir til" : "rann út", " ").concat(fmt(+g.until), '</small></span><button class="x" data-a="grx" data-v="').concat(esc(a), '" aria-label="Eyða aðgangi ').concat(esc(g.email), '">Eyða</button></li>');
+    }).join("") || '<li class="mut">Enginn aðgangur skráður.</li>', '</ul></div>\n  <div class="panel"><div class="sub"><h2>Notendur</h2><strong>').concat(l.length, '</strong></div><p class="mut">Allir sem hafa skráð sig inn sem stjórnendur í bingói eða quiz, nýjasta innskráning efst.</p>\n   <ul class="names us">').concat(l.map((x) => "<li><span>".concat(esc(x.name || x.email), "<small>").concat(esc(x.email), "</small></span><span>").concat(own(x) ? "Eigandi" : esc(tier(x.g)), "<small>").concat(valid(x.g) && !own(x) ? "til " + fmt(+x.g.until) : x.last ? "Síðast " + fmt(x.last) : "", "</small></span><span>").concat(x.q ? "".concat(+x.q.n || 0, " / ").concat(own(x) ? MAX : valid(x.g) ? +x.g.players : FREE, " í quiz") : "Ekkert quiz", "<small>").concat(x.q ? esc(PH[x.q.ph] || "") + (x.q.t ? ", " + fmt(+x.q.t) : "") : "", "</small></span>").concat(own(x) ? "<span></span>" : '<button class="btn" data-a="grf" data-v="'.concat(esc(x.email), '">Veita aðgang</button>'), "</li>")).join("") || '<li class="mut">Enginn enn.</li>', "</ul></div>").concat(levels(), "</div></section>").concat(dlg());
+  }
+  const svor = () => !!U.svor, svorHak = () => '<label class="row" style="flex-wrap:nowrap"><input type="checkbox" id="svor" '.concat(svor() ? "checked" : "", ">Sýna svör</label>");
+  function admin() {
+    var _a2, _b;
+    const box = (x) => '<section class="band"><div class="wrap stack" style="gap:clamp(20px,3vw,40px)">'.concat(ask ? '<p class="bad" role="alert">'.concat(esc(ask), "</p>") : "").concat(x, "</div></section>").concat(dlg());
+    const teams = '<div class="panel"><div class="sub"><h2>'.concat(W(), "</h2><strong>").concat(active().length, " / ").concat(lim(), '</strong></div>\n   <label class="row" style="flex-wrap:nowrap"><input type="checkbox" id="opin" ').concat(S.opin ? "checked" : "", '>Opið fyrir skráningu</label>\n   <ul class="names">').concat(active().map((i) => '<li><span class="no">'.concat(S.teams[i].no, "</span>").concat(nm(i), '<button class="x" data-a="rm" data-v="').concat(i, '" aria-label="Taka út ').concat(nm(i), '">Taka út</button></li>')).join("") || '<li class="mut">Enginn skráður enn. Opnaðu sýninguna og láttu skanna QR-kóðann.</li>', '</ul><p class="mut">Ef sími deyr skannar ').concat(T() ? "liðið" : "spilarinn", ' QR-kóðann hér að neðan með öðrum síma, slær inn númerið og heldur stigunum.</p><details id="qrd" ').concat(U.qrd ? "open" : "", '><summary>QR-kóði</summary><div class="qr" style="width:220px">').concat(qr(), '</div><p style="margin-top:10px"><button class="btn" data-a="copy">Afrita hlekk fyrir spilara</button></p><p role="status" class="mut">').concat(esc(cmsg), '</p></details><div><button class="btn" data-a="eve">Nýtt kvöld</button></div></div>').concat(tvPanel());
+    if (S.phase === "setup") {
+      const n = S.pick.length, a = active().length, ok = n === S.n && a >= 2 && a <= lim();
+      return box('<div class="two"><div class="stack" style="gap:20px"><div class="panel"><h2>Nýr leikur</h2>\n    <fieldset><legend>Hverjir keppa?</legend><div class="radio">'.concat([["lid", "Lið, einn sími á lið"], ["ein", "Einstaklingar"]].map((x) => '<label><input type="radio" name="mode" id="m-'.concat(x[0], '" value="').concat(x[0], '" ').concat(S.mode === x[0] ? "checked" : "", ">").concat(x[1], "</label>")).join(""), '</div></fieldset>\n    <fieldset><legend>Fjöldi spurninga</legend><div class="radio num">').concat([10, 15, 20].map((x) => '<label><input type="radio" name="n" id="n-'.concat(x, '" value="').concat(x, '" ').concat(S.n === x ? "checked" : "", ">").concat(x, "</label>")).join(""), '</div></fieldset>\n    <fieldset><legend>Úr hvaða potti?</legend><div class="radio">').concat(Object.entries(POTS).map(([a2, b]) => '<label><input type="radio" name="pot" id="pot-'.concat(a2, '" value="').concat(a2, '" ').concat(pot() === a2 ? "checked" : "", "><span>").concat(b[0], '<small class="mut" style="display:block">').concat(b[1].length, " spurningar</small></span></label>")).join(""), '</div></fieldset>\n    <label>Tími til að svara <select class="inp" id="time">').concat([10, 15, 20, 30, 45, 60].map((x) => '<option value="'.concat(x, '" ').concat(x === S.time ? "selected" : "", ">").concat(x, " sekúndur</option>")).join(""), '</select></label>\n    <p class="').concat(ok ? "" : "bad", '">').concat(ok ? "Tilbúið: ".concat(n, " spurningar og ").concat(a, " ").concat(T() ? "lið" : "spilarar", ".") : n < S.n ? "Það vantar ".concat(S.n - n, " í viðbót til að ná ").concat(S.n, " spurningum.") : a > lim() ? "Aðgangurinn nær yfir ".concat(lim(), " ").concat(T() ? "lið" : "spilara", ". Taktu ").concat(a - lim(), " út til að byrja.") : "Það þurfa að minnsta kosti ".concat(T() ? "tvö lið" : "tveir spilarar", " að skrá sig."), "</p>").concat(isOwner || !grantLoaded ? "" : '<p class="mut">'.concat(esc(limTxt()), "</p>"), '<div class="row"><button class="btn pri" data-a="start" ').concat(ok ? "" : "disabled", '>Byrja leikinn</button><a class="btn" href="#syning">Opna sýningu með QR-kóða</a></div></div>').concat(teams, '</div>\n    <div class="stack" style="gap:20px"><div class="panel"><h2>Skrifa eigin spurningu</h2><form id="oq" class="stack"><label>Spurning<textarea class="inp wide" id="oq-q" rows="2" maxlength="160">').concat(v("oq-q"), "</textarea></label>\n    <p>Merktu við rétta svarið.</p>").concat([0, 1, 2, 3].map((i) => '<div class="oq"><input type="radio" name="oqr" id="oq-r'.concat(i, '" value="').concat(i, '" aria-label="').concat(LT[i], ' er rétt" ').concat(U.d.oqr == i ? "checked" : "", '><input class="inp wide" id="oq-').concat(i, '" maxlength="60" autocomplete="off" aria-label="Svar ').concat(LT[i], '" placeholder="Svar ').concat(LT[i], '" value="').concat(v("oq-" + i), '"></div>')).join(""), '\n    <div><button class="btn pri">Bæta spurningu við</button></div><p role="status">').concat(esc(omsg), '</p></form></div>\n    <div class="panel"><div class="sub"><h2>Spurningar í leiknum</h2><strong>').concat(n, " af ").concat(S.n, '</strong></div><div class="row"><button class="btn" data-a="draga">Draga nýjar</button>').concat(svorHak()).concat(n < S.n ? '<button class="btn pri" data-a="fylla">Fylla upp í '.concat(S.n, "</button>") : "", '</div>\n    <ul class="names">').concat(S.pick.map((id, i) => {
+        const q2 = allQ().find((x) => x.id === id);
+        return '<li><span class="no">'.concat(i + 1, '</span><span style="padding:8px 0">').concat(esc(q2.q), "<small>").concat(esc(q2.k)).concat(svor() ? ". Rétt: ".concat(esc(q2.o[q2.r])) : "").concat(used(q2), '</small></span><button class="x" data-a="swap" data-v="').concat(id, '" aria-label="Skipta út spurningu ').concat(i + 1, '">Skipta</button></li>');
+      }).join(""), '</ul>\n    <details id="bank" ').concat(U.bank ? "open" : "", "><summary>Velja sjálf úr öllum ").concat(allQ().length, ' spurningunum</summary><p role="status" class="bad">').concat(esc(qmsg), "</p>\n    ").concat([["Þínar spurningar", S.own], [POTS.alm[0], BANK], [POTS.y26[0], Y26]].filter((g) => g[1].length).map((g) => '<h3 style="margin:18px 0 4px">'.concat(g[0], '</h3><ul class="names">').concat(g[1].map((q2) => '<li><label><input type="checkbox" id="q-'.concat(q2.id, '" data-q="').concat(q2.id, '" ').concat(S.pick.includes(q2.id) ? "checked" : "", "><span>").concat(esc(q2.q), "<small>").concat(esc(q2.k)).concat(svor() ? ". Rétt: ".concat(esc(q2.o[q2.r])) : "").concat(used(q2), "</small></span></label>").concat(q2.id[0] === "o" ? '<button class="x" data-a="del" data-v="'.concat(q2.id, '">Eyða</button>') : "", "</li>")).join(""), "</ul>")).join(""), "</details></div></div></div>"));
+    }
+    const c = cur(), tie = S.phase === "tie", q = tie ? null : L(), vs = !tie && votes();
+    let lv;
+    if (S.phase === "end") lv = "<h2>Leiknum er lokið</h2><p>Sigurvegari: <strong>".concat(rank().filter((x) => x.p === 1).map((x) => esc(x.n)).join(" og "), '</strong></p><div class="row"><a class="btn pri" href="#syning">Opna sýningu</a></div>');
+    else lv = '<div class="row" style="flex-wrap:nowrap">'.concat(bigBall(), "<div><h2>").concat(tie ? "Bráðabani" : "Spurning ".concat(S.i + 1, " af ").concat(S.log.length), '</h2><p class="mut">').concat({ ready: "Ekki komin í loftið", open: "Í loftinu", locked: "Lokað fyrir svör", shown: tie ? S.win != null ? "Sigurvegari: " + nm(S.win) : "Enn jafnt" : "".concat(vs[q.r], " með rétt svar") }[c.st], '</p></div></div>\n   <button class="btn pri" data-a="step" data-v="').concat(key(), "/").concat(c.st, '" ').concat(c.st === "locked" ? "disabled" : "", ">").concat(label(), "</button>\n   ").concat(tie && c.st === "ready" ? "<p>Jafnt á toppnum: <strong>".concat(c.who.map(nm).join(", "), '</strong>. Sá vinnur sem er næst réttu svari.</p><label>Spurning<input class="inp wide" id="tbq" maxlength="160" value="').concat(esc((_a2 = U.d.tbq) != null ? _a2 : c.q), '"></label>').concat(svorHak()).concat(svor() ? '<label>Rétt tala <input class="inp" id="tba" type="number" value="'.concat(esc((_b = U.d.tba) != null ? _b : c.a), '"></label>') : '<p class="mut">Hakaðu við „Sýna svör“ ef þú breytir spurningunni, því þá þarf líka að breyta réttu tölunni.</p>') : "".concat(svorHak(), "<h3>").concat(esc(tie ? c.q : q.q), "</h3>"), "\n   ").concat(tie ? c.st === "ready" || !(svor() || c.st === "shown") ? "" : "<p>Rétt svar: <strong>".concat(c.a, "</strong></p>") : '<ul class="sm">'.concat(q.o.map((o, i) => '<li class="'.concat(i === q.r && (svor() || c.st === "shown") ? "right" : "", '">').concat(ball(COL[i], LT[i])).concat(esc(o), "<em>").concat(c.st === "shown" ? vs[i] : i === q.r && svor() ? "Rétt svar" : "", "</em></li>")).join(""), "</ul>"), "\n   ").concat(!tie && c.st === "shown" && !lastQ() ? '<p class="mut">Næst: '.concat(esc(S.log[S.i + 1].q), " Fer beint í loftið.</p>") : "", "\n   ").concat(c.st === "open" ? "<p>Svarað: <strong data-cnt>".concat(cnt(), '</strong></p><div class="chips">').concat(who().map((i) => '<span data-t="'.concat(i, '" class="').concat(ans()[i] != null ? "ok" : "", '">').concat(nm(i), "</span>")).join(""), "</div>") : "");
+    const dn = S.log.map((_, k) => k).filter(done), fk = dn.includes(fkSel) ? fkSel : dn[dn.length - 1], f = S.log[fk];
+    return box('<div class="two"><div class="panel">'.concat(lv, '<div class="row"><button class="btn" data-a="new">Nýr leikur</button>').concat(S.phase === "play" && c.st !== "open" && dn.length ? '<button class="btn" data-a="stop">Ljúka leik núna</button>' : "", '</div></div>\n  <div class="panel"><div class="sub"><h2>Staðan</h2>').concat(S.phase === "end" ? "" : '<button class="btn" data-a="hv">'.concat(S.hv ? "Taka stöðu af skjá" : "Sýna í salnum", "</button>"), "</div>").concat(list(rank()), '</div></div>\n  <div class="two">').concat(f ? '<div class="panel"><h2>Leiðrétta spurningu</h2><p class="mut">Ef svarið reynist rangt eða spurningin gölluð. Stigin uppfærast strax hjá öllum.</p><label>Spurning<select class="inp wide" id="fk">'.concat(dn.map((k) => '<option value="'.concat(k, '" ').concat(k === fk ? "selected" : "", ">").concat(k + 1, ". ").concat(esc(S.log[k].q), "</option>")).join(""), '</select></label><label>Rétt svar<select class="inp wide" id="fr">').concat(f.o.map((o, i) => '<option value="'.concat(i, '" ').concat(i === f.r ? "selected" : "", ">").concat(LT[i], ": ").concat(esc(o), "</option>")).join(""), '</select></label><label class="row"><input type="checkbox" id="fv" ').concat(f.void ? "checked" : "", ">Ógilda spurninguna, enginn fær stig</label></div>") : "").concat(teams, "</div>"));
+  }
+  function hall() {
+    var _a2, _b;
+    const links = tv() ? '<div class="slinks"><button data-a="full">Fullur skjár</button><button data-a="unpair">Aftengja</button></div>' : '<div class="slinks"><button data-a="full">Fullur skjár</button><a href="#stjorn">Stjórnborð</a></div>';
+    const wrap = (l, r) => '<div id="hall"><div class="sl">'.concat(l).concat(ask ? '<p class="bad">'.concat(esc(ask), "</p>") : "").concat(links, '</div><div class="sr">').concat(r, "</div></div>");
+    const ranks = () => {
+      const l = rank(), top = l.filter((x) => x.p <= 5), z = top.slice(0, 8), m = top.length - z.length;
+      return list(z) + (l.length > z.length ? '<p class="mut ft">'.concat(m ? "".concat(m, " til viðbótar eru jöfn í ").concat(top[top.length - 1].p, ". sæti. ") : "Fimm efstu sætin. ").concat(T() ? "Hvert lið sér" : "Hver og einn sér", " sitt sæti í símanum.</p>") : "");
+    };
+    if (S.phase === "setup") {
+      const a = active().length, why = S.pick.length !== S.n ? "Spurningar vantar, sjá stjórnborð" : a < 2 ? "Minnst ".concat(T() ? "tvö lið" : "tveir spilarar", " þurfa að vera á skrá") : a > lim() ? "Of margir á skrá, hámarkið er ".concat(lim()) : "";
+      return wrap((S.opin ? '<div class="scnt">Skannaðu og skráðu '.concat(T() ? "liðið" : "þig", '</div><div class="qr">').concat(qr(), "</div>") : '<div class="scnt">Skráning er lokuð</div>') + (tv() ? "" : '<div class="sbtn"><button class="btn pri" data-a="go" '.concat(why ? "disabled" : "", '>Hefja leik</button></div><p class="mut" style="min-height:1.5em">').concat(why, "</p>")), '<div class="ask" style="align-content:start"><h2>'.concat(active().length ? "".concat(active().length, " ").concat(T() ? "lið" : active().length === 1 ? "spilari" : "spilarar", " á skrá") : "Pub quiz", '</h2><div class="chips">').concat(active().map((i) => '<span style="font-size:clamp(18px,3.4vh,46px)">'.concat(nm(i), "</span>")).join("") || '<p class="mut">'.concat(T() ? "Einn sími á lið. Finnið gott nafn á liðið." : "Bíð eftir spilurum…", "</p>"), "</div></div>"));
+    }
+    if (S.phase === "end") {
+      const w = rank().filter((x) => x.p === 1);
+      return wrap("".concat(ball("O", "1.", "big"), '<div class="scnt">Sigurvegari kvöldsins</div><h2 class="wn">').concat(w.map((x) => esc(x.n)).join(" og "), '</h2><div class="scnt">').concat((_b = (_a2 = w[0]) == null ? void 0 : _a2.s) != null ? _b : 0, " stig</div>"), ranks());
+    }
+    const c = cur(), tie = S.phase === "tie", btn = tv() ? "" : '<div class="sbtn"><button class="btn pri" data-a="step" data-v="'.concat(key(), "/").concat(c.st, '" ').concat(c.st === "locked" ? "disabled" : "", ">").concat(label(), '</button><button class="btn" data-a="hv" ').concat(c.st === "shown" || c.st === "ready" ? "" : "disabled", ">").concat(S.hv ? "Fela stöðuna" : "Sýna stöðuna", "</button></div>");
+    const sl = "".concat(bigBall(), '<div class="scnt">').concat(c.st === "open" ? "Svarað: <span data-cnt>".concat(cnt(), "</span>") : c.st === "locked" ? "Tíminn er búinn" : tie ? "Bráðabani" : "Spurning ".concat(S.i + 1, " af ").concat(S.log.length), "</div>").concat(btn);
+    if (S.hv) return wrap(sl, ranks());
+    if (tie) {
+      const a = ans();
+      return wrap(sl, '<div class="ask">'.concat(c.st === "ready" ? '<p class="mut">Jafnt á toppnum</p><h2>'.concat(c.who.map(nm).join(" og "), "</h2><p>Sá vinnur sem er næst réttu svari.</p>") : "<h2>".concat(esc(c.q), "</h2>").concat(c.st === "shown" ? '<h2 style="color:var(--red)">'.concat(c.a, "</h2><p>").concat(S.win != null ? "Sigurvegari: " + nm(S.win) : "Enn jafnt", "</p>") : ""), "</div>").concat(c.st === "shown" ? '<div class="ops">'.concat(c.who.map((i) => {
+        var _a3;
+        return '<div class="op '.concat(S.win === i ? "right" : "", '" style="min-height:0">').concat(nm(i), "<em>").concat((_a3 = a[i]) != null ? _a3 : "–", "</em></div>");
+      }).join(""), "</div>") : "<div></div>"));
+    }
+    const q = L();
+    if (c.st === "ready") return wrap(sl, '<div class="ask"><h2>'.concat(S.i ? "Spurning ".concat(S.i + 1) : "Leikurinn er að hefjast", "</h2><p>").concat(S.time, " sekúndur til að svara. Eitt stig fyrir rétt svar.</p>").concat(S.opin && !S.i ? '<div class="row last"><div class="qr">'.concat(qr(), "</div><p>Enn er hægt að skrá ").concat(T() ? "lið" : "sig", "</p></div>") : "", "</div><div></div>"));
+    const vs = votes(), sh = c.st === "shown", tot = Math.max(1, active().length);
+    return wrap(sl, '<div class="ask"><h2>'.concat(esc(q.q), '</h2></div><div class="ops">').concat(q.o.map((o, i) => '<div class="op '.concat(q.o.some((x) => x.split(" ").some((y) => y.length > 12)) ? "long " : "").concat(sh ? i === q.r ? "right" : "wrong" : "", '" style="--c:var(--').concat(COL[i], ')">').concat(ball(COL[i], LT[i]), "<span>").concat(esc(o), "</span>").concat(sh ? "<em>".concat(vs[i], '</em><i style="width:').concat(vs[i] / tot * 100, '%"></i>') : "", "</div>")).join(""), "</div>"));
+  }
+  function phone() {
+    var _a2;
+    if (!info()[1]) return '<section class="band"><div class="panel ph"><h2>Velkomin í Pub quiz</h2><p>Skannaðu QR-kóðann á skjánum í salnum til að vera með.</p></div></section>';
+    if (!uid || !gLoaded || !meLoaded) return load(msg || "Tengist…");
+    const P = PUB, me = ME && ME.i != null && P && ((_a2 = P.h) == null ? void 0 : _a2[ME.i]) != null ? ME : null;
+    if (!P) return load("Leikurinn er ekki byrjaður. Hinkraðu aðeins.");
+    if (!me) {
+      if (!code()) return '<section class="band"><div class="panel ph"><h2>Velkomin í Pub quiz</h2><p>Skannaðu QR-kóðann á skjánum í salnum til að vera með.</p></div></section>';
+      const wait = joinT && !(ME && ME.e);
+      return '<section class="band"><div class="stack ph"><h2>Velkomin í Pub quiz</h2>\n    '.concat(P.opin ? '<form id="join" class="panel"><label>'.concat(T() ? "Nafn liðsins" : "Nafnið þitt", '<input id="name" class="inp wide" autocomplete="off" maxlength="30" value="').concat(v("name"), '"></label><button class="btn pri" ').concat(wait ? "disabled" : "", ">").concat(T() ? "Skrá liðið" : "Skrá mig", "</button></form>") : "<p>Skráningu er lokið.</p>", '\n    <p role="status">').concat(wait ? now() - joinT > 8e3 ? "Bíð eftir að stjórnandinn opni stjórnborðið…" : "Skrái…" : '<span class="bad">'.concat(esc((ME == null ? void 0 : ME.e) || msg), "</span>"), '</p>\n    <form id="back" class="panel"><label>Þegar á skrá? Sláðu inn númerið<input id="no" class="inp wide" inputmode="numeric" autocomplete="off" maxlength="4" value="').concat(v("no"), '"></label><button class="btn" ').concat(wait ? "disabled" : "", '>Halda áfram</button></form><p class="mut" style="font-size:14px">Gælunafn dugar. <a href="https://davidbingo.github.io/bingo2/#personuvernd" target="_blank" rel="noopener">Persónuverndarstefna</a></p></div></section>');
+    }
+    const i = me.i, h = P.h[i], x = order(P.h.map((s, k) => s == null ? null : { i: k, n: "", s: [...s].filter((c) => c === "1").length + (P.win === k ? 0.5 : 0) }).filter(Boolean)).find((r) => r.i === i);
+    const a = MYA && MYA.k === P.k ? MYA.c : null, tie = P.tie;
+    const page = (b2, sub3, body) => '<div class="pbar">'.concat(b2, "<div><strong>").concat(esc(me.n), '</strong><span class="mut">').concat(sub3, '</span></div><span class="nr">Nr. ').concat(me.no, "</span></div>").concat(live ? "" : '<p class="off">Samband rofnaði, tengist aftur…</p>', '<section class="band"><div class="stack ph">').concat(body, '<p role="status" class="bad">').concat(esc(msg), "</p></div></section>");
+    if (P.ph === "setup") return page(ball("G", "✓"), "Á skrá", '<div class="res y"><strong>'.concat(T() ? "Þið eruð með!" : "Þú ert með!", '</strong>Leikurinn byrjar þegar allir eru komnir. Hafðu símann opinn.</div><p class="mut">Geymdu númerið ').concat(me.no, ". Með því er hægt að halda áfram í öðrum síma.</p>"));
+    const hist = '<div><h3 style="margin-bottom:8px">Svörin '.concat(T() ? "ykkar" : "þín", '</h3><div class="hist">').concat([...h].map((c) => '<span class="'.concat(c === "1" ? "y" : "", '" aria-label="').concat(c === "1" ? "Rétt" : "Rangt", '">').concat(c === "1" ? "✓" : "✗", "</span>")).join("") || '<p class="mut">Engin enn</p>', "</div></div>");
+    if (P.ph === "end") return page(ball("O", x.p + "."), x.s + " stig", '<div class="res '.concat(x.p === 1 ? "y" : "", '"><strong>').concat(x.p === 1 ? "Sigur!" : x.p + ". sæti", "</strong>").concat(x.s, " stig. Takk fyrir leikinn!</div>").concat(hist));
+    const late = P.st === "open" && now() > P.end + 300, st = late ? "locked" : P.st, b = st === "open" ? ball("I", left(), "", "data-left") : ball(tie ? "N" : COL[P.i % 4], tie ? "?" : P.i + 1), sub2 = "".concat(x.p, ". sæti, ").concat(x.s, " stig"), bar = st === "open" ? '<div class="time"><i data-bar></i></div>' : "";
+    if (st === "ready") return page(b, sub2, '<div class="res"><strong>'.concat(tie ? "Bráðabani" : "Spurning ".concat(P.i + 1), "</strong>").concat(tie ? P.who.includes(i) ? "Sá vinnur sem er næst réttu svari." : "Hér keppa " + P.whoN.map(esc).join(" og ") + "." : "Hún birtist hér þegar stjórnandinn setur hana í loftið.", "</div>").concat(hist));
+    if (tie) {
+      const inn = P.who.includes(i), won = P.win === i;
+      return page(b, sub2, "".concat(bar, "<h2>").concat(esc(P.q), "</h2>").concat(st === "shown" ? '<div class="res '.concat(won ? "y" : "", '"><strong>').concat(won ? "Sigur!" : "Svarið er " + P.a, "</strong>").concat(won ? "Rétt svar er ".concat(P.a, ". ") : "").concat(inn ? "".concat(T() ? "Þið sögðuð" : "Þú sagðir", " ").concat(a != null ? a : "ekkert", ".") : "", "</div>") : !inn ? "<p>Hér keppa ".concat(P.whoN.map(esc).join(" og "), ".</p>") : st === "open" ? '<form id="tg" class="row"><label>Talan '.concat(T() ? "ykkar" : "þín", ' <input id="tgv" class="inp" type="number" inputmode="numeric" value="').concat(v("tgv"), '"></label><button class="btn pri">Senda</button></form><p role="status">').concat(sending ? "Sendi…" : a != null ? "Skráð: ".concat(a, ". Það má breyta þar til tíminn er búinn.") : "", "</p>") : '<div class="res"><strong>Tíminn er búinn</strong>'.concat(a != null ? "Skráð: " + a : "Ekkert svar barst", "</div>")));
+    }
+    const sh = st === "shown", good = sh && !P.void && a === P.r;
+    return page(b, sub2, "".concat(bar).concat(sh ? '<div class="res '.concat(good ? "y" : "", '"><strong>').concat(P.void ? "Ógild spurning" : good ? "Rétt!" : a == null ? "Ekkert svar" : "Rangt", "</strong>").concat(P.void ? "Enginn fær stig." : good ? "Eitt stig í hús." : "Rétt svar: ".concat(esc(P.o[P.r])), "</div>") : "", "<h2>").concat(esc(P.q), '</h2><div class="pick">').concat(P.o.map((o, k) => '<button data-a="ans" data-v="'.concat(k, '" style="--c:var(--').concat(COL[k], ')" class="').concat(sh && k === P.r ? "right" : "", '" aria-pressed="').concat(a === k, '" ').concat(st === "open" ? "" : "disabled", ">").concat(ball(COL[k], LT[k])).concat(esc(o), "</button>")).join(""), '</div>\n  <p role="status">').concat(st === "open" ? sending ? "Sendi svarið…" : a != null ? "".concat(LT[a], " er skráð. Það má skipta um skoðun þar til tíminn er búinn.") : "Veldu eitt svar." : st === "locked" ? a != null ? "Tíminn er búinn. ".concat(LT[a], " er skráð.") : "Tíminn er búinn. Ekkert svar barst." : "", "</p>").concat(sh ? hist : ""));
+  }
+  function paint() {
+    document.querySelectorAll("[data-left]").forEach((e) => e.textContent = left());
+    document.querySelectorAll("[data-bar]").forEach((e) => e.style.width = Math.max(0, Math.min(100, (PUB.end - now()) / PUB.time / 10)) + "%");
+    if (isAdmin && !solo() && !tv()) {
+      const a = ans();
+      document.querySelectorAll("[data-cnt]").forEach((e) => e.textContent = cnt());
+      document.querySelectorAll("[data-t]").forEach((e) => e.classList.toggle("ok", a[e.dataset.t] != null));
+    }
+  }
+  let last = "", lastV = "";
+  function draw(force) {
+    const w = view();
+    document.body.className = (isOwner ? "own " : "") + (w === "h" || w === "t" ? "show" : w === "p" ? "solo" : w === "l" ? "solo out" : "");
+    document.querySelectorAll(".tabs a").forEach((b) => b.setAttribute("aria-current", b.dataset.v === w ? "page" : "false"));
+    $("sync").textContent = live ? "Í beinni" : "Tengist…";
+    let h;
+    if (w === "l") h = auth ? login() : load("Tengist…");
+    else if (w === "p") h = phone();
+    else if (w === "t") h = S ? hall() : tvPage();
+    else h = S ? w === "h" ? hall() : w === "u" ? umsjon() : admin() : load(ask || "Sæki leikinn…");
+    if (h !== last || force === true) {
+      const f = document.activeElement, id = f == null ? void 0 : f.id;
+      let a = null;
+      try {
+        a = [f.selectionStart, f.selectionEnd];
+      } catch (e) {
+      }
+      $("main").innerHTML = h;
+      last = h;
+      const n = id && $(id);
+      if (n) {
+        n.focus({ preventScroll: true });
+        try {
+          if (a && a[0] != null) n.setSelectionRange(...a);
+        } catch (e) {
+        }
+      }
+      const g = w + ((PUB == null ? void 0 : PUB.k) || "") + ((PUB == null ? void 0 : PUB.st) || "");
+      if (w === "p" && g !== lastV) scrollTo(0, 0);
+      if (w !== "p" && w !== lastV[0]) scrollTo(0, 0);
+      lastV = g;
+    }
+    if (w === "p" ? (PUB == null ? void 0 : PUB.st) === "open" && PUB.end : S && (S.phase === "play" || S.phase === "tie") && cur().st === "open") paint();
+  }
+  let auto = "";
+  function tick() {
+    const w = view();
+    if (w === "p") {
+      if ((PUB == null ? void 0 : PUB.st) === "open") {
+        if (now() > PUB.end + 300) draw();
+        else paint();
+      } else if (joinT) draw();
+      return;
+    }
+    if (!isAdmin || !S || S.phase !== "play" && S.phase !== "tie" || !["open", "locked"].includes(cur().st)) return;
+    const c = cur(), k = key(), a = ans(), all = who().length && who().every((i) => a[i] != null);
+    const once = (t, st, f) => {
+      if (auto === k + t) return;
+      auto = k + t;
+      mut(() => {
+        const x = S.phase === "play" || S.phase === "tie";
+        if (!x || key() !== k || cur().st !== st) return false;
+        return f();
+      }).then((ok) => {
+        if (!ok) setTimeout(() => {
+          if (auto === k + t) auto = "";
+        }, 2e3);
+      });
+    };
+    if (c.st === "locked") {
+      if (now() >= (c.shut || 0) + SHOW) once("V", "locked", step);
+      return;
+    }
+    paint();
+    if (now() > c.end + 600) once("L", "open", shut);
+    else if (all && c.end - now() > 3e3) once("S", "open", () => {
+      cur().end = Math.min(cur().end, now() + 3e3);
+    });
+  }
+  const uidOf = (e) => Object.keys(USERS).find((u) => String(USERS[u].email || "").toLowerCase() === String(e || "").toLowerCase());
+  async function give(e, k, days) {
+    const T2 = TIERS[k], g = { plan: k, players: T2.players, cards: T2.cards, until: Date.now() + days * 864e5 };
+    try {
+      await db.ref("grants/" + ekey(e)).set({ email: e, ...g });
+      const u = uidOf(e);
+      if (u) await db.ref("games/" + u + "/limits").set(g);
+      delete U.d.grE;
+      saveU();
+      gmsg = "".concat(e, " fékk ").concat(T2.n, " aðgang til ").concat(fmt(g.until), ", bæði í bingói og quiz.") + (u ? "" : " Hann opnast þegar viðkomandi skráir sig inn.");
+    } catch (x) {
+      gmsg = "Tókst ekki (" + (x.code || x.message) + ").";
+    }
+    draw(true);
+  }
+  const drop = async (p) => {
+    try {
+      await db.ref(Q(p)).remove();
+    } catch (e) {
+      fail(e);
+    }
+  };
+  const act = {
+    signin() {
+      msg = "";
+      auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch((e) => {
+        msg = "Innskráning mistókst: " + (e.code || e.message);
+        draw(true);
+      });
+    },
+    copy() {
+      navigator.clipboard.writeText(joinURL()).then(() => {
+        cmsg = "Hlekkurinn er afritaður.";
+      }, () => {
+        cmsg = joinURL();
+      }).then(() => {
+        draw(true);
+        setTimeout(() => {
+          cmsg = "";
+          draw(true);
+        }, 6e3);
+      });
+    },
+    unpair() {
+      saveTV(null);
+      wire();
+    },
+    tvoff() {
+      const k = S.tok;
+      mut(() => {
+        S.tok = "";
+      }).then((ok) => {
+        if (ok) {
+          lastScr = lastCnt = "";
+          tvMsg = "Allir skjáir eru aftengdir.";
+          drop("skjar");
+          draw(true);
+        }
+      });
+    },
+    signout() {
+      auth.signOut();
+    },
+    step(x) {
+      const q = U.d.tbq, a = U.d.tba;
+      mut(() => {
+        if (!(S.phase === "play" || S.phase === "tie") || key() + "/" + cur().st !== x) return false;
+        if (S.phase === "tie" && S.tb.st === "ready") {
+          if (q == null ? void 0 : q.trim()) S.tb.q = q.trim();
+          if (a != null && a !== "") S.tb.a = +a;
+        }
+        step();
+      }).then(() => {
+        delete U.d.tbq;
+        delete U.d.tba;
+        saveU();
+      });
+    },
+    ans(x) {
+      send(+x);
+    },
+    hv() {
+      mut(() => {
+        S.hv = S.hv ? "" : 1;
+      });
+    },
+    new() {
+      U.arm = "new";
+    },
+    eve() {
+      U.arm = "eve";
+    },
+    stop() {
+      U.arm = "stop";
+    },
+    rm(x) {
+      U.arm = "rm";
+      U.rm = +x;
+    },
+    keep() {
+      U.arm = "";
+    },
+    grf(e) {
+      U.d.grE = e;
+      gmsg = "";
+      setTimeout(() => {
+        var _a2, _b;
+        (_a2 = $("grp")) == null ? void 0 : _a2.scrollIntoView({ block: "start" });
+        (_b = $("grE")) == null ? void 0 : _b.focus();
+      });
+    },
+    grx(k) {
+      U.arm = "gr";
+      U.gr = k;
+    },
+    yes() {
+      const a = U.arm, r = U.rm;
+      U.arm = "";
+      if (a === "gr") {
+        const k = U.gr, g = GRANTS[k] || {}, u = uidOf(g.email);
+        (async () => {
+          try {
+            await db.ref("grants/" + k).remove();
+            if (u) await db.ref("games/" + u + "/limits").set({ plan: "fritt", players: 5, cards: 2, until: 41024448e5 });
+            gmsg = (g.email || "") + " er nú á fríum aðgangi.";
+          } catch (e) {
+            gmsg = "Tókst ekki (" + (e.code || e.message) + ").";
+          }
+          draw(true);
+        })();
+      }
+      if (a === "new") mut(() => {
+        S = { ...setup(S), teams: S.teams, dev: S.dev, kodi: S.kodi, opin: S.opin };
+        redraw();
+      });
+      if (a === "stop") mut(() => {
+        if (S.phase !== "play") return false;
+        if (S.st !== "shown") {
+          S.log = S.log.slice(0, S.i);
+          S.i = S.log.length - 1;
+          S.st = "shown";
+        } else S.log = S.log.slice(0, S.i + 1);
+        finish();
+      });
+      if (a === "rm") {
+        let k = [];
+        mut(() => {
+          if (!S.teams[r]) return false;
+          S.teams[r] = { n: "", no: 0, out: true };
+          if (S.tb) S.tb.who = S.tb.who.filter((i) => i !== r);
+          S.log.forEach((q) => {
+            delete q.ans[r];
+          });
+          k = [];
+          for (const u in S.dev) if (S.dev[u].t === r) {
+            k.push(u);
+            delete S.dev[u];
+          }
+        }).then(() => k.forEach((u) => drop("me/" + u)));
+      }
+      if (a === "eve") mut(() => {
+        S = setup(S);
+        redraw();
+      }).then((ok) => {
+        if (ok) ["me", "join", "ans"].forEach(drop);
+      });
+    },
+    draga() {
+      qmsg = "";
+      mut(redraw);
+    },
+    fylla() {
+      qmsg = "";
+      mut(fillUp);
+    },
+    swap(id) {
+      mut(() => {
+        const p = pool()[0], i = S.pick.indexOf(id);
+        if (!p || i < 0) return false;
+        S.pick[i] = p;
+      });
+    },
+    del(id) {
+      mut(() => {
+        S.own = S.own.filter((q) => q.id !== id);
+        S.pick = S.pick.filter((x) => x !== id);
+      });
+    },
+    go() {
+      mut(() => {
+        if (S.phase !== "setup" || S.pick.length !== S.n || active().length < 2 || active().length > lim()) return false;
+        begin(S.pick);
+        open();
+      });
+    },
+    // beint úr sýningunni: fyrsta spurning fer strax í loftið
+    start() {
+      mut(() => {
+        if (S.phase !== "setup" || S.pick.length !== S.n) return false;
+        begin(S.pick);
+      });
+    },
+    full() {
+      var _a2, _b, _c, _d;
+      (_d = (_c = document.fullscreenElement ? document.exitFullscreen() : (_b = (_a2 = document.documentElement).requestFullscreen) == null ? void 0 : _b.call(_a2)) == null ? void 0 : _c.catch) == null ? void 0 : _d.call(_c, () => {
+      });
+    }
+  };
+  function send(c) {
+    if (!PUB || PUB.st !== "open") return;
+    msg = "";
+    sending = true;
+    db.ref(Q("ans/") + uid).set({ k: PUB.k, c, t: firebase.database.ServerValue.TIMESTAMP }).then(() => {
+      sending = false;
+      draw(true);
+    }, (e) => {
+      console.error(e);
+      sending = false;
+      msg = "Svarið barst of seint.";
+      draw(true);
+      setTimeout(() => {
+        msg = "";
+        draw(true);
+      }, 4e3);
+    });
+    draw(true);
+  }
+  function join(o) {
+    msg = "";
+    if (ME == null ? void 0 : ME.e) ME = null;
+    joinT = now();
+    db.ref(Q("join/") + uid).set({ k: code(), t: firebase.database.ServerValue.TIMESTAMP, ...o }).catch((e) => {
+      console.error(e);
+      joinT = 0;
+      msg = "Skráning tókst ekki. Skannaðu QR-kóðann á skjánum aftur.";
+      draw(true);
+    });
+    draw(true);
+  }
+  addEventListener("click", (e) => {
+    const b = e.target.closest("[data-a]");
+    if (b && !b.disabled) {
+      act[b.dataset.a](b.dataset.v);
+      saveU();
+      draw(true);
+    }
+    wake();
+  });
+  addEventListener("input", (e) => {
+    const x = e.target;
+    if (["name", "no", "tgv", "tbq", "tba", "grE", "tvk"].includes(x.id) || /^oq-[q0-3]$/.test(x.id)) {
+      U.d[x.id] = x.value;
+      saveU();
+    }
+  });
+  addEventListener("change", (e) => {
+    const x = e.target, y = x.value;
+    if (x.id === "grT" || x.id === "grD") {
+      U.d[x.id] = y;
+      return saveU();
+    }
+    if (x.id === "svor") {
+      U.svor = x.checked;
+      saveU();
+      return draw(true);
+    }
+    if (x.name === "oqr") {
+      U.d.oqr = y;
+      return saveU();
+    }
+    if (x.name === "mode") mut(() => {
+      S.mode = y;
+      S.time = y === "lid" ? 30 : 20;
+    });
+    else if (x.id === "time") mut(() => {
+      S.time = +y;
+    });
+    else if (x.name === "pot") {
+      qmsg = "";
+      mut(() => {
+        S.pot = y;
+        S.pick = S.pick.filter((i) => i[0] === "o");
+        fillUp();
+        S.pick = mixed(S.pick);
+      });
+    } else if (x.name === "n") {
+      qmsg = "";
+      mut(() => {
+        S.n = +y;
+        fit();
+        fillUp();
+      });
+    } else if (x.id === "opin") {
+      const c = x.checked;
+      mut(() => {
+        S.opin = c;
+      });
+    } else if (x.dataset.q) {
+      const c = x.checked, q = x.dataset.q;
+      qmsg = "";
+      if (c && S.pick.length >= S.n) {
+        qmsg = "Það eru þegar ".concat(S.n, " spurningar í leiknum. Taktu hakið af einni fyrst.");
+        return draw(true);
+      }
+      mut(() => {
+        S.pick = S.pick.filter((i) => i !== q);
+        if (c) S.pick.push(q);
+      });
+    } else if (x.id === "fk") {
+      fkSel = +y;
+      draw(true);
+    } else if (x.id === "fr" || x.id === "fv") {
+      const k = +$("fk").value, r = +$("fr").value, o = $("fv").checked;
+      mut(() => {
+        if (!S.log[k]) return false;
+        S.log[k].r = r;
+        S.log[k].void = o;
+      });
+    }
+  });
+  addEventListener("submit", (e) => {
+    e.preventDefault();
+    const id = e.target.id;
+    if (id === "join") {
+      const n = $("name").value.trim();
+      if (!n) {
+        msg = "Skrifaðu nafn.";
+        ME = null;
+        return draw(true);
+      }
+      join({ n });
+    }
+    if (id === "back") {
+      const n = +$("no").value;
+      if (!(n >= 1e3 && n <= 9999)) {
+        msg = "Númerið er fjórir tölustafir.";
+        ME = null;
+        return draw(true);
+      }
+      join({ no: n });
+    }
+    if (id === "tvf") {
+      const c = $("tvk").value.replace(/\D/g, "");
+      if (c.length !== 6) {
+        tvMsg = "Kóðinn er sex tölustafir.";
+        return draw(true);
+      }
+      return pairTV(c);
+    }
+    if (id === "gr") {
+      const m = $("grE").value.trim().toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)) {
+        gmsg = "Sláðu inn gilt netfang.";
+        return draw(true);
+      }
+      give(m, $("grT").value, +$("grD").value);
+    }
+    if (id === "tg") {
+      const n = $("tgv").value;
+      if (n !== "" && isFinite(+n)) {
+        U.d.tgv = "";
+        saveU();
+        send(+n);
+      }
+    }
+    if (id === "oq") {
+      const q = $("oq-q").value.trim(), o = [0, 1, 2, 3].map((i) => $("oq-" + i).value.trim()), r = U.d.oqr;
+      omsg = "";
+      if (!q || o.some((x) => !x)) {
+        omsg = "Fylltu út spurninguna og öll fjögur svörin.";
+        return draw(true);
+      }
+      if (r == null) {
+        omsg = "Merktu við rétta svarið.";
+        return draw(true);
+      }
+      const nid = "o" + Date.now();
+      mut(() => {
+        S.own.unshift({ id: nid, k: "Eigin spurning", q, o, r: +r });
+        S.pick.push(nid);
+        fit();
+      }).then((ok) => {
+        if (ok) {
+          for (const k of ["oq-q", "oq-0", "oq-1", "oq-2", "oq-3", "oqr"]) delete U.d[k];
+          saveU();
+          omsg = S.pick.includes(nid) ? "Spurningin er komin í leikinn." : "Spurningin er vistuð en leikurinn er fullur.";
+        }
+        draw(true);
+      });
+    }
+  });
+  addEventListener("toggle", (e) => {
+    if (["bank", "qrd", "lev"].includes(e.target.id)) {
+      U[e.target.id] = e.target.open;
+      saveU();
+    }
+  }, true);
+  let lock = null;
+  async function wake() {
+    if (lock || view() === "s" || view() === "l" || document.hidden) return;
+    try {
+      lock = await navigator.wakeLock.request("screen");
+      lock.addEventListener("release", () => {
+        lock = null;
+      });
+    } catch (e) {
+    }
+  }
+  addEventListener("visibilitychange", () => {
+    wake();
+    draw();
+  });
+  let subs = {};
+  const sub = (k, p, fn) => {
+    if (subs[k]) return;
+    const r = db.ref(p);
+    subs[k] = r;
+    r.on("value", (s) => fn(s.val()), (e) => {
+      console.error(k, e);
+      delete subs[k];
+      if (k === "grant") {
+        grantLoaded = true;
+        run();
+      }
+      if (k === "g" || k === "pub") {
+        ask = msg = "Firebase hafnaði lestri. Reglurnar vantar líklega.";
+      }
+      draw(true);
+    });
+  };
+  const unsub = () => {
+    for (const k in subs) subs[k].off();
+    subs = {};
+  };
+  async function wire() {
+    const u = auth.currentUser;
+    unsub();
+    gLoaded = meLoaded = false;
+    lastG = S = PUB = ME = MYA = null;
+    ANS = {};
+    JOIN = {};
+    joinT = 0;
+    isAdmin = !!(!tv() && u && !u.isAnonymous && u.emailVerified && u.email);
+    uid = u ? u.uid : null;
+    gid = solo() ? info()[1] || "" : isAdmin ? uid : "";
+    busy.clear();
+    isOwner = isAdmin && u.email.toLowerCase() === CONFIG.adminEmail.toLowerCase();
+    GRANT = null;
+    grantLoaded = false;
+    USERS = {};
+    GRANTS = {};
+    INFO = {};
+    LOGS = {};
+    infoSent = "";
+    statSent = "";
+    if (!tv()) dropPair();
+    lastScr = lastCnt = "";
+    if (tv()) {
+      if (!u) {
+        draw(true);
+        try {
+          await auth.signInAnonymously();
+        } catch (e) {
+          msg = "Tenging mistókst (" + (e.code || "") + "). Endurhlaðið síðuna.";
+          draw(true);
+        }
+        return;
+      }
+      wireTV();
+      return draw(true);
+    }
+    if (solo() && !gid) return draw(true);
+    if (solo()) {
+      if (!u) {
+        draw();
+        try {
+          await auth.signInAnonymously();
+        } catch (e) {
+          msg = "Tenging mistókst (" + (e.code || "") + "). Endurhlaðið síðuna.";
+          draw(true);
+        }
+        return;
+      }
+      sub("pub", Q("g/pub"), (x) => {
+        PUB = x ? JSON.parse(x) : null;
+        gLoaded = true;
+        draw();
+      });
+      sub("me", Q("me/") + uid, (x) => {
+        ME = x;
+        meLoaded = true;
+        if (x) {
+          joinT = 0;
+          msg = "";
+          if (x.i != null) {
+            delete U.d.name;
+            delete U.d.no;
+            saveU();
+          }
+        }
+        draw(true);
+      });
+      sub("mya", Q("ans/") + uid, (x) => {
+        MYA = x;
+        draw();
+      });
+    } else if (isAdmin) {
+      db.ref("users/" + uid).update({ email: u.email.toLowerCase(), name: (u.displayName || "").slice(0, 60), last: firebase.database.ServerValue.TIMESTAMP }).then(() => db.ref("users/" + uid + "/first").transaction((x) => x || Date.now())).catch((e) => console.error(e));
+      if (isOwner) {
+        const o = (k, p, f) => sub(k, p, (x) => {
+          f(x || {});
+          if (view() === "u") draw();
+        });
+        o("users", "users", (x) => {
+          USERS = x;
+        });
+        o("grants", "grants", (x) => {
+          GRANTS = x;
+        });
+        o("info", "quizinfo", (x) => {
+          INFO = x;
+        });
+        watchLogs();
+      } else sub("grant", "grants/" + ekey(u.email), (x) => {
+        GRANT = x;
+        grantLoaded = true;
+        draw();
+        run();
+      });
+      sub("g", Q("g"), (x) => {
+        lastG = x;
+        S = readS();
+        if (!x) {
+          if (!gLoaded) {
+            gLoaded = true;
+            mut(() => {
+            });
+          }
+          return;
+        }
+        gLoaded = true;
+        report();
+        draw();
+        run();
+      });
+      sub("ans", Q("ans"), (x) => {
+        ANS = x || {};
+        if (S && (S.phase === "play" || S.phase === "tie")) {
+          paint();
+          mirrorCnt();
+        }
+      });
+      sub("join", Q("join"), (x) => {
+        JOIN = x || {};
+        run();
+      });
+    }
+    draw(true);
+  }
+  function watchLogs() {
+    if (isOwner && view() === "u") sub("logs", "quizlog", (x) => {
+      LOGS = x || {};
+      if (view() === "u") draw();
+    });
+  }
+  function run() {
+    var _a2;
+    if (S) {
+      for (const u in JOIN) if ((_a2 = JOIN[u]) == null ? void 0 : _a2.t) handle(u, JOIN[u]);
+    }
+  }
+  const ctx = () => tv() ? "t" : solo() ? "p" + (info()[1] || "") : "a";
+  let was = ctx();
+  addEventListener("hashchange", () => {
+    msg = "";
+    if (ctx() !== was) {
+      was = ctx();
+      if (auth) wire();
+    } else draw(true);
+    watchLogs();
+    wake();
+  });
+  try {
+    firebase.initializeApp(CONFIG.firebase);
+    db = firebase.database();
+    db.ref(".info/connected").on("value", (s) => {
+      live = s.val() === true;
+      draw();
+    });
+    db.ref(".info/serverTimeOffset").on("value", (s) => {
+      off = s.val() || 0;
+    });
+    const a = firebase.auth();
+    a.onAuthStateChanged(() => {
+      auth = a;
+      wire();
+    });
+    setInterval(tick, 250);
+    draw();
+  } catch (e) {
+    console.error(e);
+    $("main").innerHTML = load("Ekki tókst að tengjast. Endurhlaðið síðuna.");
+  }
 })();
 </script>
 </body>
