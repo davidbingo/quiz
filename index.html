@@ -2447,6 +2447,63 @@ const BANK=[
 ['Matur','Úr hvaða baunum er tófú búið til?',['Kjúklingabaunum','Sojabaunum','Nýrnabaunum','Linsubaunum'],1]
 ].map((x,i)=>({id:'b'+i,k:x[0],q:x[1],o:x[2],r:x[3]}));
 const TIE=[['Hvað er Hvannadalshnúkur margir metrar á hæð?',2110],['Hvað eru mörg bein í fullorðnum manni?',206],['Hvaða ár var Alþingi stofnað?',930]];
+// ---- Potturinn Ísland 2026: flett upp í fréttum og heimildum 29. desember 2026 ----
+const Y26=[
+["Stjórnmál", "Í hvaða mánuði 2026 var kosið um hvort hefja ætti aðildarviðræður við ESB á ný?", ["Í maí", "Í júní", "Í ágúst", "Í október"], 2],
+["Stjórnmál", "Hver varð niðurstaðan í þjóðaratkvæðagreiðslunni um ESB-viðræður?", ["Já með 52,8%", "Nei með 52,8%", "Nei með 61,3%", "Já með 50,4%"], 1],
+["Stjórnmál", "Hver var kjörsóknin í þjóðaratkvæðagreiðslunni um ESB-viðræður?", ["Um 82%", "Um 62%", "Um 72%", "Um 92%"], 0],
+["Stjórnmál", "Í hvaða kjördæmi var hæst hlutfall sem sagði já við ESB-viðræðum?", ["Suðvesturkjördæmi", "Suðurkjördæmi", "Norðvesturkjördæmi", "Reykjavík norður"], 3],
+["Stjórnmál", "Hver varð borgarstjóri í Reykjavík í júní 2026?", ["Pétur Marteinsson", "Björg Magnúsdóttir", "Hildur Björnsdóttir", "Einar Þorsteinsson"], 2],
+["Stjórnmál", "Hvaða flokkar mynduðu meirihluta í borgarstjórn Reykjavíkur vorið 2026?", ["Sjálfstæðisfl., Viðreisn og Framsókn", "Sjálfstæðisflokkur og Miðflokkur", "Samfylking, Viðreisn og Píratar", "Sjálfstæðisfl., Miðfl. og Framsókn"], 0],
+["Stjórnmál", "Hver var oddviti Samfylkingarinnar í borgarstjórnarkosningunum 2026?", ["Heiða Björg Hilmisdóttir", "Pétur Marteinsson", "Dagur B. Eggertsson", "Skúli Helgason"], 1],
+["Stjórnmál", "Fyrir hvaða flokk var Ari Edwald oddviti í Reykjavík 2026?", ["Viðreisn", "Sjálfstæðisflokkinn", "Framsóknarflokkinn", "Miðflokkinn"], 3],
+["Stjórnmál", "Hvar var nýr meirihluti í Reykjavík kynntur í maí 2026?", ["Í Höfða", "Í Perlunni", "Í Viðey", "Í Hörpu"], 2],
+["Stjórnmál", "Hvað fékk Sjálfstæðisflokkurinn marga af 23 borgarfulltrúum í Reykjavík 2026?", ["6", "9", "11", "13"], 1],
+["Stjórnmál", "Hver var kjörinn formaður Framsóknarflokksins í febrúar 2026?", ["Lilja Alfreðsdóttir", "Einar Þorsteinsson", "Willum Þór Þórsson", "Ásmundur Einar Daðason"], 0],
+["Stjórnmál", "Hvaða tveir flokkar misstu alla fulltrúa sína í borgarstjórn 2026?", ["Viðreisn og Framsókn", "Vinstri græn og Sósíalistar", "Píratar og Vinstri græn", "Píratar og Flokkur fólksins"], 3],
+["Stjórnmál", "Hvaða dag fóru sveitarstjórnarkosningarnar 2026 fram?", ["9. maí", "16. maí", "23. maí", "30. maí"], 1],
+["Viðskipti", "Hvaða forstjóri Landsvirkjunar hætti haustið 2026 eftir 17 ár í starfi?", ["Bjarni Bjarnason", "Guðmundur Ingi Ásmundsson", "Hörður Arnarson", "Páll Erland"], 2],
+["Viðskipti", "Hver var ráðin forstjóri Landsvirkjunar seint á árinu 2026?", ["Kristín Linda Árnadóttir", "Halla Hrund Logadóttir", "Birna Einarsdóttir", "Ásta S. Fjeldsted"], 3],
+["Stjórnmál", "Með hvaða landi tilkynnti Ísland í mars 2026 um aðkomu að máli Suður-Afríku gegn Ísrael?", ["Hollandi", "Noregi", "Írlandi", "Spáni"], 0],
+["Náttúra", "Hvaða dag varð almyrkvi á sólu á Íslandi 2026?", ["12. júlí", "21. ágúst", "12. ágúst", "2. september"], 2],
+["Náttúra", "Hvenær hafði almyrkvi síðast sést á Íslandi á undan þeim sem varð 2026?", ["1954", "1912", "1973", "1999"], 0],
+["Náttúra", "Hvar á landi á Íslandi stóð almyrkvinn 2026 lengst?", ["Á Reykjanestá", "Á Snæfellsjökli", "Á Hornbjargi", "Á Látrabjargi"], 3],
+["Náttúra", "Hvað stóð almyrkvinn 2026 lengi yfir í miðborg Reykjavíkur?", ["Um 10 sekúndur", "Um eina mínútu", "Um þrjár mínútur", "Um sjö mínútur"], 1],
+["Náttúra", "Hvaða ár sást almyrkvi síðast frá Reykjavík á undan þeim sem varð 2026?", ["1104", "1627", "1433", "1783"], 2],
+["Náttúra", "Hvar fundust tveir hvítabirnir í desember 2026?", ["Á Skaga", "Á Hornströndum", "Á Langanesi", "Í Grímsey"], 0],
+["Íþróttir", "Fyrir hverjum tapaði Ísland með einu marki í leiknum um brons á EM í handbolta 2026?", ["Þýskalandi", "Svíþjóð", "Ungverjalandi", "Króatíu"], 3],
+["Íþróttir", "Hvaða Íslendingur var valinn í úrvalslið EM karla í handbolta 2026?", ["Ómar Ingi Magnússon", "Gísli Þorgeir Kristjánsson", "Viktor Gísli Hallgrímsson", "Bjarki Már Elísson"], 1],
+["Íþróttir", "Hverjum mætti Ísland í undanúrslitum á EM karla í handbolta 2026?", ["Frakklandi", "Þýskalandi", "Danmörku", "Noregi"], 2],
+["Íþróttir", "Hverja vann Ísland með átta mörkum og komst þannig í undanúrslit á EM í handbolta 2026?", ["Slóveníu", "Sviss", "Ungverjaland", "Svíþjóð"], 0],
+["Íþróttir", "Hverja vann kvennalandsliðið í fótbolta í umspili og komst á HM í fyrsta sinn?", ["Spán", "Danmörku", "Ítalíu", "Portúgal"], 3],
+["Íþróttir", "Hvar fer HM kvenna í fótbolta fram sem Ísland tryggði sér sæti á í desember 2026?", ["Í Ástralíu", "Í Brasilíu", "Í Bandaríkjunum", "Í Mexíkó"], 1],
+["Íþróttir", "Hver þjálfaði kvennalandsliðið í fótbolta þegar það komst á HM í fyrsta sinn?", ["Freyr Alexandersson", "Jón Þór Hauksson", "Þorsteinn Halldórsson", "Arnar Gunnlaugsson"], 2],
+["Íþróttir", "Hver skoraði síðasta markið í leiknum sem tryggði stelpunum okkar sæti á HM?", ["Sveindís Jane Jónsdóttir", "Hlín Eiríksdóttir", "Arna Eiríksdóttir", "Glódís Perla Viggósdóttir"], 0],
+["Íþróttir", "Hvaða lið varð Íslandsmeistari karla í fótbolta 2026?", ["KR", "Fram", "Breiðablik", "Víkingur R."], 3],
+["Íþróttir", "Hvaða lið varð bikarmeistari karla í fótbolta 2026?", ["Víkingur R.", "Breiðablik", "Fylkir", "Valur"], 1],
+["Íþróttir", "Hvaða lið lék til úrslita í bikarkeppni karla í fótbolta í fyrsta sinn 2026?", ["Fylkir", "Grótta", "Afturelding", "Njarðvík"], 2],
+["Íþróttir", "Hvaða lið varð Íslandsmeistari kvenna í fótbolta þriðja árið í röð 2026?", ["Breiðablik", "FH", "Stjarnan", "Þróttur R."], 0],
+["Íþróttir", "Hvaða sigursæla lið féll úr Bestu deild kvenna í fótbolta 2026?", ["Stjarnan", "FH", "Þór/KA", "Valur"], 3],
+["Íþróttir", "Hvaða lið varð Íslandsmeistari karla í handbolta vorið 2026?", ["FH", "Valur", "Haukar", "Afturelding"], 1],
+["Íþróttir", "Hvaða lið varð Íslandsmeistari kvenna í körfubolta vorið 2026?", ["Haukar", "Keflavík", "Njarðvík", "Grindavík"], 2],
+["Íþróttir", "Hvað kepptu margir Íslendingar á Vetrarólympíuleikunum 2026?", ["5", "2", "9", "14"], 0],
+["Íþróttir", "Í hvaða landi voru Vetrarólympíuleikarnir 2026 haldnir?", ["Frakklandi", "Sviss", "Austurríki", "Ítalíu"], 3],
+["Íþróttir", "Hver sló 27 ára gamalt Íslandsmet Mörthu Ernstsdóttur í maraþoni 2026?", ["Elín Edda Sigurðardóttir", "Andrea Kolbeinsdóttir", "Rannveig Oddsdóttir", "Hulda Guðný Kjartansdóttir"], 1],
+["Íþróttir", "Með hvaða spænska liði varð Tryggvi Snær Hlinason Evrópubikarmeistari 2026?", ["Zaragoza", "Valencia", "Bilbao", "Real Madrid"], 2],
+["Íþróttir", "Hver var knapi ársins 2026 og vann þrjá Íslandsmeistaratitla?", ["Jakob Svavar Sigurðsson", "Árni Björn Pálsson", "Teitur Árnason", "Hans Þór Hilmarsson"], 0],
+["Tónlist", "Fyrir hvaða plötu fékk Laufey Grammy-verðlaun 2026?", ["Bewitched", "Typical of Me", "Everything I Know About Love", "A Matter of Time"], 3],
+["Tónlist", "Hvaða íslenska tónlistarkona var tilnefnd til Grammy-verðlauna í nóvember 2026, auk Laufeyjar?", ["Emilíana Torrini", "Björk", "Hildur Guðnadóttir", "GDRN"], 1],
+["Tónlist", "Hvaða hljómsveit fékk heiðursverðlaun Íslensku tónlistarverðlaunanna 2026?", ["Stuðmenn", "Sálin hans Jóns míns", "Todmobile", "Nýdönsk"], 2],
+["Tónlist", "Hver átti rokkplötu ársins á Íslensku tónlistarverðlaununum 2026?", ["Of Monsters and Men", "Kaleo", "Mammút", "Skálmöld"], 0],
+["Tónlist", "Hverjir áttu texta ársins 2026, „Eitt af blómunum“?", ["KK og GDRN", "Birnir og Bríet", "Jónas Sig og Mugison", "Páll Óskar og Benni Hemm Hemm"], 3],
+["Tónlist", "Hvaða rappari vann til verðlauna fyrir plötuna Dyrnar 2026?", ["Herra Hnetusmjör", "Birnir", "Aron Can", "Emmsjé Gauti"], 1],
+["Tónlist", "Hvaða hljómsveit vann Músíktilraunir 2026?", ["Brenninetla", "Gammosíur", "Falinn gjóður", "Zötzy"], 2],
+["Menning", "Hvaða mynd var valin kvikmynd ársins á Eddunni 2026?", ["Ástin sem eftir er", "Eldarnir", "Fjallið", "The Damned"], 0],
+["Menning", "Hver var valinn leikstjóri ársins á Eddunni 2026?", ["Baltasar Kormákur", "Rúnar Rúnarsson", "Grímur Hákonarson", "Hlynur Pálmason"], 3],
+["Menning", "Hvað var valið leikið sjónvarpsefni ársins á Eddunni 2026?", ["Felix og Klara", "Vigdís", "King and Conqueror", "Ráðherrann"], 1],
+["Tónlist", "Hvaða hljómsveit var aðalnúmerið á tónleikunum Bergmáli á Þingvöllum í júní 2026?", ["Sigur Rós", "Hjálmar", "Kaleo", "Stuðmenn"], 2],
+["Dægurmál", "Hvernig gekk Íslandi í Eurovision 2026?", ["Ísland tók ekki þátt", "Lenti í öðru sæti", "Komst ekki upp úr undankeppni", "Lenti í síðasta sæti"], 0]
+].map((x,i)=>({id:'y'+i,k:x[0],q:x[1],o:x[2],r:x[3]}));
 const KEY='pubquiz-ui',LT='ABCD',COL=['B','I','O','G'];
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 // S = allt sem stjórnandi á (geymt í quiz/<stjórnandi>/g/adm), PUB = það sem símarnir mega sjá, U = aðeins í þessum vafra
@@ -2473,7 +2530,8 @@ function seat(){let i=S.teams.findIndex((t,k)=>t.out&&S.win!==k&&!(S.tb&&S.tb.wh
 
 // ---- Reglur leiksins ----
 const T=()=>(isAdmin&&!solo()?S:PUB).mode==='lid',W=()=>T()?'Lið':'Spilarar';
-const allQ=()=>[...S.own,...BANK];
+const POTS={alm:['Almennar',BANK],y26:['Ísland 2026',Y26],mix:['Blandað',[...BANK,...Y26]]};
+const pot=()=>POTS[S.pot]?S.pot:'alm',allQ=()=>[...S.own,...BANK,...Y26];
 const cur=()=>S.phase==='tie'?S.tb:S,L=()=>S.log[S.i];
 const key=()=>S.phase==='tie'?S.gid+'-t'+S.tbn:S.gid+'-'+S.i;
 const active=()=>S.teams.map((_,i)=>i).filter(i=>!S.teams[i].out),who=()=>S.phase==='tie'?S.tb.who.filter(i=>!S.teams[i].out):active();
@@ -2505,12 +2563,12 @@ const label=()=>({ready:S.phase==='play'&&S.i===0?'Hefja leik':'Setja spurningu 
 function begin(ids){S.log=ids.map(id=>({...allQ().find(q=>q.id===id),ans:{}}));S.i=0;S.st='ready';S.phase='play';S.win=null;S.tb=null;S.hv='';S.gid=Date.now().toString(36);S.used=[...S.used.filter(x=>!ids.includes(x)),...ids]}
 const mixed=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 // Næstu spurningar til að draga: eigin ónotaðar, svo ónotaðar úr bankanum, svo þær sem lengst er síðan voru notaðar
-const pool=()=>{const f=l=>l.map(q=>q.id).filter(x=>!S.pick.includes(x)),nu=x=>!S.used.includes(x);
-  return [...f(S.own).filter(nu),...mixed(f(BANK).filter(nu)),...S.used.filter(x=>!S.pick.includes(x)&&allQ().some(q=>q.id===x))]};
+const pool=()=>{const B=POTS[pot()][1],f=l=>l.map(q=>q.id).filter(x=>!S.pick.includes(x)),nu=x=>!S.used.includes(x);
+  return [...f(S.own).filter(nu),...mixed(f(B).filter(nu)),...S.used.filter(x=>!S.pick.includes(x)&&[...S.own,...B].some(q=>q.id===x))]};
 const fillUp=()=>{S.pick.push(...pool().slice(0,Math.max(0,S.n-S.pick.length)))};
-function fit(){while(S.pick.length>S.n){let i=S.pick.length-1;while(i>=0&&S.pick[i][0]!=='b')i--;S.pick.splice(i<0?S.pick.length-1:i,1)}}
+function fit(){while(S.pick.length>S.n){let i=S.pick.length-1;while(i>=0&&S.pick[i][0]==='o')i--;S.pick.splice(i<0?S.pick.length-1:i,1)}}
 const redraw=()=>{S.pick=[];fillUp();S.pick=mixed(S.pick)};
-const setup=o=>({v:1,phase:'setup',mode:o?.mode||'lid',time:o?.time||30,n:o?.n||10,own:o?.own||[],used:o?.used||[],tbn:o?.tbn||0,pick:[],log:[],i:0,win:null,tb:null,hv:'',opin:true,teams:[],dev:{},kodi:newCode()});
+const setup=o=>({v:1,phase:'setup',mode:o?.mode||'lid',time:o?.time||30,n:o?.n||10,pot:o?.pot||'alm',own:o?.own||[],used:o?.used||[],tbn:o?.tbn||0,pick:[],log:[],i:0,win:null,tb:null,hv:'',opin:true,teams:[],dev:{},kodi:newCode()});
 // ---- /Reglur leiksins ----
 
 // ---- Vistun ----
@@ -2601,6 +2659,7 @@ function admin(){
     return box(`<div class="two"><div class="stack" style="gap:20px"><div class="panel"><h2>Nýr leikur</h2>
     <fieldset><legend>Hverjir keppa?</legend><div class="radio">${[['lid','Lið, einn sími á lið'],['ein','Einstaklingar']].map(x=>`<label><input type="radio" name="mode" id="m-${x[0]}" value="${x[0]}" ${S.mode===x[0]?'checked':''}>${x[1]}</label>`).join('')}</div></fieldset>
     <fieldset><legend>Fjöldi spurninga</legend><div class="radio num">${[10,15,20].map(x=>`<label><input type="radio" name="n" id="n-${x}" value="${x}" ${S.n===x?'checked':''}>${x}</label>`).join('')}</div></fieldset>
+    <fieldset><legend>Úr hvaða potti?</legend><div class="radio">${Object.entries(POTS).map(([a,b])=>`<label><input type="radio" name="pot" id="pot-${a}" value="${a}" ${pot()===a?'checked':''}><span>${b[0]}<small class="mut" style="display:block">${b[1].length} spurningar</small></span></label>`).join('')}</div></fieldset>
     <label>Tími til að svara <select class="inp" id="time">${[10,15,20,30,45,60].map(x=>`<option value="${x}" ${x===S.time?'selected':''}>${x} sekúndur</option>`).join('')}</select></label>
     <p class="${ok?'':'bad'}">${ok?`Tilbúið: ${n} spurningar og ${a} ${T()?'lið':'spilarar'}.`:n<S.n?`Það vantar ${S.n-n} í viðbót til að ná ${S.n} spurningum.`:a>lim()?`Aðgangurinn nær yfir ${lim()} ${T()?'lið':'spilara'}. Taktu ${a-lim()} út til að byrja.`:`Það þurfa að minnsta kosti ${T()?'tvö lið':'tveir spilarar'} að skrá sig.`}</p>${isOwner||!grantLoaded?'':`<p class="mut">${esc(limTxt())}</p>`}<div class="row"><button class="btn pri" data-a="start" ${ok?'':'disabled'}>Byrja leikinn</button><a class="btn" href="#syning">Opna sýningu með QR-kóða</a></div></div>${teams}</div>
     <div class="stack" style="gap:20px"><div class="panel"><h2>Skrifa eigin spurningu</h2><form id="oq" class="stack"><label>Spurning<textarea class="inp wide" id="oq-q" rows="2" maxlength="160">${v('oq-q')}</textarea></label>
@@ -2609,7 +2668,7 @@ function admin(){
     <div class="panel"><div class="sub"><h2>Spurningar í leiknum</h2><strong>${n} af ${S.n}</strong></div><div class="row"><button class="btn" data-a="draga">Draga nýjar</button>${n<S.n?`<button class="btn pri" data-a="fylla">Fylla upp í ${S.n}</button>`:''}</div>
     <ul class="names">${S.pick.map((id,i)=>{const q=allQ().find(x=>x.id===id);return `<li><span class="no">${i+1}</span><span style="padding:8px 0">${esc(q.q)}<small>Rétt: ${esc(q.o[q.r])}${used(q)}</small></span><button class="x" data-a="swap" data-v="${id}" aria-label="Skipta út spurningu ${i+1}">Skipta</button></li>`}).join('')}</ul>
     <details id="bank" ${U.bank?'open':''}><summary>Velja sjálf úr öllum ${allQ().length} spurningunum</summary><p role="status" class="bad">${esc(qmsg)}</p>
-    <ul class="names">${allQ().map(q=>`<li><label><input type="checkbox" id="q-${q.id}" data-q="${q.id}" ${S.pick.includes(q.id)?'checked':''}><span>${esc(q.q)}<small>${esc(q.k)}. Rétt: ${esc(q.o[q.r])}${used(q)}</small></span></label>${q.id[0]==='o'?`<button class="x" data-a="del" data-v="${q.id}">Eyða</button>`:''}</li>`).join('')}</ul></details></div></div></div>`)}
+    ${[['Þínar spurningar',S.own],[POTS.alm[0],BANK],[POTS.y26[0],Y26]].filter(g=>g[1].length).map(g=>`<h3 style="margin:18px 0 4px">${g[0]}</h3><ul class="names">${g[1].map(q=>`<li><label><input type="checkbox" id="q-${q.id}" data-q="${q.id}" ${S.pick.includes(q.id)?'checked':''}><span>${esc(q.q)}<small>${esc(q.k)}. Rétt: ${esc(q.o[q.r])}${used(q)}</small></span></label>${q.id[0]==='o'?`<button class="x" data-a="del" data-v="${q.id}">Eyða</button>`:''}</li>`).join('')}</ul>`).join('')}</details></div></div></div>`)}
   const c=cur(),tie=S.phase==='tie',q=tie?null:L(),vs=!tie&&votes();
   let lv;
   if(S.phase==='end')lv=`<h2>Leiknum er lokið</h2><p>Sigurvegari: <strong>${rank().filter(x=>x.p===1).map(x=>esc(x.n)).join(' og ')}</strong></p><div class="row"><a class="btn pri" href="#syning">Opna sýningu</a></div>`;
@@ -2725,6 +2784,7 @@ addEventListener('change',e=>{const x=e.target,y=x.value;
   if(x.id==='grT'||x.id==='grD'){U.d[x.id]=y;return saveU()}
   if(x.name==='oqr'){U.d.oqr=y;return saveU()}
   if(x.name==='mode')mut(()=>{S.mode=y;S.time=y==='lid'?30:20});else if(x.id==='time')mut(()=>{S.time=+y});
+  else if(x.name==='pot'){qmsg='';mut(()=>{S.pot=y;S.pick=S.pick.filter(i=>i[0]==='o');fillUp();S.pick=mixed(S.pick)})}
   else if(x.name==='n'){qmsg='';mut(()=>{S.n=+y;fit();fillUp()})}
   else if(x.id==='opin'){const c=x.checked;mut(()=>{S.opin=c})}
   else if(x.dataset.q){const c=x.checked,q=x.dataset.q;qmsg='';if(c&&S.pick.length>=S.n){qmsg=`Það eru þegar ${S.n} spurningar í leiknum. Taktu hakið af einni fyrst.`;return draw(true)}
