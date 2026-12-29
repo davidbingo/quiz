@@ -70,7 +70,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}:f
 .radio.num label{flex-basis:70px}summary{cursor:pointer;font-weight:700;min-height:44px;display:list-item;padding:10px 0}
 .oq{display:flex;gap:10px;align-items:center}
 .ov{position:fixed;inset:0;background:rgba(10,6,20,.55);display:grid;place-items:center;z-index:30;padding:16px}.dlg{background:var(--bg);border-radius:22px;padding:24px;max-width:420px;display:grid;gap:14px}
-body:not(.own) .tabs [data-v=u]{display:none}.kpis.four{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}#gr{align-items:end}.ge{flex:1 1 240px}.us li{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1.1fr) auto;gap:6px 16px;padding:10px 0;overflow-wrap:anywhere}@media(max-width:700px){.us li{grid-template-columns:1fr 1fr}.us li>:first-child{grid-column:1/-1}.us li .btn{grid-column:1/-1;justify-self:start}}a.btn{display:inline-grid;place-items:center;text-decoration:none;color:inherit}a.btn.pri{color:#fff}body.solo .tabs,body.solo #signout,body.solo .sync{display:none}.nr{margin-left:auto;flex:none;font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}.off{background:var(--I);color:#fff;text-align:center;padding:6px 16px;font-weight:700}
+body:not(.own) .tabs [data-v=u]{display:none}.kpis.four{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}#gr{align-items:end}.ge{flex:1 1 240px}.us li{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1.1fr) auto;gap:6px 16px;padding:10px 0;overflow-wrap:anywhere}@media(max-width:700px){.us li{grid-template-columns:1fr 1fr}.us li>:first-child{grid-column:1/-1}.us li .btn{grid-column:1/-1;justify-self:start}}.ft{font-size:min(2.6vh,1.5vw);font-weight:600}@media(max-width:900px){.ft{font-size:15px}}a.btn{display:inline-grid;place-items:center;text-decoration:none;color:inherit}a.btn.pri{color:#fff}body.solo .tabs,body.solo #signout,body.solo .sync{display:none}.nr{margin-left:auto;flex:none;font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}.off{background:var(--I);color:#fff;text-align:center;padding:6px 16px;font-weight:700}
 /* Sími */
 .ph{max-width:480px;margin:auto}.pbar{display:flex;align-items:center;gap:14px;padding:12px max(4vw,16px);background:var(--pan)}.pbar .ball{--s:58px}.pbar strong{font-size:19px;display:block;line-height:1.2;overflow-wrap:anywhere}.pbar label{margin-left:auto;font-size:13px;color:var(--mut);max-width:42%}.pbar .inp{display:block;color:var(--ink);width:100%}
 .time{height:12px;border-radius:9px;background:var(--pan);overflow:hidden}.time i{display:block;height:100%;background:var(--I);border-radius:9px;transition:width .25s linear}
@@ -2508,7 +2508,7 @@ const KEY='pubquiz-ui',LT='ABCD',COL=['B','I','O','G'];
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 // S = allt sem stjórnandi á (geymt í quiz/<stjórnandi>/g/adm), PUB = það sem símarnir mega sjá, U = aðeins í þessum vafra
 let S=null,PUB=null,ANS={},JOIN={},ME=null,MYA=null,uid=null,isAdmin=false,db=null,auth=null,live=false,off=0;
-let isOwner=false,GRANT=null,grantLoaded=false,USERS={},GRANTS={},INFO={},infoSent='',gmsg='';
+let isOwner=false,GRANT=null,grantLoaded=false,USERS={},GRANTS={},INFO={},LOGS={},infoSent='',gmsg='';
 let gLoaded=false,meLoaded=false,lastG=null,ask='',msg='',omsg='',qmsg='',cmsg='',sending=false,joinT=0,fkSel=null;
 let U={};try{U=JSON.parse(localStorage.getItem(KEY))||{}}catch{}U.d??={};
 const saveU=()=>{try{localStorage.setItem(KEY,JSON.stringify(U))}catch{}};
@@ -2593,7 +2593,17 @@ async function mut(fn){
     S=readS();if(r.committed)ask='';report();draw(true);return r.committed}
   catch(e){S=readS();fail(e);return false}}
 // Stutt yfirlit fyrir umsjónarsíðu eigandans
-function report(){if(!S)return;const o={n:active().length,ph:S.phase},j=JSON.stringify(o);if(j===infoSent)return;infoSent=j;
+// Tölfræði um erfiðleika: fjöldi svara og réttra svara við hverri spurningu úr bönkunum, án nafna.
+// Skráð undir auðkenni leiksins, svo leiðréttingar skrifast yfir en telja ekki tvisvar. Leikir með færri en fjögur svör telja ekki.
+let statSent='';
+function stat(){if(!S.gid||!S.log.length||S.phase==='setup')return;const s={};
+  S.log.forEach((q,k)=>{if(!done(k)||q.void||!/^[by]\d+$/.test(q.id))return;const a=Object.values(q.ans||{}).filter(x=>x!=null);if(a.length>=4)s[q.id]={n:a.length,r:a.filter(x=>x===q.r).length}});
+  const j=S.gid+JSON.stringify(s);if(j===statSent)return;const had=statSent.startsWith(S.gid+'{"');statSent=j;const p=db.ref('quizlog/'+gid+'/'+S.gid);
+  if(Object.keys(s).length)p.set({s,t:firebase.database.ServerValue.TIMESTAMP}).catch(e=>console.error(e));else if(had)p.remove().catch(e=>console.error(e))}
+const LEV=[[90,'Mjög auðveld'],[70,'Auðveld'],[50,'Miðlungs'],[30,'Erfið'],[0,'Mjög erfið']],MINN=10,level=p=>LEV.find(l=>p>=l[0])[1];
+function tally(){const o={};for(const u in LOGS)for(const g in LOGS[u]){const s=LOGS[u][g]?.s||{};for(const q in s){const x=o[q]??={n:0,r:0};x.n+=+s[q].n||0;x.r+=+s[q].r||0}}
+  return [...BANK,...Y26].map(q=>({...q,n:o[q.id]?.n||0,c:o[q.id]?.r||0})).map(q=>({...q,p:q.n?Math.round(q.c/q.n*100):null}))}
+function report(){if(!S)return;stat();const o={n:active().length,ph:S.phase},j=JSON.stringify(o);if(j===infoSent)return;infoSent=j;
   db.ref('quizinfo/'+gid).set({...o,t:firebase.database.ServerValue.TIMESTAMP}).catch(e=>console.error(e))}
 const busy=new Set();
 async function handle(u,j){ // skráning úr síma
@@ -2636,6 +2646,11 @@ const dlg=()=>U.arm?`<div class="ov"><div class="dlg" role="dialog" aria-modal="
     stop:`<h2 id="dh">Ljúka leik núna?</h2><p>Spurningarnar sem eftir eru falla niður.</p>`,
     rm:`<h2 id="dh">Taka út?</h2><p>${U.rm!=null&&S.teams[U.rm]?nm(U.rm):''} missir stigin og þarf að skrá sig aftur.</p>`,
     gr:`<h2 id="dh">Eyða aðgangi?</h2><p>${esc(GRANTS[U.gr]?.email||'')} fer strax á frían aðgang, bæði í bingói og quiz.</p>`}[U.arm]}<div class="row"><button class="btn pri" data-a="yes">Já</button><button class="btn" data-a="keep">Hætta við</button></div></div></div>`:'';
+function levels(){
+  const l=tally(),e=l.filter(q=>q.n>=MINN).sort((a,b)=>a.p-b.p),w=l.filter(q=>q.n<MINN);
+  return `<div class="panel"><h2>Erfiðleiki spurninga</h2><p class="mut">Hlutfall réttra svara í öllum leikjum þar sem minnst fjögur svör bárust. Spurning fær flokk þegar svörin eru orðin ${MINN}. Engin nöfn eru geymd.</p>
+  <div class="kpis four">${LEV.map(x=>`<div class="kpi"><span>${x[1]}</span><strong>${e.filter(q=>level(q.p)===x[1]).length}</strong></div>`).join('')}<div class="kpi"><span>Of fá svör</span><strong>${w.length}</strong></div></div>
+  ${e.length?`<details id="lev" ${U.lev?'open':''}><summary>Sjá spurningarnar, þær erfiðustu fyrst</summary><ul class="names">${e.map(q=>`<li><span style="padding:8px 0;flex:1">${esc(q.q)}<small>${level(q.p)}, ${q.c} af ${q.n} svöruðu rétt</small></span><strong>${q.p}%</strong></li>`).join('')}</ul></details>`:''}</div>`}
 function umsjon(){
   const l=Object.entries(USERS).map(([u,x])=>({u,email:String(x.email||''),name:String(x.name||''),last:+x.last||0,first:+x.first||0,g:GRANTS[ekey(x.email)],q:INFO[u]})).sort((a,b)=>b.last-a.last),own=x=>x.email===CONFIG.adminEmail.toLowerCase(),day=now()-864e5;
   const PH={setup:'Í undirbúningi',play:'Í leik',tie:'Bráðabani',end:'Leik lokið'},gr=Object.entries(GRANTS).sort((a,b)=>(+b[1].until||0)-(+a[1].until||0));
@@ -2647,8 +2662,9 @@ function umsjon(){
    <label>Gildistími<br><select class="inp" id="grD">${[[1,'1 sólarhringur'],[3,'3 sólarhringar'],[7,'7 sólarhringar'],[30,'30 sólarhringar']].map(x=>`<option value="${x[0]}" ${+(U.d.grD||3)===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select></label><button class="btn pri">Veita aðgang</button></form><p role="status">${esc(gmsg)}</p>
    <ul class="names">${gr.map(([a,g])=>`<li><span style="padding:8px 0">${esc(g.email||a.replace(/,/g,'.'))}<small>${esc(TIERS[g.plan]?.n||g.plan)}, ${g.until>now()?'gildir til':'rann út'} ${fmt(+g.until)}</small></span><button class="x" data-a="grx" data-v="${esc(a)}" aria-label="Eyða aðgangi ${esc(g.email)}">Eyða</button></li>`).join('')||'<li class="mut">Enginn aðgangur skráður.</li>'}</ul></div>
   <div class="panel"><div class="sub"><h2>Notendur</h2><strong>${l.length}</strong></div><p class="mut">Allir sem hafa skráð sig inn sem stjórnendur í bingói eða quiz, nýjasta innskráning efst.</p>
-   <ul class="names us">${l.map(x=>`<li><span>${esc(x.name||x.email)}<small>${esc(x.email)}</small></span><span>${own(x)?'Eigandi':esc(tier(x.g))}<small>${valid(x.g)&&!own(x)?'til '+fmt(+x.g.until):x.last?'Síðast '+fmt(x.last):''}</small></span><span>${x.q?`${+x.q.n||0} / ${own(x)?MAX:valid(x.g)?+x.g.players:FREE} í quiz`:'Ekkert quiz'}<small>${x.q?esc(PH[x.q.ph]||'')+(x.q.t?', '+fmt(+x.q.t):''):''}</small></span>${own(x)?'<span></span>':`<button class="btn" data-a="grf" data-v="${esc(x.email)}">Veita aðgang</button>`}</li>`).join('')||'<li class="mut">Enginn enn.</li>'}</ul></div></div></section>${dlg()}`}
+   <ul class="names us">${l.map(x=>`<li><span>${esc(x.name||x.email)}<small>${esc(x.email)}</small></span><span>${own(x)?'Eigandi':esc(tier(x.g))}<small>${valid(x.g)&&!own(x)?'til '+fmt(+x.g.until):x.last?'Síðast '+fmt(x.last):''}</small></span><span>${x.q?`${+x.q.n||0} / ${own(x)?MAX:valid(x.g)?+x.g.players:FREE} í quiz`:'Ekkert quiz'}<small>${x.q?esc(PH[x.q.ph]||'')+(x.q.t?', '+fmt(+x.q.t):''):''}</small></span>${own(x)?'<span></span>':`<button class="btn" data-a="grf" data-v="${esc(x.email)}">Veita aðgang</button>`}</li>`).join('')||'<li class="mut">Enginn enn.</li>'}</ul></div>${levels()}</div></section>${dlg()}`}
 
+const svor=()=>!!U.svor,svorHak=()=>`<label class="row" style="flex-wrap:nowrap"><input type="checkbox" id="svor" ${svor()?'checked':''}>Sýna svör</label>`;
 function admin(){
   const box=x=>`<section class="band"><div class="wrap stack" style="gap:clamp(20px,3vw,40px)">${ask?`<p class="bad" role="alert">${esc(ask)}</p>`:''}${x}</div></section>${dlg()}`;
   const teams=`<div class="panel"><div class="sub"><h2>${W()}</h2><strong>${active().length} / ${lim()}</strong></div>
@@ -2665,17 +2681,17 @@ function admin(){
     <div class="stack" style="gap:20px"><div class="panel"><h2>Skrifa eigin spurningu</h2><form id="oq" class="stack"><label>Spurning<textarea class="inp wide" id="oq-q" rows="2" maxlength="160">${v('oq-q')}</textarea></label>
     <p>Merktu við rétta svarið.</p>${[0,1,2,3].map(i=>`<div class="oq"><input type="radio" name="oqr" id="oq-r${i}" value="${i}" aria-label="${LT[i]} er rétt" ${U.d.oqr==i?'checked':''}><input class="inp wide" id="oq-${i}" maxlength="60" autocomplete="off" aria-label="Svar ${LT[i]}" placeholder="Svar ${LT[i]}" value="${v('oq-'+i)}"></div>`).join('')}
     <div><button class="btn pri">Bæta spurningu við</button></div><p role="status">${esc(omsg)}</p></form></div>
-    <div class="panel"><div class="sub"><h2>Spurningar í leiknum</h2><strong>${n} af ${S.n}</strong></div><div class="row"><button class="btn" data-a="draga">Draga nýjar</button>${n<S.n?`<button class="btn pri" data-a="fylla">Fylla upp í ${S.n}</button>`:''}</div>
-    <ul class="names">${S.pick.map((id,i)=>{const q=allQ().find(x=>x.id===id);return `<li><span class="no">${i+1}</span><span style="padding:8px 0">${esc(q.q)}<small>Rétt: ${esc(q.o[q.r])}${used(q)}</small></span><button class="x" data-a="swap" data-v="${id}" aria-label="Skipta út spurningu ${i+1}">Skipta</button></li>`}).join('')}</ul>
+    <div class="panel"><div class="sub"><h2>Spurningar í leiknum</h2><strong>${n} af ${S.n}</strong></div><div class="row"><button class="btn" data-a="draga">Draga nýjar</button>${svorHak()}${n<S.n?`<button class="btn pri" data-a="fylla">Fylla upp í ${S.n}</button>`:''}</div>
+    <ul class="names">${S.pick.map((id,i)=>{const q=allQ().find(x=>x.id===id);return `<li><span class="no">${i+1}</span><span style="padding:8px 0">${esc(q.q)}<small>${esc(q.k)}${svor()?`. Rétt: ${esc(q.o[q.r])}`:''}${used(q)}</small></span><button class="x" data-a="swap" data-v="${id}" aria-label="Skipta út spurningu ${i+1}">Skipta</button></li>`}).join('')}</ul>
     <details id="bank" ${U.bank?'open':''}><summary>Velja sjálf úr öllum ${allQ().length} spurningunum</summary><p role="status" class="bad">${esc(qmsg)}</p>
-    ${[['Þínar spurningar',S.own],[POTS.alm[0],BANK],[POTS.y26[0],Y26]].filter(g=>g[1].length).map(g=>`<h3 style="margin:18px 0 4px">${g[0]}</h3><ul class="names">${g[1].map(q=>`<li><label><input type="checkbox" id="q-${q.id}" data-q="${q.id}" ${S.pick.includes(q.id)?'checked':''}><span>${esc(q.q)}<small>${esc(q.k)}. Rétt: ${esc(q.o[q.r])}${used(q)}</small></span></label>${q.id[0]==='o'?`<button class="x" data-a="del" data-v="${q.id}">Eyða</button>`:''}</li>`).join('')}</ul>`).join('')}</details></div></div></div>`)}
+    ${[['Þínar spurningar',S.own],[POTS.alm[0],BANK],[POTS.y26[0],Y26]].filter(g=>g[1].length).map(g=>`<h3 style="margin:18px 0 4px">${g[0]}</h3><ul class="names">${g[1].map(q=>`<li><label><input type="checkbox" id="q-${q.id}" data-q="${q.id}" ${S.pick.includes(q.id)?'checked':''}><span>${esc(q.q)}<small>${esc(q.k)}${svor()?`. Rétt: ${esc(q.o[q.r])}`:''}${used(q)}</small></span></label>${q.id[0]==='o'?`<button class="x" data-a="del" data-v="${q.id}">Eyða</button>`:''}</li>`).join('')}</ul>`).join('')}</details></div></div></div>`)}
   const c=cur(),tie=S.phase==='tie',q=tie?null:L(),vs=!tie&&votes();
   let lv;
   if(S.phase==='end')lv=`<h2>Leiknum er lokið</h2><p>Sigurvegari: <strong>${rank().filter(x=>x.p===1).map(x=>esc(x.n)).join(' og ')}</strong></p><div class="row"><a class="btn pri" href="#syning">Opna sýningu</a></div>`;
   else lv=`<div class="row" style="flex-wrap:nowrap">${bigBall()}<div><h2>${tie?'Bráðabani':`Spurning ${S.i+1} af ${S.log.length}`}</h2><p class="mut">${{ready:'Ekki komin í loftið',open:'Í loftinu',locked:'Lokað fyrir svör',shown:tie?(S.win!=null?'Sigurvegari: '+nm(S.win):'Enn jafnt'):`${vs[q.r]} með rétt svar`}[c.st]}</p></div></div>
    <button class="btn pri" data-a="step" data-v="${key()}/${c.st}" ${c.st==='locked'?'disabled':''}>${label()}</button>
-   ${tie&&c.st==='ready'?`<p>Jafnt á toppnum: <strong>${c.who.map(nm).join(', ')}</strong>. Sá vinnur sem er næst réttu svari.</p><label>Spurning<input class="inp wide" id="tbq" maxlength="160" value="${esc(U.d.tbq??c.q)}"></label><label>Rétt tala <input class="inp" id="tba" type="number" value="${esc(U.d.tba??c.a)}"></label>`:`<h3>${esc(tie?c.q:q.q)}</h3>`}
-   ${tie?(c.st==='ready'?'':`<p>Rétt svar: <strong>${c.a}</strong></p>`):`<ul class="sm">${q.o.map((o,i)=>`<li class="${i===q.r?'right':''}">${ball(COL[i],LT[i])}${esc(o)}<em>${c.st==='shown'?vs[i]:i===q.r?'Rétt svar':''}</em></li>`).join('')}</ul>`}
+   ${tie&&c.st==='ready'?`<p>Jafnt á toppnum: <strong>${c.who.map(nm).join(', ')}</strong>. Sá vinnur sem er næst réttu svari.</p><label>Spurning<input class="inp wide" id="tbq" maxlength="160" value="${esc(U.d.tbq??c.q)}"></label>${svorHak()}${svor()?`<label>Rétt tala <input class="inp" id="tba" type="number" value="${esc(U.d.tba??c.a)}"></label>`:'<p class="mut">Hakaðu við „Sýna svör“ ef þú breytir spurningunni, því þá þarf líka að breyta réttu tölunni.</p>'}`:`${svorHak()}<h3>${esc(tie?c.q:q.q)}</h3>`}
+   ${tie?(c.st==='ready'||!(svor()||c.st==='shown')?'':`<p>Rétt svar: <strong>${c.a}</strong></p>`):`<ul class="sm">${q.o.map((o,i)=>`<li class="${i===q.r&&(svor()||c.st==='shown')?'right':''}">${ball(COL[i],LT[i])}${esc(o)}<em>${c.st==='shown'?vs[i]:i===q.r&&svor()?'Rétt svar':''}</em></li>`).join('')}</ul>`}
    ${!tie&&c.st==='shown'&&!lastQ()?`<p class="mut">Næst: ${esc(S.log[S.i+1].q)} Fer beint í loftið.</p>`:''}
    ${c.st==='open'?`<p>Svarað: <strong data-cnt>${cnt()}</strong></p><div class="chips">${who().map(i=>`<span data-t="${i}" class="${ans()[i]!=null?'ok':''}">${nm(i)}</span>`).join('')}</div>`:''}`;
   const dn=S.log.map((_,k)=>k).filter(done),fk=dn.includes(fkSel)?fkSel:dn[dn.length-1],f=S.log[fk];
@@ -2686,7 +2702,9 @@ function admin(){
 function hall(){
   const links='<div class="slinks"><button data-a="full">Fullur skjár</button><a href="#stjorn">Stjórnborð</a></div>';
   const wrap=(l,r)=>`<div id="hall"><div class="sl">${l}${ask?`<p class="bad">${esc(ask)}</p>`:''}${links}</div><div class="sr">${r}</div></div>`;
-  const ranks=()=>{const l=rank();return list(l,l.length>21?3:l.length>7?2:1)};
+  // Aðeins efstu fimm sætin í salnum. Ef mörg eru jöfn eru mest átta sýnd.
+  const ranks=()=>{const l=rank(),top=l.filter(x=>x.p<=5),z=top.slice(0,8),m=top.length-z.length;
+    return list(z)+(l.length>z.length?`<p class="mut ft">${m?`${m} til viðbótar eru jöfn í ${top[top.length-1].p}. sæti. `:'Fimm efstu sætin. '}${T()?'Hvert lið sér':'Hver og einn sér'} sitt sæti í símanum.</p>`:'')};
   if(S.phase==='setup'){const a=active().length,why=S.pick.length!==S.n?'Spurningar vantar, sjá stjórnborð':a<2?`Minnst ${T()?'tvö lið':'tveir spilarar'} þurfa að vera á skrá`:a>lim()?`Of margir á skrá, hámarkið er ${lim()}`:'';
    return wrap((S.opin?`<div class="scnt">Skannaðu og skráðu ${T()?'liðið':'þig'}</div><div class="qr">${qr()}</div>`:'<div class="scnt">Skráning er lokuð</div>')+`<div class="sbtn"><button class="btn pri" data-a="go" ${why?'disabled':''}>Hefja leik</button></div><p class="mut" style="min-height:1.5em">${why}</p>`,`<div class="ask" style="align-content:start"><h2>${active().length?`${active().length} ${T()?'lið':active().length===1?'spilari':'spilarar'} á skrá`:'Pub quiz'}</h2><div class="chips">${active().map(i=>`<span style="font-size:min(3.6vh,26px)">${nm(i)}</span>`).join('')||`<p class="mut">${T()?'Einn sími á lið. Finnið gott nafn á liðið.':'Bíð eftir spilurum…'}</p>`}</div></div>`);}
   if(S.phase==='end'){const w=rank().filter(x=>x.p===1);return wrap(`${ball('O','1.','big')}<div class="scnt">Sigurvegari kvöldsins</div><h2 class="wn">${w.map(x=>esc(x.n)).join(' og ')}</h2><div class="scnt">${w[0]?.s??0} stig</div>`,ranks())}
@@ -2784,6 +2802,7 @@ addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disab
 addEventListener('input',e=>{const x=e.target;if(['name','no','tgv','tbq','tba','grE'].includes(x.id)||/^oq-[q0-3]$/.test(x.id)){U.d[x.id]=x.value;saveU()}});
 addEventListener('change',e=>{const x=e.target,y=x.value;
   if(x.id==='grT'||x.id==='grD'){U.d[x.id]=y;return saveU()}
+  if(x.id==='svor'){U.svor=x.checked;saveU();return draw(true)}
   if(x.name==='oqr'){U.d.oqr=y;return saveU()}
   if(x.name==='mode')mut(()=>{S.mode=y;S.time=y==='lid'?30:20});else if(x.id==='time')mut(()=>{S.time=+y});
   else if(x.name==='pot'){qmsg='';mut(()=>{S.pot=y;S.pick=S.pick.filter(i=>i[0]==='o');fillUp();S.pick=mixed(S.pick)})}
@@ -2801,7 +2820,7 @@ addEventListener('submit',e=>{e.preventDefault();const id=e.target.id;
   if(id==='oq'){const q=$('oq-q').value.trim(),o=[0,1,2,3].map(i=>$('oq-'+i).value.trim()),r=U.d.oqr;omsg='';
     if(!q||o.some(x=>!x)){omsg='Fylltu út spurninguna og öll fjögur svörin.';return draw(true)}if(r==null){omsg='Merktu við rétta svarið.';return draw(true)}
     const nid='o'+Date.now();mut(()=>{S.own.unshift({id:nid,k:'Eigin spurning',q,o,r:+r});S.pick.push(nid);fit()}).then(ok=>{if(ok){for(const k of ['oq-q','oq-0','oq-1','oq-2','oq-3','oqr'])delete U.d[k];saveU();omsg=S.pick.includes(nid)?'Spurningin er komin í leikinn.':'Spurningin er vistuð en leikurinn er fullur.'}draw(true)})}});
-addEventListener('toggle',e=>{if(e.target.id==='bank'||e.target.id==='qrd'){U[e.target.id]=e.target.open;saveU()}},true);
+addEventListener('toggle',e=>{if(['bank','qrd','lev'].includes(e.target.id)){U[e.target.id]=e.target.open;saveU()}},true);
 // Heldur skjánum vakandi á sýningu og í símum
 let lock=null;async function wake(){if(lock||view()==='s'||view()==='l'||document.hidden)return;try{lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>{lock=null})}catch{}}
 addEventListener('visibilitychange',()=>{wake();draw()});
@@ -2813,7 +2832,7 @@ const unsub=()=>{for(const k in subs)subs[k].off();subs={}};
 async function wire(){
   const u=auth.currentUser;unsub();gLoaded=meLoaded=false;lastG=S=PUB=ME=MYA=null;ANS={};JOIN={};joinT=0;
   isAdmin=!!(u&&!u.isAnonymous&&u.emailVerified&&u.email);uid=u?u.uid:null;gid=solo()?info()[1]||'':isAdmin?uid:'';busy.clear();
-  isOwner=isAdmin&&u.email.toLowerCase()===CONFIG.adminEmail.toLowerCase();GRANT=null;grantLoaded=false;USERS={};GRANTS={};INFO={};infoSent='';
+  isOwner=isAdmin&&u.email.toLowerCase()===CONFIG.adminEmail.toLowerCase();GRANT=null;grantLoaded=false;USERS={};GRANTS={};INFO={};LOGS={};infoSent='';statSent='';
   if(solo()&&!gid)return draw(true);
   if(solo()){
     if(!u){draw();try{await auth.signInAnonymously()}catch(e){msg='Tenging mistókst ('+(e.code||'')+'). Endurhlaðið síðuna.';draw(true)}return}
@@ -2822,15 +2841,17 @@ async function wire(){
     sub('mya',Q('ans/')+uid,x=>{MYA=x;draw()});
   }else if(isAdmin){
     db.ref('users/'+uid).update({email:u.email.toLowerCase(),name:(u.displayName||'').slice(0,60),last:firebase.database.ServerValue.TIMESTAMP}).then(()=>db.ref('users/'+uid+'/first').transaction(x=>x||Date.now())).catch(e=>console.error(e));
-    if(isOwner){const o=(k,p,f)=>sub(k,p,x=>{f(x||{});if(view()==='u')draw()});o('users','users',x=>{USERS=x});o('grants','grants',x=>{GRANTS=x});o('info','quizinfo',x=>{INFO=x})}
+    if(isOwner){const o=(k,p,f)=>sub(k,p,x=>{f(x||{});if(view()==='u')draw()});o('users','users',x=>{USERS=x});o('grants','grants',x=>{GRANTS=x});o('info','quizinfo',x=>{INFO=x});watchLogs()}
     else sub('grant','grants/'+ekey(u.email),x=>{GRANT=x;grantLoaded=true;draw();run()});
     sub('g',Q('g'),x=>{lastG=x;S=readS();if(!x){if(!gLoaded){gLoaded=true;mut(()=>{})}return}gLoaded=true;report();draw();run()});
     sub('ans',Q('ans'),x=>{ANS=x||{};if(S&&(S.phase==='play'||S.phase==='tie'))paint()});
     sub('join',Q('join'),x=>{JOIN=x||{};run()});
   }
   draw(true)}
+// Tölfræðin er aðeins sótt þegar umsjónarsíðan er opin
+function watchLogs(){if(isOwner&&view()==='u')sub('logs','quizlog',x=>{LOGS=x||{};if(view()==='u')draw()})}
 function run(){if(S)for(const u in JOIN)if(JOIN[u]?.t)handle(u,JOIN[u])}
-addEventListener('hashchange',()=>{msg='';if((solo()?info()[1]||'':isAdmin?uid:'')!==gid)wire();else draw(true);wake()});
+addEventListener('hashchange',()=>{msg='';if((solo()?info()[1]||'':isAdmin?uid:'')!==gid)wire();else draw(true);watchLogs();wake()});
 try{firebase.initializeApp(CONFIG.firebase);db=firebase.database();
   db.ref('.info/connected').on('value',s=>{live=s.val()===true;draw()});db.ref('.info/serverTimeOffset').on('value',s=>{off=s.val()||0});
   const a=firebase.auth();a.onAuthStateChanged(()=>{auth=a;wire()});setInterval(tick,250);draw();
