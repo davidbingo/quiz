@@ -2567,8 +2567,160 @@ var qrcode = function() {
     ["Menning", "Hver var valinn leikstjóri ársins á Eddunni 2026?", ["Baltasar Kormákur", "Rúnar Rúnarsson", "Grímur Hákonarson", "Hlynur Pálmason"], 3],
     ["Menning", "Hvað var valið leikið sjónvarpsefni ársins á Eddunni 2026?", ["Felix og Klara", "Vigdís", "King and Conqueror", "Ráðherrann"], 1],
     ["Tónlist", "Hvaða hljómsveit var aðalnúmerið á tónleikunum Bergmáli á Þingvöllum í júní 2026?", ["Sigur Rós", "Hjálmar", "Kaleo", "Stuðmenn"], 2],
-    ["Dægurmál", "Hvernig gekk Íslandi í Eurovision 2026?", ["Ísland tók ekki þátt", "Lenti í öðru sæti", "Komst ekki upp úr undankeppni", "Lenti í síðasta sæti"], 0]
+    ["Dægurmál", "Hvernig gekk Íslandi í Eurovision 2026?", ["Ísland tók ekki þátt", "Lenti í öðru sæti", "Komst ekki upp úr undankeppni", "Lenti í síðasta sæti"], 0],
+    // bætt við 30. desember 2026
+    ["Íþróttir", "Hver var kjörin íþróttamaður ársins 2026?", ["Andrea Kolbeinsdóttir", "Glódís Perla Viggósdóttir", "Sveindís Jane Jónsdóttir", "Kristín Þórhallsdóttir"], 1],
+    ["Íþróttir", "Hvaða lið var valið lið ársins 2026 í kjöri íþróttafréttamanna?", ["Karlalið Grindavíkur í körfubolta", "Karlalandsliðið í áhaldafimleikum", "Karlalandsliðið í handbolta", "Kvennalandsliðið í fótbolta"], 3],
+    ["Íþróttir", "Hver var valinn þjálfari ársins 2026?", ["Alfreð Gíslason", "Snorri Steinn Guðjónsson", "Dagur Sigurðsson", "Þorsteinn Halldórsson"], 1],
+    ["Íþróttir", "Hver var tekinn inn í Heiðurshöll ÍSÍ í desember 2026?", ["Ólafur Stefánsson", "Jón Arnór Stefánsson", "Guðjón Valur Sigurðsson", "Eiður Smári Guðjohnsen"], 0],
+    ["Íþróttir", "Hvaða lið varð Íslandsmeistari karla í körfubolta vorið 2026?", ["Tindastóll", "Grindavík", "Valur", "Stjarnan"], 1],
+    ["Íþróttir", "Hvaða lið varð bikarmeistari karla í körfubolta 2026?", ["Þór Þorlákshöfn", "KR", "Njarðvík", "Keflavík"], 1],
+    ["Íþróttir", "Elvar Már Friðriksson tryggði körfuboltalandsliðinu sigur með flautuþristi 2026. Gegn hverjum?", ["Litáen", "Ítalíu", "Tyrklandi", "Bretlandi"], 0],
+    ["Íþróttir", "Í hvaða grein keppir Gunnlaugur Árni Sveinsson, einn af tíu efstu í kjöri íþróttamanns ársins 2026?", ["Sundi", "Pílukasti", "Tennis", "Golfi"], 3],
+    ["Íþróttir", "Í hvaða grein keppir Dagur Kári Ólafsson, einn af tíu efstu í kjöri íþróttamanns ársins 2026?", ["Júdó", "Fimleikum", "Badminton", "Skíðagöngu"], 1],
+    ["Íþróttir", "Í hvaða grein keppir Kristín Þórhallsdóttir, ein af tíu efstu í kjöri íþróttamanns ársins 2026?", ["Skotfimi", "Kraftlyftingum", "Kúluvarpi", "Hjólreiðum"], 1],
+    ["Íþróttir", "Með hvaða liði varð Glódís Perla Viggósdóttir tvöfaldur meistari vorið 2026?", ["Bayern München", "Barcelona", "Wolfsburg", "Chelsea"], 0],
+    ["Íþróttir", "Með hvaða liði varð Orri Steinn Óskarsson spænskur bikarmeistari 2026?", ["Valencia", "Real Sociedad", "Athletic Bilbao", "Sevilla"], 1],
+    ["Íþróttir", "Hvernig fór leikurinn á Laugardalsvelli sem tryggði kvennalandsliðinu HM-sæti í desember 2026?", ["2–2 jafntefli", "1–0 fyrir Ísland", "3–1 fyrir Ísland", "4–3 fyrir Ísland"], 2],
+    ["Íþróttir", "Hvaða lið féll úr Bestu deild karla í fótbolta 2026 ásamt ÍBV?", ["FH", "ÍA", "KA", "Þór Akureyri"], 2],
+    ["Íþróttir", "Hver nýtti öll tólf skotin sín í leiknum um brons á EM í handbolta 2026?", ["Óðinn Þór Ríkharðsson", "Bjarki Már Elísson", "Ómar Ingi Magnússon", "Elliði Snær Viðarsson"], 2],
+    ["Dægurmál", "Hvað valdi Árnastofnun sem orð ársins 2026?", ["Núll(ið)", "Símafrí", "Almyrkvi", "Gervigreindarslor"], 0],
+    ["Dægurmál", "Hverjir leikstýrðu Áramótaskaupinu 2026?", ["Ragnar Bragason og Gaukur Úlfarsson", "María Reyndal og Fannar Sveinsson", "Dóra Jóhannsdóttir og Reynir Lyngdal", "Allan Sigurðsson og Hannes Þór Arason"], 3],
+    ["Dægurmál", "Hvaða land vann Eurovision 2026?", ["Búlgaría", "Finnland", "Ástralía", "Grikkland"], 0],
+    ["Menning", "Hvað var valið sýning ársins á Grímunni 2026?", ["Óresteia", "Skammarþríhyrningurinn", "Sæmundur fróði", "Flækt"], 0],
+    ["Menning", "Hvað var valið barnasýning ársins á Grímunni 2026?", ["Lína Langsokkur", "Emil í Kattholti", "Kardemommubærinn", "Dýrin í Hálsaskógi"], 0],
+    ["Menning", "Hver var valin leikstjóri ársins á Grímunni 2026?", ["Unnur Ösp Stefánsdóttir", "Una Þorleifsdóttir", "Agnes Wild", "Kristín Jóhannesdóttir"], 2],
+    ["Menning", "Hver var valin leikkona ársins í aðalhlutverki á Grímunni 2026?", ["Halldóra Geirharðsdóttir", "Ilmur Kristjánsdóttir", "Nína Dögg Filippusdóttir", "Ebba Katrín Finnsdóttir"], 2],
+    ["Bókmenntir", "Hvaða skáld með íslenskan ríkisborgararétt fékk Nóbelsverðlaunin í bókmenntum 2026?", ["Sjón", "Anne Carson", "Roni Horn", "Jón Kalman Stefánsson"], 1],
+    ["Náttúra", "Hvaða landspendýr fór á válista á Íslandi í fyrsta sinn í nóvember 2026?", ["Minkurinn", "Hagamúsin", "Heimskautarefurinn", "Hreindýrið"], 2],
+    ["Samgöngur", "Hringvegurinn styttist um 12 km í júní 2026 með nýjum vegi og brú. Yfir hvaða fljót?", ["Markarfljót", "Lagarfljót", "Skeiðará", "Hornafjarðarfljót"], 3],
+    ["Náttúra", "Hvað veiddust margar langreyðar á hvalvertíðinni 2026?", ["148", "93", "211", "23"], 1],
+    ["Viðskipti", "Hvar voru fyrstu vindmyllurnar í nýju vindorkuveri gangsettar í september 2026?", ["Í Vaðöldu", "Á Hellisheiði", "Í Garpsdal", "Á Langanesi"], 0],
+    ["Viðskipti", "Í hverju stóðu stýrivextir Seðlabankans í lok árs 2026?", ["5,5%", "8%", "6,75%", "9,25%"], 1],
+    ["Samgöngur", "Frá hvaða borg hóf Air China flug til Keflavíkur í október 2026?", ["Guangzhou", "Sjanghæ", "Hong Kong", "Peking"], 3],
+    ["Viðskipti", "Í hvaða flugfélagi samdi Icelandair um kaup á 49% hlut í ágúst 2026?", ["Norlandair", "Widerøe", "Fly Play Europe", "Atlantic Airways"], 2],
+    ["Viðskipti", "Hvaða matvöruverslun samdi Samkaup um kaup á í nóvember 2026?", ["Melabúðina", "Hagkaup", "Prís", "Fjarðarkaup"], 3],
+    ["Viðskipti", "Hvaða fyrirtæki samdi Bláa lónið um að sameinast 2026?", ["Arctic Adventures", "Icelandia", "Sky Lagoon", "Kynnisferðir"], 0],
+    ["Viðskipti", "Hver var ráðinn framkvæmdastjóri Samtaka atvinnulífsins í janúar 2026?", ["Sigurður Ingi Jóhannsson", "Halldór Benjamín Þorbergsson", "Benedikt Jóhannesson", "Bjarni Benediktsson"], 3],
+    ["Stjórnmál", "Hvað heitir stjórnmálaaflið sem Jón Gnarr stofnaði eftir að hann fór úr þingflokki Viðreisnar 2026?", ["Sjálfstætt fólk", "Allir saman", "Nýi besti flokkurinn", "Björt framtíð"], 0],
+    ["Stjórnmál", "Hver tók við ráðherraembætti Guðmundar Inga Kristinssonar þegar hann sagði af sér í janúar 2026?", ["Eyjólfur Ármannsson", "Logi Einarsson", "Alma Möller", "Inga Sæland"], 3],
+    ["Stjórnmál", "Hver var kjörinn formaður Sósíalistaflokksins í júní 2026?", ["Björn Leví Gunnarsson", "Jón Ferdínand Estherarson", "Gunnar Smári Egilsson", "Sanna Magdalena Mörtudóttir"], 1],
+    ["Stjórnmál", "Hvaða utanríkisráðherra kom í heimsókn til Íslands í október 2026?", ["Sergej Lavrov", "Radosław Sikorski", "Marco Rubio", "Wang Yi"], 2],
+    ["Stjórnmál", "Verðandi sendiherra baðst afsökunar á að hafa sagt að Ísland yrði ríki númer hvað í Bandaríkjunum?", ["54", "51", "50", "52"], 3],
+    ["Samfélag", "Hvar verður fjórða björgunarþyrla Landhelgisgæslunnar staðsett?", ["Á Ísafirði", "Á Höfn í Hornafirði", "Á Akureyri", "Á Egilsstöðum"], 2],
+    ["Samfélag", "Hvaða skóli myndaði háskólasamstæðu með Háskóla Íslands sumarið 2026?", ["Listaháskóli Íslands", "Háskólinn á Akureyri", "Háskólinn á Hólum", "Háskólinn á Bifröst"], 2],
+    ["Náttúra", "Hvar varð jarðskjálfti af stærð 4,1 í júlí 2026, sá stærsti á staðnum frá 1998?", ["Við Kleifarvatn", "Við Húsavík", "Við Nesjavelli", "Við Kópasker"], 2],
+    ["Samfélag", "Hvaða staður í Reykjavík var friðlýstur sem menningarlandslag í janúar 2026?", ["Elliðaárdalur", "Laugarnestangi", "Öskjuhlíð", "Örfirisey"], 1],
+    ["Fjölmiðlar", "Hvaða sjónvarpsstöð sendi út síðasta sjónvarpsfréttatíma sinn 31. ágúst 2026?", ["Hringbraut", "Skjár einn", "RÚV", "Sýn"], 3],
+    ["Náttúra", "Um hvað margir ferðamenn komu til Íslands dagana í kringum almyrkvann 2026?", ["130.000", "600.000", "45.000", "13.000"], 0],
+    ["Viðskipti", "Hvaða fyrirtæki fékk Viðskiptaverðlaunin í lok árs 2026?", ["Friðheimar", "Omnom", "Bláa lónið", "Icelandair"], 0],
+    ["Samfélag", "Hvaða umhverfissinni átti skipið Bandero sem Landhelgisgæslan færði til hafnar í júlí 2026?", ["David Attenborough", "Greta Thunberg", "Boyan Slat", "Paul Watson"], 3]
   ].map((x, i) => ({ id: "y" + i, k: x[0], q: x[1], o: x[2], r: x[3] }));
+  BANK.push(...[
+    // bætt við 30. desember 2026, alltaf aftast
+    ["Ísland", "Í hvaða bæ er Síldarminjasafnið?", ["Neskaupstað", "Siglufirði", "Húsavík", "Grindavík"], 1],
+    ["Ísland", "Í hvaða á er Gullfoss?", ["Þjórsá", "Markarfljóti", "Skaftá", "Hvítá"], 3],
+    ["Ísland", "Í hvaða á er Dettifoss?", ["Skjálfandafljóti", "Blöndu", "Laxá í Aðaldal", "Jökulsá á Fjöllum"], 3],
+    ["Ísland", "Hvaða ár gaus Eyjafjallajökull svo flug í Evrópu stöðvaðist?", ["2018", "2014", "2010", "2005"], 2],
+    ["Ísland", "Hvert er stærsta náttúrulega stöðuvatn Íslands?", ["Þingvallavatn", "Skorradalsvatn", "Mývatn", "Lögurinn"], 0],
+    ["Ísland", "Hvaða eyja liggur á heimskautsbaugnum?", ["Grímsey", "Flatey", "Drangey", "Hrísey"], 0],
+    ["Ísland", "Hver teiknaði Hallgrímskirkju?", ["Högna Sigurðardóttir", "Guðjón Samúelsson", "Rögnvaldur Ólafsson", "Sigvaldi Thordarson"], 1],
+    ["Ísland", "Hvaða fjall er kallað drottning íslenskra fjalla?", ["Kirkjufell", "Hekla", "Herðubreið", "Esja"], 2],
+    ["Saga", "Um hvaða ár var kristni tekin upp á Íslandi?", ["1262", "1000", "874", "1550"], 1],
+    ["Saga", "Hvaða ár var lýðveldið Ísland stofnað?", ["1904", "1930", "1949", "1944"], 3],
+    ["Saga", "Hver varð fyrst kvenna forsætisráðherra Íslands?", ["Vigdís Finnbogadóttir", "Ingibjörg Sólrún Gísladóttir", "Jóhanna Sigurðardóttir", "Katrín Jakobsdóttir"], 2],
+    ["Saga", "Hvaða ár hófust Skaftáreldar?", ["1625", "1362", "1875", "1783"], 3],
+    ["Saga", "Hvaða ár varð Ísland fullvalda ríki?", ["1908", "1940", "1874", "1918"], 3],
+    ["Saga", "Hver hitti Gorbatsjov á leiðtogafundinum í Höfða 1986?", ["Ronald Reagan", "Richard Nixon", "Jimmy Carter", "George Bush"], 0],
+    ["Saga", "Hver var fyrsti forseti Bandaríkjanna?", ["Benjamin Franklin", "George Washington", "Thomas Jefferson", "Abraham Lincoln"], 1],
+    ["Saga", "Hver var síðasti kaþólski biskupinn á Hólum?", ["Jón Arason", "Guðmundur Arason", "Brynjólfur Sveinsson", "Guðbrandur Þorláksson"], 0],
+    ["Heimurinn", "Hver er höfuðborg Tyrklands?", ["Izmir", "Istanbúl", "Antalya", "Ankara"], 3],
+    ["Heimurinn", "Hvert er hæsta fjall Afríku?", ["Atlasfjall", "Everest", "Kilimanjaro", "Keníafjall"], 2],
+    ["Heimurinn", "Hvert er minnsta sjálfstæða ríki heims?", ["Mónakó", "Vatíkanið", "Liechtenstein", "San Marínó"], 1],
+    ["Heimurinn", "Í hvaða borg er kirkjan Sagrada Família?", ["Madríd", "Lissabon", "Barcelona", "Róm"], 2],
+    ["Heimurinn", "Hvaða haf er á milli Afríku og Ástralíu?", ["Indlandshaf", "Suður-Íshaf", "Kyrrahaf", "Atlantshaf"], 0],
+    ["Heimurinn", "Hvað eru margar stjörnur í fána Evrópusambandsins?", ["27", "12", "10", "15"], 1],
+    ["Heimurinn", "Hvað heitir gjaldmiðillinn í Póllandi?", ["Evra", "Zloty", "Koruna", "Forinta"], 1],
+    ["Heimurinn", "Hver er höfuðborg Brasilíu?", ["Ríó de Janeiro", "Brasilía", "Salvador", "São Paulo"], 1],
+    ["Vísindi", "Hvaða frumefni hefur efnatáknið K?", ["Kalk", "Kopar", "Kalíum", "Kolefni"], 2],
+    ["Vísindi", "Hvað eru mörg hólf í hjarta mannsins?", ["2", "6", "3", "4"], 3],
+    ["Vísindi", "Hvaða líffæri framleiðir insúlín?", ["Brisið", "Miltað", "Nýrun", "Lifrin"], 0],
+    ["Vísindi", "Hver er hraði ljóssins, um það bil?", ["3.000 km á sekúndu", "300.000 km á sekúndu", "30.000 km á sekúndu", "3.000.000 km á sekúndu"], 1],
+    ["Vísindi", "Hvert er harðasta efni sem finnst í náttúrunni?", ["Demantur", "Granít", "Kvars", "Járn"], 0],
+    ["Vísindi", "Hvaða reikistjarna í sólkerfinu hefur flest þekkt tungl?", ["Júpíter", "Úranus", "Mars", "Satúrnus"], 3],
+    ["Náttúra", "Hver er stærsti fugl heims?", ["Strútur", "Emúi", "Albatrosi", "Kondór"], 0],
+    ["Bókmenntir", "Hver er aðalpersónan í Sjálfstæðu fólki eftir Halldór Laxness?", ["Ólafur Kárason", "Bjartur í Sumarhúsum", "Steinar í Steinahlíðum", "Jón Hreggviðsson"], 1],
+    ["Bókmenntir", "Hver orti Passíusálmana?", ["Bólu-Hjálmar", "Jónas Hallgrímsson", "Hallgrímur Pétursson", "Matthías Jochumsson"], 2],
+    ["Bókmenntir", "Hver skrifaði skáldsöguna Englar alheimsins?", ["Einar Kárason", "Hallgrímur Helgason", "Einar Már Guðmundsson", "Guðbergur Bergsson"], 2],
+    ["Bókmenntir", "Hver skrifaði skáldsöguna 1984?", ["George Orwell", "Graham Greene", "Aldous Huxley", "Ernest Hemingway"], 0],
+    ["Menning", "Hver málaði Stjörnunótt árið 1889?", ["Edvard Munch", "Pablo Picasso", "Claude Monet", "Vincent van Gogh"], 3],
+    ["Tónlist", "Hver samdi 9. sinfóníuna með Óðnum til gleðinnar?", ["Ludwig van Beethoven", "Johannes Brahms", "Johann Sebastian Bach", "Wolfgang Amadeus Mozart"], 0],
+    ["Tónlist", "Hvert var fyrsta framlag Íslands í Eurovision?", ["Eitt lag enn", "Gleðibankinn", "Nína", "Hægt og hljótt"], 1],
+    ["Tónlist", "Fyrir tónlist í hvaða mynd fékk Hildur Guðnadóttir Óskarsverðlaun?", ["Joker", "Tár", "Parasite", "Dune"], 0],
+    ["Tónlist", "Hver var trommari Bítlanna á frægðarárum þeirra?", ["Ringo Starr", "Keith Moon", "George Harrison", "Charlie Watts"], 0],
+    ["Tónlist", "Með hvaða hljómsveit syngur Jónsi í falsettu og spilar á gítar með fiðluboga?", ["Hjálmum", "Sigur Rós", "Kaleo", "Agent Fresco"], 1],
+    ["Íþróttir", "Hvað er maraþonhlaup langt?", ["40 km", "38,5 km", "42,2 km", "50 km"], 2],
+    ["Íþróttir", "Hvaða ár lék karlalandslið Íslands í fótbolta fyrst á HM?", ["2018", "2014", "2010", "2016"], 0],
+    ["Íþróttir", "Í hvaða grein vann Bjarni Friðriksson brons á Ólympíuleikunum 1984?", ["Glímu", "Spjótkasti", "Júdó", "Lyftingum"], 2],
+    ["Íþróttir", "Í hvaða grein vann Vala Flosadóttir brons á Ólympíuleikunum í Sydney 2000?", ["Hástökki", "Stangarstökki", "Sundi", "Sjöþraut"], 1],
+    ["Íþróttir", "Í hvaða borg voru fyrstu nútímaólympíuleikarnir haldnir árið 1896?", ["London", "Róm", "Aþenu", "París"], 2],
+    ["Matur", "Af hvaða jurt kemur kryddið saffran?", ["Fífli", "Túlípana", "Krókusi", "Lavender"], 2],
+    ["Matur", "Hvert er aðalhráefnið í guacamole?", ["Spergilkál", "Kúrbítur", "Grænar baunir", "Avókadó"], 3],
+    ["Matur", "Frá hvaða landi er fetaostur?", ["Frakklandi", "Ítalíu", "Spáni", "Grikklandi"], 3],
+    ["Saga", "Hvaða ár hófst fyrri heimsstyrjöldin?", ["1905", "1918", "1939", "1914"], 3]
+  ].map((x, i) => ({ id: "b" + (50 + i), k: x[0], q: x[1], o: x[2], r: x[3] })));
+  const UNG = [
+    ["Náttúra", "Hvað eru margir litir oftast taldir í regnboganum?", ["10", "5", "4", "7"], 3],
+    ["Náttúra", "Hvað hafa skordýr marga fætur?", ["4", "6", "8", "10"], 1],
+    ["Heimurinn", "Hver er höfuðborg Danmerkur?", ["Helsinki", "Kaupmannahöfn", "Osló", "Stokkhólmur"], 1],
+    ["Geimurinn", "Hvaða reikistjarna er kölluð rauða reikistjarnan?", ["Mars", "Venus", "Neptúnus", "Júpíter"], 0],
+    ["Dýr", "Hvað kallast afkvæmi kindarinnar?", ["Kiðlingur", "Kálfur", "Folald", "Lamb"], 3],
+    ["Dýr", "Hvað kallast afkvæmi hestsins?", ["Hvolpur", "Lamb", "Folald", "Kálfur"], 2],
+    ["Jólin", "Hvað eru íslensku jólasveinarnir margir?", ["12", "13", "24", "9"], 1],
+    ["Jólin", "Hvaða jólasveinn kemur fyrstur til byggða?", ["Hurðaskellir", "Stekkjarstaur", "Giljagaur", "Stúfur"], 1],
+    ["Jólin", "Hvaða jólasveinn kemur síðastur til byggða?", ["Kertasníkir", "Ketkrókur", "Askasleikir", "Gluggagægir"], 0],
+    ["Jólin", "Hvað heitir mamma jólasveinanna?", ["Gilitrutt", "Grýla", "Katla", "Búkolla"], 1],
+    ["Bækur", "Hvað heitir skólinn sem Harry Potter gengur í?", ["Hogwarts", "Durmstrang", "Camelot", "Narnía"], 0],
+    ["Bækur", "Á hvaða heimavist er Harry Potter?", ["Slytherin", "Hufflepuff", "Gryffindor", "Ravenclaw"], 2],
+    ["Tölvuleikir", "Hvaða græna skrímsli í Minecraft springur þegar það kemur nálægt þér?", ["Skeleton", "Creeper", "Enderman", "Zombie"], 1],
+    ["Tölvuleikir", "Hvers konar Pokémon er Pikachu?", ["Elds", "Vatns", "Gras", "Rafmagns"], 3],
+    ["Tölvuleikir", "Hvað heitir bróðir Super Mario?", ["Wario", "Luigi", "Yoshi", "Toad"], 1],
+    ["Bíó", "Hvað heitir snjókarlinn í Frozen?", ["Kristján", "Hans", "Ólafur", "Sveinn"], 2],
+    ["Bíó", "Hvað heitir systir Elsu í Frozen?", ["Anna", "Aríel", "Vaiana", "María"], 0],
+    ["Bíó", "Hvað heitir litli ljónsunginn í Konungi ljónanna?", ["Simbi", "Púmba", "Skari", "Tímon"], 0],
+    ["Leikhús", "Hvað heitir refurinn í Dýrunum í Hálsaskógi?", ["Mikki", "Marteinn", "Bangsapabbi", "Lilli"], 0],
+    ["Leikhús", "Hvað eru ræningjarnir í Kardemommubænum margir?", ["4", "2", "3", "7"], 2],
+    ["Sjónvarp", "Hvað heitir hetjan í bláa búningnum í Latabæ?", ["Íþróttaálfurinn", "Glanni glæpur", "Siggi sæti", "Nenni níski"], 0],
+    ["Bækur", "Hvað heitir apinn hennar Línu Langsokks?", ["Apaskott", "Herra Níels", "Litli kall", "Tommi"], 1],
+    ["Bækur", "Hvað heitir litla systir Emils í Kattholti?", ["Lotta", "Anna", "Lína", "Ída"], 3],
+    ["Íþróttir", "Hvað eru margir leikmenn í hvoru liði inni á velli í 11 manna fótbolta, með markmanni?", ["9", "12", "11", "10"], 2],
+    ["Íþróttir", "Hvaða taflmaður hoppar í L?", ["Riddarinn", "Biskupinn", "Hrókurinn", "Kóngurinn"], 0],
+    ["Íþróttir", "Hvað eru margir reitir á taflborði?", ["36", "100", "48", "64"], 3],
+    ["Stærðfræði", "Hvað er 7 sinnum 8?", ["63", "48", "56", "54"], 2],
+    ["Listir", "Hvaða litur verður til þegar bláum og gulum er blandað saman?", ["Appelsínugulur", "Grænn", "Fjólublár", "Brúnn"], 1],
+    ["Vísindi", "Við hvaða hitastig frýs vatn?", ["-10 gráður", "0 gráður", "100 gráður", "10 gráður"], 1],
+    ["Vísindi", "Hvað er H₂O?", ["Salt", "Súrefni", "Vatn", "Sykur"], 2],
+    ["Dýr", "Hvaða dýr sefur hangandi á hvolfi?", ["Ugla", "Broddgöltur", "Íkorni", "Leðurblaka"], 3],
+    ["Dýr", "Hvert er hávaxnasta dýr í heimi?", ["Úlfaldi", "Strútur", "Fíll", "Gíraffi"], 3],
+    ["Dýr", "Hvað borða risapöndur aðallega?", ["Banana", "Bambus", "Fisk", "Hunang"], 1],
+    ["Dýr", "Hvaða fugl getur ekki flogið en er mjög góður að synda?", ["Lundi", "Kría", "Svanur", "Mörgæs"], 3],
+    ["Náttúra", "Hvað kallast bráðið berg þegar það rennur upp á yfirborðið í eldgosi?", ["Jökull", "Hver", "Hraun", "Leir"], 2],
+    ["Heimurinn", "Í hvaða heimsálfu er Kína?", ["Afríku", "Evrópu", "Suður-Ameríku", "Asíu"], 3],
+    ["Heimurinn", "Í hvaða landi eru píramídarnir í Giza?", ["Egyptalandi", "Grikklandi", "Indlandi", "Mexíkó"], 0],
+    ["Heimurinn", "Í hvaða borg er Eiffelturninn?", ["Berlín", "Róm", "London", "París"], 3],
+    ["Heimurinn", "Í hvaða borg er Frelsisstyttan?", ["Washington", "Los Angeles", "New York", "Chicago"], 2],
+    ["Goðafræði", "Hvað heitir hamar þrumuguðsins Þórs?", ["Gungnir", "Gjallarhorn", "Mjölnir", "Sleipnir"], 2],
+    ["Goðafræði", "Hvað er hesturinn Sleipnir með marga fætur?", ["8", "4", "12", "6"], 0],
+    ["Goðafræði", "Hvað er Bifröst í norrænni goðafræði?", ["Skip", "Sverð", "Úlfur", "Brú"], 3],
+    ["Heimurinn", "Hver er höfuðborg Noregs?", ["Bergen", "Reykjavík", "Stokkhólmur", "Osló"], 3],
+    ["Ísland", "Hvað eru margir litir í íslenska fánanum?", ["3", "4", "5", "2"], 0],
+    ["Heimurinn", "Hvert er stærsta haf í heimi?", ["Atlantshafið", "Indlandshaf", "Kyrrahafið", "Norður-Íshafið"], 2],
+    ["Líkaminn", "Hvað er fullorðinn maður með margar tennur, ef endajaxlarnir eru taldir með?", ["32", "40", "26", "20"], 0],
+    ["Tíminn", "Hvað eru margir dagar í hlaupári?", ["367", "365", "366", "364"], 2],
+    ["Dýr", "Hvað borðaði risaeðlan grameðla (T. rex)?", ["Kjöt", "Gras", "Ávexti", "Þang"], 0],
+    ["Íþróttir", "Hvað eru margir hringir í merki Ólympíuleikanna?", ["6", "5", "7", "4"], 1],
+    ["Tónlist", "Hvað eru margir strengir á venjulegum gítar?", ["8", "6", "5", "4"], 1]
+  ].map((x, i) => ({ id: "b" + (1e3 + i), k: x[0], q: x[1], o: x[2], r: x[3] }));
   const KEY = "pubquiz-ui", LT = "ABCD", COL = ["B", "I", "O", "G"];
   const $ = (i) => document.getElementById(i), esc = (s) => String(s).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
   let S = null, PUB = null, ANS = {}, JOIN = {}, ME = null, MYA = null, uid = null, isAdmin = false, db = null, auth = null, live = false, off = 0;
@@ -2606,7 +2758,7 @@ var qrcode = function() {
     var _a2;
     return valid(g) ? ((_a2 = TIERS[g.plan]) == null ? void 0 : _a2.n) || g.players + " manna" : "Frítt";
   };
-  const limTxt = () => isOwner ? "" : valid(GRANT) ? "".concat(tier(GRANT), " aðgangur, gildir til ").concat(fmt(GRANT.until), ": allt að ").concat(lim(), " ").concat(T() ? "lið" : "spilarar", ".") : "Frítt: allt að ".concat(FREE, " ").concat(T() ? "lið" : "spilarar", ". Þarftu fleiri? Sendu póst á ").concat(CONFIG.adminEmail, ".");
+  const limTxt = () => isOwner ? "" : valid(GRANT) ? "".concat(tier(GRANT), " aðgangur, gildir til ").concat(fmt(GRANT.until), ": allt að ").concat(lim(), " lið eða spilarar.") : "Frítt: allt að ".concat(FREE, " lið eða spilarar. Þarftu fleiri? Sendu póst á ").concat(CONFIG.adminEmail, ".");
   function seat() {
     let i = S.teams.findIndex((t, k) => t.out && S.win !== k && !(S.tb && S.tb.who.includes(k)));
     if (i >= 0) {
@@ -2618,9 +2770,8 @@ var qrcode = function() {
     i = S.teams.length;
     return i < lim() ? i : -1;
   }
-  const T = () => (solo() ? PUB : S).mode === "lid", W = () => T() ? "Lið" : "Spilarar";
-  const POTS = { alm: ["Almennar", BANK], y26: ["Ísland 2026", Y26], mix: ["Blandað", [...BANK, ...Y26]] };
-  const pot = () => POTS[S.pot] ? S.pot : "alm", allQ = () => [...S.own, ...BANK, ...Y26];
+  const POTS = { alm: ["Almennar", BANK], y26: ["Ísland 2026", Y26], ung: ["Börn og unglingar", UNG], mix: ["Blandað", [...BANK, ...Y26]] };
+  const pot = () => POTS[S.pot] ? S.pot : "alm", allQ = () => [...S.own, ...BANK, ...Y26, ...UNG];
   const cur = () => S.phase === "tie" ? S.tb : S, L = () => S.log[S.i];
   const key = () => S.phase === "tie" ? S.gid + "-t" + S.tbn : S.gid + "-" + S.i;
   const active = () => S.teams.map((_, i) => i).filter((i) => !S.teams[i].out), who = () => S.phase === "tie" ? S.tb.who.filter((i) => !S.teams[i].out) : active();
@@ -2743,9 +2894,9 @@ var qrcode = function() {
     fillUp();
     S.pick = mixed(S.pick);
   };
-  const setup = (o) => ({ v: 1, phase: "setup", mode: (o == null ? void 0 : o.mode) || "lid", time: (o == null ? void 0 : o.time) || 30, n: (o == null ? void 0 : o.n) || 10, pot: (o == null ? void 0 : o.pot) || "alm", own: (o == null ? void 0 : o.own) || [], used: (o == null ? void 0 : o.used) || [], tbn: (o == null ? void 0 : o.tbn) || 0, tok: (o == null ? void 0 : o.tok) || "", pick: [], log: [], i: 0, win: null, tb: null, hv: "", opin: true, teams: [], dev: {}, kodi: newCode() });
+  const setup = (o) => ({ v: 1, phase: "setup", time: (o == null ? void 0 : o.time) || 30, n: (o == null ? void 0 : o.n) || 10, pot: (o == null ? void 0 : o.pot) || "alm", own: (o == null ? void 0 : o.own) || [], used: (o == null ? void 0 : o.used) || [], tbn: (o == null ? void 0 : o.tbn) || 0, tok: (o == null ? void 0 : o.tok) || "", pick: [], log: [], i: 0, win: null, tb: null, hv: "", opin: true, teams: [], dev: {}, kodi: newCode() });
   function pub() {
-    const p = { ph: S.phase, mode: S.mode, time: S.time, opin: S.opin, h: S.teams.map((t, i) => t.out ? null : S.log.map((_, k) => done(k) ? hit(k, i) ? "1" : "0" : "").join("")), win: S.win };
+    const p = { ph: S.phase, time: S.time, opin: S.opin, h: S.teams.map((t, i) => t.out ? null : S.log.map((_, k) => done(k) ? hit(k, i) ? "1" : "0" : "").join("")), win: S.win };
     if (S.phase === "play" || S.phase === "tie") {
       const c = cur(), tie = S.phase === "tie", on = c.st !== "ready", sh = c.st === "shown";
       Object.assign(p, { st: c.st, k: key(), i: S.i, tie, end: c.st === "open" ? c.end : 0 });
@@ -2827,7 +2978,7 @@ var qrcode = function() {
         x.r += +s[q].r || 0;
       }
     }
-    return [...BANK, ...Y26].map((q) => {
+    return [...BANK, ...Y26, ...UNG].map((q) => {
       var _a3, _b2;
       return { ...q, n: ((_a3 = o[q.id]) == null ? void 0 : _a3.n) || 0, c: ((_b2 = o[q.id]) == null ? void 0 : _b2.r) || 0 };
     }).map((q) => ({ ...q, p: q.n ? Math.round(q.c / q.n * 100) : null }));
@@ -2852,7 +3003,6 @@ var qrcode = function() {
     const on = S.st !== "ready", b = S.tb;
     return {
       phase: S.phase,
-      mode: S.mode,
       time: S.time,
       n: S.n,
       i: S.i,
@@ -3078,7 +3228,7 @@ var qrcode = function() {
   const dlg = () => {
     var _a2;
     return U.arm ? '<div class="ov"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dh">'.concat({
-      new: '<h2 id="dh">Hefja nýjan leik?</h2><p>Stigin í þessum leik hreinsast. '.concat(W(), " haldast á skrá.</p>"),
+      new: '<h2 id="dh">Hefja nýjan leik?</h2><p>Stigin í þessum leik hreinsast. Keppendur haldast á skrá.</p>',
       eve: '<h2 id="dh">Nýtt kvöld?</h2><p>Allir eru teknir af skrá og QR-kóðinn endurnýjast. Þínar eigin spurningar haldast.</p>',
       stop: '<h2 id="dh">Ljúka leik núna?</h2><p>Spurningarnar sem eftir eru falla niður.</p>',
       rm: '<h2 id="dh">Taka út?</h2><p>'.concat(U.rm != null && S.teams[U.rm] ? nm(U.rm) : "", " missir stigin og þarf að skrá sig aftur.</p>"),
@@ -3105,13 +3255,13 @@ var qrcode = function() {
   function admin() {
     var _a2, _b;
     const box = (x) => '<section class="band"><div class="wrap stack" style="gap:clamp(20px,3vw,40px)">'.concat(ask ? '<p class="bad" role="alert">'.concat(esc(ask), "</p>") : "").concat(x, "</div></section>").concat(dlg());
-    const teams = '<div class="panel"><div class="sub"><h2>'.concat(W(), "</h2><strong>").concat(active().length, " / ").concat(lim(), '</strong></div>\n   <label class="row" style="flex-wrap:nowrap"><input type="checkbox" id="opin" ').concat(S.opin ? "checked" : "", '>Opið fyrir skráningu</label>\n   <ul class="names">').concat(active().map((i) => '<li><span class="no">'.concat(S.teams[i].no, "</span>").concat(nm(i), '<button class="x" data-a="rm" data-v="').concat(i, '" aria-label="Taka út ').concat(nm(i), '">Taka út</button></li>')).join("") || '<li class="mut">Enginn skráður enn. Opnaðu sýninguna og láttu skanna QR-kóðann.</li>', '</ul><p class="mut">Ef sími deyr skannar ').concat(T() ? "liðið" : "spilarinn", ' QR-kóðann hér að neðan með öðrum síma, slær inn númerið og heldur stigunum.</p><details id="qrd" ').concat(U.qrd ? "open" : "", '><summary>QR-kóði</summary><div class="qr" style="width:220px">').concat(qr(), '</div><p style="margin-top:10px"><button class="btn" data-a="copy">Afrita hlekk fyrir spilara</button></p><p role="status" class="mut">').concat(esc(cmsg), '</p></details><div><button class="btn" data-a="eve">Nýtt kvöld</button></div></div>').concat(tvPanel());
+    const teams = '<div class="panel"><div class="sub"><h2>Keppendur</h2><strong>'.concat(active().length, " / ").concat(lim(), '</strong></div>\n   <label class="row" style="flex-wrap:nowrap"><input type="checkbox" id="opin" ').concat(S.opin ? "checked" : "", '>Opið fyrir skráningu</label>\n   <ul class="names">').concat(active().map((i) => '<li><span class="no">'.concat(S.teams[i].no, "</span>").concat(nm(i), '<button class="x" data-a="rm" data-v="').concat(i, '" aria-label="Taka út ').concat(nm(i), '">Taka út</button></li>')).join("") || '<li class="mut">Enginn skráður enn. Opnaðu sýninguna og láttu skanna QR-kóðann.</li>', '</ul><p class="mut">Ef sími deyr er nóg að skanna QR-kóðann hér að neðan með öðrum síma og slá inn númerið. Stigin haldast.</p><details id="qrd" ').concat(U.qrd ? "open" : "", '><summary>QR-kóði</summary><div class="qr" style="width:220px">').concat(qr(), '</div><p style="margin-top:10px"><button class="btn" data-a="copy">Afrita hlekk fyrir spilara</button></p><p role="status" class="mut">').concat(esc(cmsg), '</p></details><div><button class="btn" data-a="eve">Nýtt kvöld</button></div></div>').concat(tvPanel());
     if (S.phase === "setup") {
       const n = S.pick.length, a = active().length, ok = n === S.n && a >= 2 && a <= lim();
-      return box('<div class="two"><div class="stack" style="gap:20px"><div class="panel"><h2>Nýr leikur</h2>\n    <fieldset><legend>Hverjir keppa?</legend><div class="radio">'.concat([["lid", "Lið, einn sími á lið"], ["ein", "Einstaklingar"]].map((x) => '<label><input type="radio" name="mode" id="m-'.concat(x[0], '" value="').concat(x[0], '" ').concat(S.mode === x[0] ? "checked" : "", ">").concat(x[1], "</label>")).join(""), '</div></fieldset>\n    <fieldset><legend>Fjöldi spurninga</legend><div class="radio num">').concat([10, 15, 20].map((x) => '<label><input type="radio" name="n" id="n-'.concat(x, '" value="').concat(x, '" ').concat(S.n === x ? "checked" : "", ">").concat(x, "</label>")).join(""), '</div></fieldset>\n    <fieldset><legend>Úr hvaða potti?</legend><div class="radio">').concat(Object.entries(POTS).map(([a2, b]) => '<label><input type="radio" name="pot" id="pot-'.concat(a2, '" value="').concat(a2, '" ').concat(pot() === a2 ? "checked" : "", "><span>").concat(b[0], '<small class="mut" style="display:block">').concat(b[1].length, " spurningar</small></span></label>")).join(""), '</div></fieldset>\n    <label>Tími til að svara <select class="inp" id="time">').concat([10, 15, 20, 30, 45, 60].map((x) => '<option value="'.concat(x, '" ').concat(x === S.time ? "selected" : "", ">").concat(x, " sekúndur</option>")).join(""), '</select></label>\n    <p class="').concat(ok ? "" : "bad", '">').concat(ok ? "Tilbúið: ".concat(n, " spurningar og ").concat(a, " ").concat(T() ? "lið" : "spilarar", ".") : n < S.n ? "Það vantar ".concat(S.n - n, " í viðbót til að ná ").concat(S.n, " spurningum.") : a > lim() ? "Aðgangurinn nær yfir ".concat(lim(), " ").concat(T() ? "lið" : "spilara", ". Taktu ").concat(a - lim(), " út til að byrja.") : "Það þurfa að minnsta kosti ".concat(T() ? "tvö lið" : "tveir spilarar", " að skrá sig."), "</p>").concat(isOwner || !grantLoaded ? "" : '<p class="mut">'.concat(esc(limTxt()), "</p>"), '<div class="row"><button class="btn pri" data-a="start" ').concat(ok ? "" : "disabled", '>Byrja leikinn</button><a class="btn" href="#syning">Opna sýningu með QR-kóða</a></div></div>').concat(teams, '</div>\n    <div class="stack" style="gap:20px"><div class="panel"><h2>Skrifa eigin spurningu</h2><form id="oq" class="stack"><label>Spurning<textarea class="inp wide" id="oq-q" rows="2" maxlength="160">').concat(v("oq-q"), "</textarea></label>\n    <p>Merktu við rétta svarið.</p>").concat([0, 1, 2, 3].map((i) => '<div class="oq"><input type="radio" name="oqr" id="oq-r'.concat(i, '" value="').concat(i, '" aria-label="').concat(LT[i], ' er rétt" ').concat(U.d.oqr == i ? "checked" : "", '><input class="inp wide" id="oq-').concat(i, '" maxlength="60" autocomplete="off" aria-label="Svar ').concat(LT[i], '" placeholder="Svar ').concat(LT[i], '" value="').concat(v("oq-" + i), '"></div>')).join(""), '\n    <div><button class="btn pri">Bæta spurningu við</button></div><p role="status">').concat(esc(omsg), '</p></form></div>\n    <div class="panel"><div class="sub"><h2>Spurningar í leiknum</h2><strong>').concat(n, " af ").concat(S.n, '</strong></div><div class="row"><button class="btn" data-a="draga">Draga nýjar</button>').concat(svorHak()).concat(n < S.n ? '<button class="btn pri" data-a="fylla">Fylla upp í '.concat(S.n, "</button>") : "", '</div>\n    <ul class="names">').concat(S.pick.map((id, i) => {
+      return box('<div class="two"><div class="stack" style="gap:20px"><div class="panel"><h2>Nýr leikur</h2>\n    <fieldset><legend>Fjöldi spurninga</legend><div class="radio num">'.concat([10, 15, 20].map((x) => '<label><input type="radio" name="n" id="n-'.concat(x, '" value="').concat(x, '" ').concat(S.n === x ? "checked" : "", ">").concat(x, "</label>")).join(""), '</div></fieldset>\n    <fieldset><legend>Úr hvaða potti?</legend><div class="radio">').concat(Object.entries(POTS).map(([a2, b]) => '<label><input type="radio" name="pot" id="pot-'.concat(a2, '" value="').concat(a2, '" ').concat(pot() === a2 ? "checked" : "", "><span>").concat(b[0], '<small class="mut" style="display:block">').concat(b[1].length, " spurningar</small></span></label>")).join(""), '</div></fieldset>\n    <label>Tími til að svara <select class="inp" id="time">').concat([10, 15, 20, 30, 45, 60].map((x) => '<option value="'.concat(x, '" ').concat(x === S.time ? "selected" : "", ">").concat(x, " sekúndur</option>")).join(""), '</select></label>\n    <p class="').concat(ok ? "" : "bad", '">').concat(ok ? "Tilbúið: ".concat(n, " spurningar og ").concat(a, " keppendur.") : n < S.n ? "Það vantar ".concat(S.n - n, " í viðbót til að ná ").concat(S.n, " spurningum.") : a > lim() ? "Aðgangurinn nær yfir ".concat(lim(), " keppendur. Taktu ").concat(a - lim(), " út til að byrja.") : "Það þurfa að minnsta kosti tveir keppendur að skrá sig.", "</p>").concat(isOwner || !grantLoaded ? "" : '<p class="mut">'.concat(esc(limTxt()), "</p>"), '<div class="row"><button class="btn pri" data-a="start" ').concat(ok ? "" : "disabled", '>Byrja leikinn</button><a class="btn" href="#syning">Opna sýningu með QR-kóða</a></div></div>').concat(teams, '</div>\n    <div class="stack" style="gap:20px"><div class="panel"><h2>Skrifa eigin spurningu</h2><form id="oq" class="stack"><label>Spurning<textarea class="inp wide" id="oq-q" rows="2" maxlength="160">').concat(v("oq-q"), "</textarea></label>\n    <p>Merktu við rétta svarið.</p>").concat([0, 1, 2, 3].map((i) => '<div class="oq"><input type="radio" name="oqr" id="oq-r'.concat(i, '" value="').concat(i, '" aria-label="').concat(LT[i], ' er rétt" ').concat(U.d.oqr == i ? "checked" : "", '><input class="inp wide" id="oq-').concat(i, '" maxlength="60" autocomplete="off" aria-label="Svar ').concat(LT[i], '" placeholder="Svar ').concat(LT[i], '" value="').concat(v("oq-" + i), '"></div>')).join(""), '\n    <div><button class="btn pri">Bæta spurningu við</button></div><p role="status">').concat(esc(omsg), '</p></form></div>\n    <div class="panel"><div class="sub"><h2>Spurningar í leiknum</h2><strong>').concat(n, " af ").concat(S.n, '</strong></div><div class="row"><button class="btn" data-a="draga">Draga nýjar</button>').concat(svorHak()).concat(n < S.n ? '<button class="btn pri" data-a="fylla">Fylla upp í '.concat(S.n, "</button>") : "", '</div>\n    <ul class="names">').concat(S.pick.map((id, i) => {
         const q2 = allQ().find((x) => x.id === id);
         return '<li><span class="no">'.concat(i + 1, '</span><span style="padding:8px 0">').concat(esc(q2.q), "<small>").concat(esc(q2.k)).concat(svor() ? ". Rétt: ".concat(esc(q2.o[q2.r])) : "").concat(used(q2), '</small></span><button class="x" data-a="swap" data-v="').concat(id, '" aria-label="Skipta út spurningu ').concat(i + 1, '">Skipta</button></li>');
-      }).join(""), '</ul>\n    <details id="bank" ').concat(U.bank ? "open" : "", "><summary>Velja sjálf úr öllum ").concat(allQ().length, ' spurningunum</summary><p role="status" class="bad">').concat(esc(qmsg), "</p>\n    ").concat([["Þínar spurningar", S.own], [POTS.alm[0], BANK], [POTS.y26[0], Y26]].filter((g) => g[1].length).map((g) => '<h3 style="margin:18px 0 4px">'.concat(g[0], '</h3><ul class="names">').concat(g[1].map((q2) => '<li><label><input type="checkbox" id="q-'.concat(q2.id, '" data-q="').concat(q2.id, '" ').concat(S.pick.includes(q2.id) ? "checked" : "", "><span>").concat(esc(q2.q), "<small>").concat(esc(q2.k)).concat(svor() ? ". Rétt: ".concat(esc(q2.o[q2.r])) : "").concat(used(q2), "</small></span></label>").concat(q2.id[0] === "o" ? '<button class="x" data-a="del" data-v="'.concat(q2.id, '">Eyða</button>') : "", "</li>")).join(""), "</ul>")).join(""), "</details></div></div></div>"));
+      }).join(""), '</ul>\n    <details id="bank" ').concat(U.bank ? "open" : "", "><summary>Velja sjálf úr öllum ").concat(allQ().length, ' spurningunum</summary><p role="status" class="bad">').concat(esc(qmsg), "</p>\n    ").concat([["Þínar spurningar", S.own], [POTS.alm[0], BANK], [POTS.y26[0], Y26], [POTS.ung[0], UNG]].filter((g) => g[1].length).map((g) => '<h3 style="margin:18px 0 4px">'.concat(g[0], '</h3><ul class="names">').concat(g[1].map((q2) => '<li><label><input type="checkbox" id="q-'.concat(q2.id, '" data-q="').concat(q2.id, '" ').concat(S.pick.includes(q2.id) ? "checked" : "", "><span>").concat(esc(q2.q), "<small>").concat(esc(q2.k)).concat(svor() ? ". Rétt: ".concat(esc(q2.o[q2.r])) : "").concat(used(q2), "</small></span></label>").concat(q2.id[0] === "o" ? '<button class="x" data-a="del" data-v="'.concat(q2.id, '">Eyða</button>') : "", "</li>")).join(""), "</ul>")).join(""), "</details></div></div></div>"));
     }
     const c = cur(), tie = S.phase === "tie", q = tie ? null : L(), vs = !tie && votes();
     let lv;
@@ -3126,11 +3276,11 @@ var qrcode = function() {
     const wrap = (l, r) => '<div id="hall"><div class="sl">'.concat(l).concat(ask ? '<p class="bad">'.concat(esc(ask), "</p>") : "").concat(links, '</div><div class="sr">').concat(r, "</div></div>");
     const ranks = () => {
       const l = rank(), top = l.filter((x) => x.p <= 5), z = top.slice(0, 8), m = top.length - z.length;
-      return list(z) + (l.length > z.length ? '<p class="mut ft">'.concat(m ? "".concat(m, " til viðbótar eru jöfn í ").concat(top[top.length - 1].p, ". sæti. ") : "Fimm efstu sætin. ").concat(T() ? "Hvert lið sér" : "Hver og einn sér", " sitt sæti í símanum.</p>") : "");
+      return list(z) + (l.length > z.length ? '<p class="mut ft">'.concat(m ? "".concat(m, " til viðbótar eru jöfn í ").concat(top[top.length - 1].p, ". sæti. ") : "Fimm efstu sætin. ", "Allir sjá sitt sæti í símanum.</p>") : "");
     };
     if (S.phase === "setup") {
-      const a = active().length, why = S.pick.length !== S.n ? "Spurningar vantar, sjá stjórnborð" : a < 2 ? "Minnst ".concat(T() ? "tvö lið" : "tveir spilarar", " þurfa að vera á skrá") : a > lim() ? "Of margir á skrá, hámarkið er ".concat(lim()) : "";
-      return wrap((S.opin ? '<div class="scnt">Skannaðu og skráðu '.concat(T() ? "liðið" : "þig", '</div><div class="qr">').concat(qr(), "</div>") : '<div class="scnt">Skráning er lokuð</div>') + (tv() ? "" : '<div class="sbtn"><button class="btn pri" data-a="go" '.concat(why ? "disabled" : "", '>Hefja leik</button></div><p class="mut" style="min-height:1.5em">').concat(why, "</p>")), '<div class="ask" style="align-content:start"><h2>'.concat(active().length ? "".concat(active().length, " ").concat(T() ? "lið" : active().length === 1 ? "spilari" : "spilarar", " á skrá") : "Pub quiz", '</h2><div class="chips">').concat(active().map((i) => '<span style="font-size:clamp(18px,3.4vh,46px)">'.concat(nm(i), "</span>")).join("") || '<p class="mut">'.concat(T() ? "Einn sími á lið. Finnið gott nafn á liðið." : "Bíð eftir spilurum…", "</p>"), "</div></div>"));
+      const a = active().length, why = S.pick.length !== S.n ? "Spurningar vantar, sjá stjórnborð" : a < 2 ? "Minnst tveir keppendur þurfa að vera á skrá" : a > lim() ? "Of margir á skrá, hámarkið er ".concat(lim()) : "";
+      return wrap((S.opin ? '<div class="scnt">Skannaðu og vertu með</div><div class="qr">'.concat(qr(), "</div>") : '<div class="scnt">Skráning er lokuð</div>') + (tv() ? "" : '<div class="sbtn"><button class="btn pri" data-a="go" '.concat(why ? "disabled" : "", '>Hefja leik</button></div><p class="mut" style="min-height:1.5em">').concat(why, "</p>")), '<div class="ask" style="align-content:start"><h2>'.concat(active().length ? "".concat(active().length, " ").concat(active().length % 10 === 1 && active().length % 100 !== 11 ? "keppandi" : "keppendur", " á skrá") : "Pub quiz", '</h2><div class="chips">').concat(active().map((i) => '<span style="font-size:clamp(18px,3.4vh,46px)">'.concat(nm(i), "</span>")).join("") || '<p class="mut">Ein eða fleiri saman, einn sími á hvert nafn.</p>', "</div></div>"));
     }
     if (S.phase === "end") {
       const w = rank().filter((x) => x.p === 1);
@@ -3147,7 +3297,7 @@ var qrcode = function() {
       }).join(""), "</div>") : "<div></div>"));
     }
     const q = L();
-    if (c.st === "ready") return wrap(sl, '<div class="ask"><h2>'.concat(S.i ? "Spurning ".concat(S.i + 1) : "Leikurinn er að hefjast", "</h2><p>").concat(S.time, " sekúndur til að svara. Eitt stig fyrir rétt svar.</p>").concat(S.opin && !S.i ? '<div class="row last"><div class="qr">'.concat(qr(), "</div><p>Enn er hægt að skrá ").concat(T() ? "lið" : "sig", "</p></div>") : "", "</div><div></div>"));
+    if (c.st === "ready") return wrap(sl, '<div class="ask"><h2>'.concat(S.i ? "Spurning ".concat(S.i + 1) : "Leikurinn er að hefjast", "</h2><p>").concat(S.time, " sekúndur til að svara. Eitt stig fyrir rétt svar.</p>").concat(S.opin && !S.i ? '<div class="row last"><div class="qr">'.concat(qr(), "</div><p>Enn er hægt að skrá sig</p></div>") : "", "</div><div></div>"));
     const vs = votes(), sh = c.st === "shown", tot = Math.max(1, active().length);
     return wrap(sl, '<div class="ask"><h2>'.concat(esc(q.q), '</h2></div><div class="ops">').concat(q.o.map((o, i) => '<div class="op '.concat(q.o.some((x) => x.split(" ").some((y) => y.length > 12)) ? "long " : "").concat(sh ? i === q.r ? "right" : "wrong" : "", '" style="--c:var(--').concat(COL[i], ')">').concat(ball(COL[i], LT[i]), "<span>").concat(esc(o), "</span>").concat(sh ? "<em>".concat(vs[i], '</em><i style="width:').concat(vs[i] / tot * 100, '%"></i>') : "", "</div>")).join(""), "</div>"));
   }
@@ -3160,19 +3310,19 @@ var qrcode = function() {
     if (!me) {
       if (!code()) return '<section class="band"><div class="panel ph"><h2>Velkomin í Pub quiz</h2><p>Skannaðu QR-kóðann á skjánum í salnum til að vera með.</p></div></section>';
       const wait = joinT && !(ME && ME.e);
-      return '<section class="band"><div class="stack ph"><h2>Velkomin í Pub quiz</h2>\n    '.concat(P.opin ? '<form id="join" class="panel"><label>'.concat(T() ? "Nafn liðsins" : "Nafnið þitt", '<input id="name" class="inp wide" autocomplete="off" maxlength="30" value="').concat(v("name"), '"></label><button class="btn pri" ').concat(wait ? "disabled" : "", ">").concat(T() ? "Skrá liðið" : "Skrá mig", "</button></form>") : "<p>Skráningu er lokið.</p>", '\n    <p role="status">').concat(wait ? now() - joinT > 8e3 ? "Bíð eftir að stjórnandinn opni stjórnborðið…" : "Skrái…" : '<span class="bad">'.concat(esc((ME == null ? void 0 : ME.e) || msg), "</span>"), '</p>\n    <form id="back" class="panel"><label>Þegar á skrá? Sláðu inn númerið<input id="no" class="inp wide" inputmode="numeric" autocomplete="off" maxlength="4" value="').concat(v("no"), '"></label><button class="btn" ').concat(wait ? "disabled" : "", '>Halda áfram</button></form><p class="mut" style="font-size:14px">Gælunafn dugar. <a href="https://davidbingo.github.io/bingo2/#personuvernd" target="_blank" rel="noopener">Persónuverndarstefna</a></p></div></section>');
+      return '<section class="band"><div class="stack ph"><h2>Velkomin í Pub quiz</h2>\n    '.concat(P.opin ? '<form id="join" class="panel"><label>Nafnið þitt eða liðsins<input id="name" class="inp wide" autocomplete="off" maxlength="30" value="'.concat(v("name"), '"></label><button class="btn pri" ').concat(wait ? "disabled" : "", ">Vera með</button></form>") : "<p>Skráningu er lokið.</p>", '\n    <p role="status">').concat(wait ? now() - joinT > 8e3 ? "Bíð eftir að stjórnandinn opni stjórnborðið…" : "Skrái…" : '<span class="bad">'.concat(esc((ME == null ? void 0 : ME.e) || msg), "</span>"), '</p>\n    <form id="back" class="panel"><label>Þegar á skrá? Sláðu inn númerið<input id="no" class="inp wide" inputmode="numeric" autocomplete="off" maxlength="4" value="').concat(v("no"), '"></label><button class="btn" ').concat(wait ? "disabled" : "", '>Halda áfram</button></form><p class="mut" style="font-size:14px">Gælunafn dugar. <a href="https://davidbingo.github.io/bingo2/#personuvernd" target="_blank" rel="noopener">Persónuverndarstefna</a></p></div></section>');
     }
     const i = me.i, h = P.h[i], x = order(P.h.map((s, k) => s == null ? null : { i: k, n: "", s: [...s].filter((c) => c === "1").length + (P.win === k ? 0.5 : 0) }).filter(Boolean)).find((r) => r.i === i);
     const a = MYA && MYA.k === P.k ? MYA.c : null, tie = P.tie;
     const page = (b2, sub3, body) => '<div class="pbar">'.concat(b2, "<div><strong>").concat(esc(me.n), '</strong><span class="mut">').concat(sub3, '</span></div><span class="nr">Nr. ').concat(me.no, "</span></div>").concat(live ? "" : '<p class="off">Samband rofnaði, tengist aftur…</p>', '<section class="band"><div class="stack ph">').concat(body, '<p role="status" class="bad">').concat(esc(msg), "</p></div></section>");
-    if (P.ph === "setup") return page(ball("G", "✓"), "Á skrá", '<div class="res y"><strong>'.concat(T() ? "Þið eruð með!" : "Þú ert með!", '</strong>Leikurinn byrjar þegar allir eru komnir. Hafðu símann opinn.</div><p class="mut">Geymdu númerið ').concat(me.no, ". Með því er hægt að halda áfram í öðrum síma.</p>"));
-    const hist = '<div><h3 style="margin-bottom:8px">Svörin '.concat(T() ? "ykkar" : "þín", '</h3><div class="hist">').concat([...h].map((c) => '<span class="'.concat(c === "1" ? "y" : "", '" aria-label="').concat(c === "1" ? "Rétt" : "Rangt", '">').concat(c === "1" ? "✓" : "✗", "</span>")).join("") || '<p class="mut">Engin enn</p>', "</div></div>");
+    if (P.ph === "setup") return page(ball("G", "✓"), "Á skrá", '<div class="res y"><strong>Skráning tókst!</strong>Leikurinn byrjar þegar allir eru komnir. Hafðu símann opinn.</div><p class="mut">Geymdu númerið '.concat(me.no, ". Með því er hægt að halda áfram í öðrum síma.</p>"));
+    const hist = '<div><h3 style="margin-bottom:8px">Svörin hingað til</h3><div class="hist">'.concat([...h].map((c) => '<span class="'.concat(c === "1" ? "y" : "", '" aria-label="').concat(c === "1" ? "Rétt" : "Rangt", '">').concat(c === "1" ? "✓" : "✗", "</span>")).join("") || '<p class="mut">Engin enn</p>', "</div></div>");
     if (P.ph === "end") return page(ball("O", x.p + "."), x.s + " stig", '<div class="res '.concat(x.p === 1 ? "y" : "", '"><strong>').concat(x.p === 1 ? "Sigur!" : x.p + ". sæti", "</strong>").concat(x.s, " stig. Takk fyrir leikinn!</div>").concat(hist));
     const late = P.st === "open" && now() > P.end + 300, st = late ? "locked" : P.st, b = st === "open" ? ball("I", left(), "", "data-left") : ball(tie ? "N" : COL[P.i % 4], tie ? "?" : P.i + 1), sub2 = "".concat(x.p, ". sæti, ").concat(x.s, " stig"), bar = st === "open" ? '<div class="time"><i data-bar></i></div>' : "";
     if (st === "ready") return page(b, sub2, '<div class="res"><strong>'.concat(tie ? "Bráðabani" : "Spurning ".concat(P.i + 1), "</strong>").concat(tie ? P.who.includes(i) ? "Sá vinnur sem er næst réttu svari." : "Hér keppa " + P.whoN.map(esc).join(" og ") + "." : "Hún birtist hér þegar stjórnandinn setur hana í loftið.", "</div>").concat(hist));
     if (tie) {
       const inn = P.who.includes(i), won = P.win === i;
-      return page(b, sub2, "".concat(bar, "<h2>").concat(esc(P.q), "</h2>").concat(st === "shown" ? '<div class="res '.concat(won ? "y" : "", '"><strong>').concat(won ? "Sigur!" : "Svarið er " + P.a, "</strong>").concat(won ? "Rétt svar er ".concat(P.a, ". ") : "").concat(inn ? "".concat(T() ? "Þið sögðuð" : "Þú sagðir", " ").concat(a != null ? a : "ekkert", ".") : "", "</div>") : !inn ? "<p>Hér keppa ".concat(P.whoN.map(esc).join(" og "), ".</p>") : st === "open" ? '<form id="tg" class="row"><label>Talan '.concat(T() ? "ykkar" : "þín", ' <input id="tgv" class="inp" type="number" inputmode="numeric" value="').concat(v("tgv"), '"></label><button class="btn pri">Senda</button></form><p role="status">').concat(sending ? "Sendi…" : a != null ? "Skráð: ".concat(a, ". Það má breyta þar til tíminn er búinn.") : "", "</p>") : '<div class="res"><strong>Tíminn er búinn</strong>'.concat(a != null ? "Skráð: " + a : "Ekkert svar barst", "</div>")));
+      return page(b, sub2, "".concat(bar, "<h2>").concat(esc(P.q), "</h2>").concat(st === "shown" ? '<div class="res '.concat(won ? "y" : "", '"><strong>').concat(won ? "Sigur!" : "Svarið er " + P.a, "</strong>").concat(won ? "Rétt svar er ".concat(P.a, ". ") : "").concat(inn ? "Svarið héðan: ".concat(a != null ? a : "ekkert", ".") : "", "</div>") : !inn ? "<p>Hér keppa ".concat(P.whoN.map(esc).join(" og "), ".</p>") : st === "open" ? '<form id="tg" class="row"><label>Talan <input id="tgv" class="inp" type="number" inputmode="numeric" value="'.concat(v("tgv"), '"></label><button class="btn pri">Senda</button></form><p role="status">').concat(sending ? "Sendi…" : a != null ? "Skráð: ".concat(a, ". Það má breyta þar til tíminn er búinn.") : "", "</p>") : '<div class="res"><strong>Tíminn er búinn</strong>'.concat(a != null ? "Skráð: " + a : "Ekkert svar barst", "</div>")));
     }
     const sh = st === "shown", good = sh && !P.void && a === P.r;
     return page(b, sub2, "".concat(bar).concat(sh ? '<div class="res '.concat(good ? "y" : "", '"><strong>').concat(P.void ? "Ógild spurning" : good ? "Rétt!" : a == null ? "Ekkert svar" : "Rangt", "</strong>").concat(P.void ? "Enginn fær stig." : good ? "Eitt stig í hús." : "Rétt svar: ".concat(esc(P.o[P.r])), "</div>") : "", "<h2>").concat(esc(P.q), '</h2><div class="pick">').concat(P.o.map((o, k) => '<button data-a="ans" data-v="'.concat(k, '" style="--c:var(--').concat(COL[k], ')" class="').concat(sh && k === P.r ? "right" : "", '" aria-pressed="').concat(a === k, '" ').concat(st === "open" ? "" : "disabled", ">").concat(ball(COL[k], LT[k])).concat(esc(o), "</button>")).join(""), '</div>\n  <p role="status">').concat(st === "open" ? sending ? "Sendi svarið…" : a != null ? "".concat(LT[a], " er skráð. Það má skipta um skoðun þar til tíminn er búinn.") : "Veldu eitt svar." : st === "locked" ? a != null ? "Tíminn er búinn. ".concat(LT[a], " er skráð.") : "Tíminn er búinn. Ekkert svar barst." : "", "</p>").concat(sh ? hist : ""));
@@ -3262,14 +3412,14 @@ var qrcode = function() {
   }
   const uidOf = (e) => Object.keys(USERS).find((u) => String(USERS[u].email || "").toLowerCase() === String(e || "").toLowerCase());
   async function give(e, k, days) {
-    const T2 = TIERS[k], g = { plan: k, players: T2.players, cards: T2.cards, until: Date.now() + days * 864e5 };
+    const T = TIERS[k], g = { plan: k, players: T.players, cards: T.cards, until: Date.now() + days * 864e5 };
     try {
       await db.ref("grants/" + ekey(e)).set({ email: e, ...g });
       const u = uidOf(e);
       if (u) await db.ref("games/" + u + "/limits").set(g);
       delete U.d.grE;
       saveU();
-      gmsg = "".concat(e, " fékk ").concat(T2.n, " aðgang til ").concat(fmt(g.until), ", bæði í bingói og quiz.") + (u ? "" : " Hann opnast þegar viðkomandi skráir sig inn.");
+      gmsg = "".concat(e, " fékk ").concat(T.n, " aðgang til ").concat(fmt(g.until), ", bæði í bingói og quiz.") + (u ? "" : " Hann opnast þegar viðkomandi skráir sig inn.");
     } catch (x) {
       gmsg = "Tókst ekki (" + (x.code || x.message) + ").";
     }
@@ -3530,11 +3680,7 @@ var qrcode = function() {
       U.d.oqr = y;
       return saveU();
     }
-    if (x.name === "mode") mut(() => {
-      S.mode = y;
-      S.time = y === "lid" ? 30 : 20;
-    });
-    else if (x.id === "time") mut(() => {
+    if (x.id === "time") mut(() => {
       S.time = +y;
     });
     else if (x.name === "pot") {
